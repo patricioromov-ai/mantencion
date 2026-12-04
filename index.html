@@ -536,6 +536,268 @@
     .grid-stats{grid-template-columns:repeat(3,1fr);}
     .dh-num{font-size:3.6rem;}
   }
+
+/* ===== Perfil Aseo (aislado del resto de la app) ===== */
+#aseoRoot{position:fixed; inset:0; z-index:200; display:flex; justify-content:center;
+  --ink:#1F2A44; --soft:#4A5568; --paper:#EAEAE4; --card:#F7F7F2; --line:#D8D8D0; --ochre:#C98A2C;
+  --ta:#C1544B; --tb:#3F7D6B; --tc:#C98A2C; --td:#5B4B8A; --on-a:#fff; --on-b:#fff; --on-c:#1A1306; --on-d:#fff;
+  --ok:#3F7D6B; --warn:#B7791F; --err:#C1544B; --head:#1F2A44; --head-ink:#fff; --head-soft:#AEB5C4;
+  --btn:#1F2A44; --btn-ink:#fff; --sel:#E4E7EF; --stage:#CFCFC6; --shadow:rgba(31,42,68,.18);
+  background:var(--stage); color:var(--ink); font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; font-size:17px; line-height:1.4}
+@media (prefers-color-scheme:dark){ #aseoRoot{
+  --ink:#EEF0F5; --soft:#A9B0C0; --paper:#141B2E; --card:#1D2640; --line:#2E3855; --ochre:#D9A24A;
+  --ok:#6FBFA3; --warn:#D9A24A; --err:#E27B72; --head:#0E1424; --head-soft:#98A0B4; --btn:#D9A24A; --btn-ink:#1A1306;
+  --sel:#2A3558; --stage:#0B101D; --shadow:rgba(0,0,0,.5); color-scheme:dark} }
+#aseoRoot *{box-sizing:border-box}
+#aseoRoot.hidden{display:none !important}
+#aseoRoot button{font:inherit; color:inherit; cursor:pointer}
+#aseoRoot button:focus-visible,#aseoRoot input:focus-visible,#aseoRoot textarea:focus-visible{outline:3px solid var(--ochre); outline-offset:2px}
+#aseoRoot .app{width:100%; height:100%; max-width:430px; background:var(--paper); display:flex; flex-direction:column; overflow:hidden; position:relative}
+@media (min-width:700px){ #aseoRoot .app{box-shadow:0 30px 70px var(--shadow)} }
+#aseoRoot .app > .offline{background:var(--warn); color:#fff; font-size:.78rem; font-weight:700; text-align:center; padding:4px 8px}
+#aseoRoot textarea,#aseoRoot .inp,#aseoRoot .mini{background:#fff; color:#1F2A44}
+@media (prefers-color-scheme:dark){ #aseoRoot textarea,#aseoRoot .inp,#aseoRoot .mini{background:#10172A; color:#EEF0F5} }
+#aseoRoot .linkbtn{background:none; border:none}
+#aseoRoot .tw,#aseoRoot .p,#aseoRoot .comun,#aseoRoot .achip,#aseoRoot .atile,#aseoRoot .quick,#aseoRoot .task,#aseoRoot .sum,#aseoRoot .aurg,#aseoRoot .pcard,#aseoRoot .qrlist .it,#aseoRoot .abtn,#aseoRoot .save{font-family:inherit}
+#aseoRoot .video{position:relative; height:250px; border-radius:20px; background:#0E1424; overflow:hidden}
+#aseoRoot .video video{width:100%; height:100%; object-fit:cover; display:block}
+#aseoRoot .atoast{left:16px; right:16px; bottom:84px; position:absolute}
+#aseoRoot .top{background:var(--head); color:var(--head-ink); padding:12px max(16px,env(safe-area-inset-left,0px)) 12px max(16px,env(safe-area-inset-right,0px)); flex:none}
+#aseoRoot .top-row{display:flex; align-items:center; gap:10px}
+#aseoRoot .top h1{margin:0; font-family:var(--serif); font-weight:600; font-size:1.15rem; letter-spacing:-.01em; flex:1; min-width:0}
+#aseoRoot .top small{display:block; font-family:'Inter'; font-weight:500; font-size:.72rem; color:var(--head-soft); letter-spacing:0}
+#aseoRoot .proto{background:var(--ochre); color:#1A1306; font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; text-align:center; padding:3px 8px}
+#aseoRoot .ghost-btn{background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); color:#fff; border-radius:10px; padding:8px 12px; font-size:.82rem; font-weight:600}
+#aseoRoot .steps{display:flex; gap:6px; margin-top:11px}
+#aseoRoot .steps i{flex:1; height:5px; border-radius:3px; background:rgba(255,255,255,.22)}
+#aseoRoot .steps i.aon{background:var(--ochre)}
+#aseoRoot .stepname{font-size:.74rem; color:var(--head-soft); margin-top:6px; font-weight:600; letter-spacing:.04em; text-transform:uppercase}
+#aseoRoot .body{flex:1; min-height:0; overflow-y:auto; padding:18px max(16px,env(safe-area-inset-left,0px)) 24px max(16px,env(safe-area-inset-right,0px)); -webkit-overflow-scrolling:touch}
+#aseoRoot .q{font-family:var(--serif); font-weight:600; font-size:1.55rem; line-height:1.15; margin:2px 0 14px; letter-spacing:-.015em; text-wrap:balance}
+#aseoRoot .asub{font-size:.8rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--soft); margin:20px 0 9px}
+#aseoRoot .asub span{text-transform:none; letter-spacing:0; font-weight:500}
+#aseoRoot .bar{flex:none; display:flex; gap:10px; padding:12px max(16px,env(safe-area-inset-left,0px)) 14px max(16px,env(safe-area-inset-right,0px)); background:var(--paper); border-top:1px solid var(--line)}
+#aseoRoot .abtn{min-height:58px; border-radius:14px; border:1.5px solid var(--line); background:var(--card); font-weight:700; font-size:1.02rem; padding:0 18px}
+#aseoRoot .abtn.primary{background:var(--btn); color:var(--btn-ink); border-color:var(--btn); flex:1}
+#aseoRoot .abtn.primary:disabled{opacity:.35; cursor:not-allowed}
+#aseoRoot .abtn.big{min-height:78px; font-size:1.2rem; width:100%; border-radius:18px; box-shadow:0 8px 20px var(--shadow)}
+#aseoRoot .abtn.ok{background:var(--ok); border-color:var(--ok); color:#fff}
+#aseoRoot .abtn.awide{width:100%}
+#aseoRoot .torres{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+#aseoRoot .tw{position:relative; border:2px solid var(--line); background:var(--card); border-radius:16px; padding:16px 0 12px; text-align:center; font-family:var(--serif); font-weight:700; font-size:2rem; line-height:1; overflow:hidden}
+#aseoRoot .tw small{display:block; font-family:'Inter'; font-size:.66rem; font-weight:700; letter-spacing:.08em; color:var(--soft); margin-top:6px; text-transform:uppercase}
+#aseoRoot .tw::before{content:""; position:absolute; left:0; right:0; top:0; height:6px; background:var(--c)}
+#aseoRoot .tw.asel{background:var(--c); border-color:var(--c); color:var(--on)}
+#aseoRoot .tw.asel small{color:var(--on); opacity:.85}
+#aseoRoot .comun{margin-top:10px; width:100%; display:flex; align-items:center; justify-content:center; gap:10px; min-height:60px; border-radius:16px; border:2px solid var(--line); background:var(--card); font-weight:700}
+#aseoRoot .comun.asel{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+#aseoRoot .pisos{display:grid; grid-template-columns:repeat(6,1fr); gap:8px}
+#aseoRoot .pisos .p{min-height:54px; border-radius:12px; border:2px solid var(--line); background:var(--card); font-family:var(--serif); font-weight:700; font-size:1.2rem}
+#aseoRoot .pisos .p.asel{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+#aseoRoot .pisos.sub3{grid-template-columns:repeat(3,1fr); margin-top:8px}
+#aseoRoot .pisos.sub3 .p{font-family:'Inter'; font-size:.95rem; font-weight:700}
+#aseoRoot .chips{display:flex; flex-wrap:wrap; gap:8px}
+#aseoRoot .achip{min-height:48px; padding:0 16px; border-radius:99px; border:2px solid var(--line); background:var(--card); font-weight:600; font-size:.98rem}
+#aseoRoot .achip.asel{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+#aseoRoot .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+#aseoRoot .atile{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:104px; padding:10px 6px; border-radius:16px; border:2px solid var(--line); background:var(--card); text-align:center; font-weight:700; font-size:.88rem; line-height:1.15}
+#aseoRoot .atile .ic{font-size:2.1rem; line-height:1}
+#aseoRoot .atile.asel{border-color:var(--ink); background:var(--sel); box-shadow:0 0 0 2px var(--ink)}
+#aseoRoot .quick{display:flex; align-items:center; gap:12px; width:100%; text-align:left; min-height:64px; padding:10px 16px; border-radius:16px; border:2px dashed var(--ochre); background:color-mix(in srgb,var(--ochre) 10%,var(--card)); margin-bottom:16px}
+#aseoRoot .quick b{display:block; font-size:.98rem}
+#aseoRoot .quick span{font-size:.8rem; color:var(--soft)}
+#aseoRoot .sumline{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px}
+#aseoRoot .sum{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border-radius:12px; background:var(--card); border:1.5px solid var(--line); font-weight:600; font-size:.92rem}
+#aseoRoot .sum em{font-style:normal; color:var(--soft); font-size:.74rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em}
+#aseoRoot .photo{display:flex; align-items:center; justify-content:center; gap:12px; width:100%; min-height:132px; border-radius:18px; border:2.5px dashed var(--line); background:var(--card); font-weight:700; font-size:1.1rem; position:relative; overflow:hidden}
+#aseoRoot .photo .cam{font-size:2.4rem}
+#aseoRoot .photo.has{border-style:solid; border-color:var(--ok); padding:0}
+#aseoRoot .photo img{width:100%; height:200px; object-fit:cover; display:block}
+#aseoRoot .photo .retake{position:absolute; right:10px; bottom:10px; background:rgba(14,20,36,.75); color:#fff; border-radius:10px; padding:8px 12px; font-size:.82rem}
+#aseoRoot textarea{width:100%; min-height:84px; resize:none; border-radius:14px; border:2px solid var(--line); background:#fff; color:#1F2A44; padding:12px 14px; font:inherit}
+#aseoRoot .aurg{display:flex; align-items:center; gap:14px; width:100%; text-align:left; min-height:72px; padding:12px 16px; border-radius:16px; border:2px solid var(--line); background:var(--card)}
+#aseoRoot .aurg b{display:block}
+#aseoRoot .aurg span.s{font-size:.8rem; color:var(--soft); font-weight:500}
+#aseoRoot .sw{flex:none; width:54px; height:32px; border-radius:16px; background:var(--line); position:relative; transition:background .15s}
+#aseoRoot .sw::after{content:""; position:absolute; top:3px; left:3px; width:26px; height:26px; border-radius:50%; background:#fff; transition:transform .15s; box-shadow:0 1px 3px rgba(0,0,0,.3)}
+#aseoRoot .aurg.aon{border-color:var(--err); background:color-mix(in srgb,var(--err) 10%,var(--card))}
+#aseoRoot .aurg.aon .sw{background:var(--err)}
+#aseoRoot .aurg.aon .sw::after{transform:translateX(22px)}
+#aseoRoot .hello{font-family:var(--serif); font-weight:600; font-size:1.7rem; margin:2px 0 2px; letter-spacing:-.015em}
+#aseoRoot .hello-s{color:var(--soft); font-size:.92rem; margin:0 0 18px}
+#aseoRoot .rep{background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:12px 14px; margin-bottom:10px}
+#aseoRoot .rep-top{display:flex; align-items:center; gap:8px; margin-bottom:4px}
+#aseoRoot .rep .tag{font-size:.72rem; font-weight:800; padding:2px 9px; border-radius:99px; color:var(--on,#fff); background:var(--c,var(--ink))}
+#aseoRoot .rep .folio{font-family:var(--mono); font-size:.75rem; color:var(--soft)}
+#aseoRoot .rep .st{margin-left:auto; font-size:.78rem; font-weight:700; padding:3px 10px; border-radius:99px; background:color-mix(in srgb,var(--sc) 14%,transparent); color:var(--sc); border:1px solid color-mix(in srgb,var(--sc) 45%,transparent)}
+#aseoRoot .rep h3{margin:0; font-size:1rem}
+#aseoRoot .rep p{margin:2px 0 0; color:var(--soft); font-size:.86rem}
+#aseoRoot .rep-actions{display:flex; justify-content:space-between; align-items:center; margin:18px 0 8px}
+#aseoRoot .rep-actions h2{margin:0; font-size:.8rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--soft)}
+#aseoRoot .linkbtn{background:none; border:none; color:var(--soft); text-decoration:underline; font-size:.88rem; padding:6px 0; font-weight:600}
+#aseoRoot .login{text-align:center; padding-top:10px}
+#aseoRoot .mark{width:84px; height:84px; margin:6px auto 12px; border-radius:24px; background:var(--ink); color:var(--paper); display:grid; place-items:center; font-size:2.4rem; box-shadow:0 8px 20px var(--shadow)}
+#aseoRoot .login h2{font-family:var(--serif); font-size:1.7rem; margin:0 0 4px; letter-spacing:-.015em}
+#aseoRoot .login p.al{color:var(--soft); margin:0 0 18px; font-size:.95rem}
+#aseoRoot .afield{text-align:left; margin-bottom:12px}
+#aseoRoot .afield label{display:block; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--soft); margin-bottom:6px}
+#aseoRoot .inp{width:100%; min-height:56px; border-radius:14px; border:2px solid var(--line); background:#fff; color:#1F2A44; padding:0 16px; font:inherit; font-size:1.1rem}
+#aseoRoot .can{margin-top:20px; text-align:left; background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:14px 16px; font-size:.9rem}
+#aseoRoot .can h4{margin:0 0 6px; font-size:.78rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--soft)}
+#aseoRoot .can ul{margin:0 0 10px; padding:0; list-style:none}
+#aseoRoot .can li{padding:3px 0 3px 26px; position:relative}
+#aseoRoot .can li.y::before{content:"✓"; position:absolute; left:2px; color:var(--ok); font-weight:800}
+#aseoRoot .can li.an::before{content:"✕"; position:absolute; left:3px; color:var(--err); font-weight:800}
+#aseoRoot .adone{text-align:center; padding-top:14px}
+#aseoRoot .check{width:104px; height:104px; margin:0 auto 14px; border-radius:50%; background:var(--ok); color:#fff; display:grid; place-items:center; font-size:3.2rem; animation:apop .35s ease-out}
+@keyframes apop{from{transform:scale(.6); opacity:0} to{transform:scale(1); opacity:1}}
+@media (prefers-reduced-motion:reduce){#aseoRoot .check{animation:none}
+#aseoRoot .sw,
+#aseoRoot .sw::after{transition:none}}
+#aseoRoot .adone h2{font-family:var(--serif); font-size:2rem; margin:0 0 4px}
+#aseoRoot .adone .fol{font-family:var(--mono); font-size:1.1rem; color:var(--soft); margin-bottom:6px}
+#aseoRoot .adone p{margin:0 auto 20px; color:var(--soft); max-width:30ch}
+#aseoRoot .adone .abtn{margin-bottom:10px}
+#aseoRoot .sheet-bg{position:absolute; inset:0; background:rgba(14,20,36,.55); display:flex; align-items:flex-end; z-index:20}
+#aseoRoot .sheet{background:var(--paper); width:100%; max-height:88%; overflow-y:auto; border-radius:22px 22px 0 0; padding:18px max(16px,env(safe-area-inset-left,0px)) 22px max(16px,env(safe-area-inset-right,0px))}
+#aseoRoot .sheet h3{font-family:var(--serif); font-size:1.3rem; margin:0 0 4px}
+#aseoRoot .sheet .lead{margin:0 0 14px; color:var(--soft); font-size:.9rem}
+#aseoRoot .adm{background:var(--card); border:1px solid var(--line); border-left:5px solid var(--c,var(--ink)); border-radius:14px; padding:12px 14px; display:flex; gap:12px; align-items:flex-start}
+#aseoRoot .adm .th{flex:none; width:64px; height:64px; border-radius:12px; background:var(--line); display:grid; place-items:center; font-size:1.8rem; overflow:hidden}
+#aseoRoot .adm .th img{width:100%; height:100%; object-fit:cover}
+#aseoRoot .adm .mid{min-width:0; flex:1}
+#aseoRoot .adm .r1{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:4px}
+#aseoRoot .adm .tg{font-size:.7rem; font-weight:800; padding:2px 8px; border-radius:6px; color:var(--on,#fff); background:var(--c,var(--ink))}
+#aseoRoot .adm .pr{font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:99px; border:1px solid var(--pc); color:var(--pc); background:color-mix(in srgb,var(--pc) 10%,transparent)}
+#aseoRoot .adm .fo{font-family:var(--mono); font-size:.72rem; color:var(--soft)}
+#aseoRoot .adm b{display:block; font-size:1rem}
+#aseoRoot .adm .dt{color:var(--soft); font-size:.84rem; margin:2px 0 6px; overflow-wrap:anywhere}
+#aseoRoot .adm .es{display:inline-block; font-size:.74rem; font-weight:700; padding:2px 9px; border-radius:99px; background:color-mix(in srgb,var(--ok) 14%,transparent); color:var(--ok); border:1px solid color-mix(in srgb,var(--ok) 45%,transparent)}
+#aseoRoot .adm .by{display:block; margin-top:6px; font-size:.78rem; color:var(--soft)}
+#aseoRoot .rules{margin:14px 0 14px; padding:0; list-style:none; font-size:.88rem; color:var(--soft)}
+#aseoRoot .rules li{padding:4px 0 4px 22px; position:relative}
+#aseoRoot .rules li::before{content:"→"; position:absolute; left:0; color:var(--ochre); font-weight:800}
+#aseoRoot .nav{flex:none; display:grid; grid-template-columns:repeat(3,1fr); background:var(--card); border-top:1px solid var(--line); padding:6px max(10px,env(safe-area-inset-left,0px)) 8px max(10px,env(safe-area-inset-right,0px))}
+#aseoRoot .nav button{position:relative; background:none; border:none; border-radius:12px; min-height:60px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-size:.74rem; font-weight:700; color:var(--soft)}
+#aseoRoot .nav button .i{font-size:1.5rem; line-height:1}
+#aseoRoot .nav button.aon{color:var(--ink); background:var(--sel)}
+#aseoRoot .nav .abadge{position:absolute; top:4px; left:calc(50% + 8px); min-width:20px; height:20px; padding:0 5px; border-radius:10px; background:var(--err); color:#fff; font-size:.72rem; display:grid; place-items:center}
+#aseoRoot .soon{display:inline-block; font-size:.66rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; background:var(--ochre); color:#1A1306; border-radius:6px; padding:2px 7px; vertical-align:middle}
+#aseoRoot .pcard{display:block; width:100%; text-align:left; margin-top:14px; background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:14px 16px}
+#aseoRoot .pcard .r{display:flex; align-items:center; gap:10px}
+#aseoRoot .pcard b{font-size:1.02rem}
+#aseoRoot .pcard .an{margin-left:auto; font-family:var(--serif); font-weight:700; font-size:1.3rem}
+#aseoRoot .prog{height:9px; border-radius:5px; background:var(--line); margin-top:10px; overflow:hidden}
+#aseoRoot .prog i{display:block; height:100%; background:var(--ok); border-radius:5px; transition:width .25s}
+#aseoRoot .newtag{display:inline-block; margin-top:8px; font-size:.78rem; font-weight:700; color:var(--warn)}
+#aseoRoot .pgroup{margin-bottom:18px}
+#aseoRoot .pgroup h3{margin:0 0 8px; font-size:.82rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--soft); display:flex; align-items:center; gap:8px}
+#aseoRoot .pgroup h3 .c{margin-left:auto; font-family:var(--mono); font-weight:500; letter-spacing:0}
+#aseoRoot .task{display:flex; align-items:center; gap:14px; width:100%; text-align:left; min-height:62px; padding:10px 14px; border-radius:14px; border:1.5px solid var(--line); background:var(--card); margin-bottom:8px}
+#aseoRoot .task .bx{flex:none; width:32px; height:32px; border-radius:9px; border:2.5px solid var(--soft); display:grid; place-items:center; color:transparent; font-weight:800; font-size:1.1rem}
+#aseoRoot .task .tx{flex:1; min-width:0; font-weight:600; line-height:1.25}
+#aseoRoot .task .tx small{display:block; font-weight:500; color:var(--soft); font-size:.78rem; margin-top:2px}
+#aseoRoot .task.adone{background:color-mix(in srgb,var(--ok) 9%,var(--card)); border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+#aseoRoot .task.adone .bx{background:var(--ok); border-color:var(--ok); color:#fff}
+#aseoRoot .task.adone .tx{text-decoration:line-through; color:var(--soft)}
+#aseoRoot .task.special{border-color:var(--ochre); background:color-mix(in srgb,var(--ochre) 11%,var(--card))}
+#aseoRoot .task.special.adone{border-color:color-mix(in srgb,var(--ok) 40%,var(--line)); background:color-mix(in srgb,var(--ok) 9%,var(--card))}
+#aseoRoot .from{display:inline-block; font-size:.68rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; background:var(--ochre); color:#1A1306; border-radius:6px; padding:1px 7px; margin-bottom:3px}
+#aseoRoot .allok{text-align:center; padding:14px; border-radius:16px; background:color-mix(in srgb,var(--ok) 14%,var(--card)); border:1.5px solid var(--ok); font-weight:700; margin-bottom:14px}
+#aseoRoot .view{position:relative; height:250px; border-radius:20px; background:#0E1424; overflow:hidden; display:grid; place-items:center; color:#C7CBD6; text-align:center; padding:0 28px; font-size:.95rem}
+#aseoRoot .view i{position:absolute; width:38px; height:38px; border:4px solid #fff; opacity:.9}
+#aseoRoot .view i:nth-child(1){left:36px; top:30px; border-right:none; border-bottom:none; border-top-left-radius:10px}
+#aseoRoot .view i:nth-child(2){right:36px; top:30px; border-left:none; border-bottom:none; border-top-right-radius:10px}
+#aseoRoot .view i:nth-child(3){left:36px; bottom:30px; border-right:none; border-top:none; border-bottom-left-radius:10px}
+#aseoRoot .view i:nth-child(4){right:36px; bottom:30px; border-left:none; border-top:none; border-bottom-right-radius:10px}
+#aseoRoot .view::after{content:""; position:absolute; left:50px; right:50px; height:3px; background:var(--ochre); box-shadow:0 0 12px var(--ochre); animation:ascan 2.4s ease-in-out infinite}
+@keyframes ascan{0%,100%{top:44px} 50%{top:204px}}
+@media (prefers-reduced-motion:reduce){#aseoRoot .view::after{animation:none; top:50%}
+#aseoRoot .prog i{transition:none}}
+#aseoRoot .qrlist .it{display:flex; align-items:center; gap:14px; width:100%; text-align:left; min-height:76px; padding:10px 14px; border-radius:16px; border:1.5px solid var(--line); background:var(--card); margin-bottom:10px}
+#aseoRoot .qrlist .it b{display:block}
+#aseoRoot .qrlist .it span.s{color:var(--soft); font-size:.82rem}
+#aseoRoot .qrbox{flex:none; width:56px; height:56px; background:#fff; border-radius:8px; padding:3px; border:1px solid var(--line)}
+#aseoRoot .qrbox svg{width:100%; height:100%; display:block}
+#aseoRoot .spacehead{display:flex; gap:14px; align-items:center; background:var(--card); border:1.5px solid var(--line); border-radius:18px; padding:14px; margin-bottom:16px}
+#aseoRoot .spacehead .qrbox{width:68px; height:68px}
+#aseoRoot .spacehead h2{margin:0; font-family:var(--serif); font-size:1.35rem; line-height:1.15}
+#aseoRoot .spacehead p{margin:3px 0 0; color:var(--soft); font-size:.84rem}
+#aseoRoot .save{display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:58px; border-radius:14px; border:2px solid var(--ink); background:transparent; font-weight:700; margin:6px 0 4px}
+#aseoRoot .save.aon{border-color:var(--ok); color:var(--ok); background:color-mix(in srgb,var(--ok) 9%,transparent)}
+#aseoRoot .ahint{font-size:.82rem; color:var(--soft); margin:6px 2px 12px}
+#aseoRoot .err{color:var(--err); font-weight:700; font-size:.92rem; margin:-4px 0 10px; text-align:left}
+#aseoRoot .blk{background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:14px; margin-bottom:12px}
+#aseoRoot .blk h4{margin:0 0 4px; font-size:1rem}
+#aseoRoot .blk p.m{margin:0 0 10px; color:var(--soft); font-size:.84rem}
+#aseoRoot .arow{display:flex; align-items:center; gap:12px; padding:8px 0; border-top:1px solid var(--line)}
+#aseoRoot .arow:first-of-type{border-top:none}
+#aseoRoot .arow .qrbox{width:46px; height:46px}
+#aseoRoot .arow b{display:block; font-size:.92rem}
+#aseoRoot .arow span.s{color:var(--soft); font-size:.78rem}
+#aseoRoot .arow .pz{margin-left:auto; font-family:var(--mono); font-size:.8rem; color:var(--soft)}
+#aseoRoot .mini{width:100%; min-height:50px; border-radius:12px; border:2px solid var(--line); background:#fff; color:#1F2A44; padding:0 14px; font:inherit; margin-bottom:8px}
+#aseoRoot .atoast{position:absolute; left:16px; right:16px; bottom:84px; z-index:30; background:var(--ink); color:var(--paper); padding:13px 16px; border-radius:14px; font-weight:600; box-shadow:0 8px 22px var(--shadow); text-align:center}
+#aseoRoot button.arow{width:100%; background:none; border:none; border-top:1px solid var(--line); text-align:left; font:inherit; color:inherit; cursor:pointer; min-height:62px}
+#aseoRoot .erow{display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; align-items:center; margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--line)}
+#aseoRoot .erow .mini{flex:1 1 100%; min-width:0; margin:0}
+#aseoRoot .ib{flex:none; width:56px; height:44px; border-radius:10px; border:2px solid var(--line); background:var(--card); font-size:.85rem; font-weight:700}
+#aseoRoot .ib.del{color:var(--err)}
+#aseoRoot .label{margin-top:12px; text-align:center; background:#fff; color:#1F2A44; border:2px dashed #9aa3b5; border-radius:14px; padding:14px 12px}
+#aseoRoot .label .lq{width:150px; height:150px; margin:0 auto 8px}
+#aseoRoot .label .lq svg{width:100%; height:100%; display:block}
+#aseoRoot .label b{display:block; font-family:var(--serif); font-size:1.15rem}
+#aseoRoot .label span{display:block; font-size:.82rem; color:#4A5568}
+#aseoRoot .label small{display:block; margin-top:6px; font-size:.74rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#1F2A44}
+#aseoRoot .srow{display:flex; align-items:center; gap:8px; margin-bottom:8px}
+#aseoRoot .srow .cd{flex:none; font-family:var(--mono); font-size:.95rem; font-weight:500; color:var(--soft); width:3.6em}
+#aseoRoot .srow .mini{flex:1; min-width:0; margin:0; min-height:46px}
+#aseoRoot .srow.off .mini{opacity:.5; text-decoration:line-through}
+#aseoRoot .tgl{flex:none; background:none; border:none; padding:6px 2px}
+#aseoRoot .tgl:disabled{opacity:.3}
+#aseoRoot .tgl .sw{display:block}
+#aseoRoot .tgl.aon .sw{background:var(--ok)}
+#aseoRoot .tgl.aon .sw::after{transform:translateX(22px)}
+/* ===== Admin · Aseo ===== */
+.as-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin:4px 0 12px}
+.as-head h2{margin:0; font-family:var(--serif); font-size:1.35rem}
+.as-head p{margin:2px 0 0; color:var(--text-dim); font-size:.84rem}
+.as-card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px}
+.as-card h3{margin:0 0 2px; font-size:1rem; font-family:var(--serif)}
+.as-card p.m,.as-m{color:var(--text-dim); font-size:.8rem}
+.as-card p.m{margin:0 0 10px}
+.as-err{background:#C1544B18; color:#C1544B; border:1px solid #C1544B55; border-radius:10px; padding:10px 12px; font-size:.86rem; margin-bottom:12px}
+.as-row{display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--line)}
+.as-btn{width:100%; background:none; border:none; border-top:1px solid var(--line); text-align:left; font:inherit; color:inherit; cursor:pointer}
+.as-bar{height:8px; border-radius:4px; background:var(--line); overflow:hidden; margin-top:5px}
+.as-bar i{display:block; height:100%; background:#3F7D6B; border-radius:4px}
+.as-input{width:100%; background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:.92rem; color:var(--text); font-family:inherit}
+.as-sub{font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--text-dim); margin:14px 0 2px}
+.as-pill{display:inline-block; font-size:.7rem; font-weight:700; padding:2px 8px; border-radius:99px; border:1px solid var(--line); color:var(--text-dim); white-space:nowrap}
+.as-pill.ok{color:#3F7D6B; border-color:#3F7D6B66; background:#3F7D6B14}
+.as-qr{flex:none; width:54px; height:54px; background:#fff; border:1px solid var(--line); border-radius:6px; padding:2px}
+.as-qr svg{width:100%; height:100%; display:block}
+.as-blk{background:var(--panel-alt); border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px}
+.as-lb{display:block; font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--text-dim); margin:10px 0 4px}
+.as-lb:first-child{margin-top:0}
+.as-prow{display:flex; align-items:center; gap:8px; margin-bottom:6px}
+.as-prow.off .as-input{opacity:.5; text-decoration:line-through}
+.as-code{flex:none; width:3.6em; font-size:.88rem; color:var(--text-dim)}
+.as-tgl{flex:none; width:46px; height:28px; border-radius:14px; border:none; background:var(--line); position:relative; cursor:pointer; padding:0}
+.as-tgl i{position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#fff; transition:transform .15s; box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.as-tgl.on{background:#3F7D6B}
+.as-tgl.on i{transform:translateX(18px)}
+.as-trow{margin-bottom:10px}
+.as-tb{display:flex; gap:6px; margin-top:4px; justify-content:flex-end}
+.as-chk{display:flex; align-items:flex-start; gap:8px; margin-top:10px; font-size:.82rem; color:var(--text-dim)}
+.as-chk input{margin-top:3px}
+.as-label{text-align:center; background:#fff; color:#1F2A44; border:2px dashed #9aa3b5; border-radius:12px; padding:12px}
+.as-lq{width:150px; height:150px; margin:0 auto 6px}
+.as-lq svg{width:100%; height:100%; display:block}
+.as-label b{display:block; font-family:var(--serif); font-size:1.05rem}
+.as-label span{display:block; font-size:.8rem; color:#4A5568}
+.as-label small{display:block; margin-top:5px; font-size:.7rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase}
+
 </style>
 </head>
 <body>
@@ -553,6 +815,7 @@
     </div>
     <button class="btn btn-primary" id="loginBtn" onclick="submitLogin()">Ingresar</button>
     <div class="err-msg hidden" id="loginErr"></div>
+    <div style="text-align:center; margin-top:16px;"><a href="#" onclick="Aseo.open(); return false;" style="color:var(--text-dim); font-size:.86rem;">🧹 Soy del personal de aseo</a></div>
   </div>
 </div>
 
@@ -576,6 +839,8 @@
 </div>
 
 <div id="toast" class="toast"></div>
+
+<div id="aseoRoot" class="hidden" role="application" aria-label="Reporte rápido · personal de aseo"></div>
 
 <script>
 /* ================= CONFIG / ESTADO ================= */
@@ -662,6 +927,8 @@ function init(){
   CFG = { apiUrl: DEFAULT_API_URL };
   localStorage.setItem('mant_cfg', JSON.stringify(CFG));
 
+  if(window.Aseo && Aseo.shouldOpen()){ Aseo.open({ espacio: Aseo.parseSpaceId(location.hash) }); return; }
+
   const sessionUser = sessionStorage.getItem('mant_session_user');
   if(sessionUser){
     CURRENT_USER = JSON.parse(sessionUser);
@@ -722,7 +989,7 @@ async function doLogin(nombre, email, codigo, remember, silent){
   try {
     const res = await apiPost(payload);
     if(res.success){
-      CURRENT_USER = { nombre, email, rol: res.rol };
+      CURRENT_USER = { nombre, email, rol: res.rol, codigo: (res.rol === 'Admin' ? codigo : '') };
       sessionStorage.setItem('mant_session_user', JSON.stringify(CURRENT_USER));
       if(remember){ localStorage.setItem('mant_remember', JSON.stringify({nombre, email, codigo})); }
       else { localStorage.removeItem('mant_remember'); }
@@ -858,7 +1125,8 @@ function renderTabs(){
   const dashTab = `<div class="tab ${STATE.view==='dashboard'?'active':''}" onclick="selectDashboard()">📊 Panel</div>`;
   const planTab = `<div class="tab ${STATE.view==='plan'?'active':''}" onclick="selectPlan()">📅 Plan</div>`;
   const infTab = `<div class="tab ${STATE.view==='informes'?'active':''}" onclick="selectInformes()">🖨️ Informes</div>`;
-  document.getElementById('tabsRow').innerHTML = homeTab + torreTabs + dashTab + planTab + fugasTab + deptosTab + infTab;
+  const aseoTab = `<div class="tab ${STATE.view==='aseo'?'active':''}" onclick="selectAseo()">🧹 Aseo</div>`;
+  document.getElementById('tabsRow').innerHTML = homeTab + torreTabs + dashTab + planTab + fugasTab + deptosTab + aseoTab + infTab;
 }
 function selectHome(){ STATE.view='home'; if(STATE.home) STATE.home.alerta=null; renderTabs(); renderAll(); window.scrollTo({top:0,behavior:'smooth'}); }
 function selectAlerta(key){ ensureHomeState(); STATE.home.alerta=key; STATE.view='alerta'; renderTabs(); renderAll(); window.scrollTo({top:0,behavior:'smooth'}); }
@@ -885,7 +1153,7 @@ function renderSummary(){
 /* ================= RENDER PRINCIPAL ================= */
 function renderAll(){
   renderSummary();
-  const onHome = (STATE.view === 'home' || STATE.view === 'alerta' || STATE.view === 'informes');
+  const onHome = (STATE.view === 'home' || STATE.view === 'alerta' || STATE.view === 'informes' || STATE.view === 'aseo');
   document.getElementById('summaryRow').style.display = onHome ? 'none' : 'flex';
   if(STATE.view === 'home'){
     renderHome();
@@ -901,6 +1169,8 @@ function renderAll(){
     renderFugas();
   } else if(STATE.view === 'deptos'){
     renderDeptos();
+  } else if(STATE.view === 'aseo'){
+    renderAseoAdmin();
   } else if(STATE.view === 'simple'){
     renderSimple();
   } else {
@@ -913,7 +1183,7 @@ function renderItemRow(i){
   const color = ESTADO_COLORS[est] || '#8A8A80';
   const staleBadge = isStale(i) ? ` <span class="stale-badge">⏰ Sin movimiento ${diasEntre(i.Fecha_Ultima_Actualizacion||i.Fecha_Deteccion)}d</span>` : '';
   const urgentPrefix = esUrgente(i) ? '🚨 ' : '';
-  const seguimientoTag = esSeguimiento(i) ? ' <span class="stale-badge" style="color:#2F6FA8">📌 Seguimiento</span>' : '';
+  const seguimientoTag = (esSeguimiento(i) ? ' <span class="stale-badge" style="color:#2F6FA8">📌 Seguimiento</span>' : '') + (i.Reportado_Por ? ' <span class="stale-badge" style="color:#3F7D6B">🧹 Aseo</span>' : '');
   return `<div class="item-row" onclick="openItemModal('${i.Folio}')" style="${esUrgente(i)?'background:#C1544B14':''}">
       <div class="dot" style="background:${color}"></div>
       <div class="item-main">
@@ -2182,7 +2452,7 @@ const ZONAS_TORRE = ['Pasillo','Shaft','Escalera de emergencia','Subterráneo','
 const ZONAS_NIVEL = ['Subterráneo','Bodega']; // piden nivel -1/-2/-3
 const ZONAS_EXTRA_COMUN = ['Estacionamiento','Jardines','Juegos infantiles','Quinchos','Basureros','Conserjería']; // zonas que pertenecen a una torre (y piso)
 function esZonaTorre(z){ return ZONAS_TORRE.includes(z); }
-const CAT_ICONS = [[/filtr|fuga|gotera/i,'💧'],[/monitor/i,'🖥️'],[/jard|pasto/i,'🌳'],[/juego/i,'🛝'],[/quincho/i,'🔥'],[/basurero/i,'🗑️'],[/bodega/i,'🧰'],[/luz|luces|ilumin/i,'💡'],[/el[eé]ctric|enchuf/i,'⚡'],[/puert/i,'🚪'],[/pintur/i,'🎨'],[/sucied|limpi|aseo/i,'🧹'],[/manilla|cerradura/i,'🔧'],[/emerg|cartel/i,'🪧'],[/c[aá]mar/i,'📷'],[/ascens/i,'🛗'],[/piso|suelo|baldos/i,'🧱'],[/cielo|techo/i,'🏚️'],[/ventan|vidrio/i,'🪟'],[/timbre|citof/i,'🔔']];
+const CAT_ICONS = [[/filtr|fuga|gotera/i,'💧'],[/monitor/i,'🖥️'],[/jard|pasto/i,'🌳'],[/juego/i,'🛝'],[/quincho/i,'🔥'],[/basurero/i,'🗑️'],[/bodega/i,'🧰'],[/luz|luces|ilumin/i,'💡'],[/el[eé]ctric|enchuf/i,'⚡'],[/puert/i,'🚪'],[/pintur/i,'🎨'],[/sucied|limpi|aseo/i,'🧹'],[/plaga|olor/i,'🐀'],[/manilla|cerradura/i,'🔧'],[/emerg|cartel/i,'🪧'],[/c[aá]mar/i,'📷'],[/ascens/i,'🛗'],[/piso|suelo|baldos/i,'🧱'],[/cielo|techo/i,'🏚️'],[/ventan|vidrio/i,'🪟'],[/timbre|citof/i,'🔔']];
 function catIcon(c){ for(const [re,ic] of CAT_ICONS){ if(re.test(c)) return ic; } return '🔧'; }
 
 function openReportWizard(opts){
@@ -2637,6 +2907,7 @@ function itemDetailHtml(item){
     <div class="kv"><div class="k">Detectado</div><div>${item.Fecha_Deteccion || '—'} ${diasDetTxt && est!=='Resuelto' ? '('+diasEntre(item.Fecha_Deteccion)+'d)' : ''}</div></div>
     ${diasResTxt ? `<div class="kv"><div class="k">Resolución</div><div>${diasResTxt}</div></div>` : ''}
     <div class="kv"><div class="k">Última actualización</div><div>${item.Fecha_Ultima_Actualizacion || '—'} · ${item.Actualizado_Por||'—'}</div></div>
+    ${item.Reportado_Por ? `<div class="kv"><div class="k">Reportado por</div><div>🧹 ${item.Reportado_Por}</div></div>` : ''}
 
     ${nivelesBlockHtml(item)}
 
@@ -3595,6 +3866,657 @@ function guiaRender(){
     ${last ? '' : '<button class="wz-link" style="display:block;margin:6px auto 0" onclick="closeModal()">Saltar guía</button>'}`);
 }
 function guiaIr(d){ GUIA_I = Math.max(0, Math.min(guiaPasos().length-1, GUIA_I + d)); guiaRender(); }
+
+</script>
+<script>
+/* qrcode-generator 1.4.4 (Kazuhiko Arase, licencia MIT) · genera los QR de las etiquetas de cada espacio */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
+<script>
+/* ================= ADMIN · ASEO (pantalla dentro de la app de mantención) ================= */
+var ASEO = { data:null, loading:false, err:'', pd:null, pfilter:'all', ed:null };
+
+function aEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function aseoBaseUrl(){ return (location.protocol==='http:'||location.protocol==='https:') ? (location.origin+location.pathname) : 'https://patricioromov-ai.github.io/mantencion/'; }
+function aseoQrUrl(id){ return aseoBaseUrl()+'#e='+id; }
+function aseoQrSvg(id){
+  try{ var q=qrcode(0,'M'); q.addData(aseoQrUrl(id)); q.make(); return q.createSvgTag({cellSize:4, margin:2, scalable:true}); }
+  catch(e){ return '<div style="padding:8px;font-size:.7rem">No se pudo generar el QR</div>'; }
+}
+function aseoReq(payload){
+  return apiPost(Object.assign({ admin_codigo:(CURRENT_USER&&CURRENT_USER.codigo)||'', usuario:CURRENT_USER?CURRENT_USER.nombre:'', email:CURRENT_USER?CURRENT_USER.email:'', userAgent:navigator.userAgent }, payload));
+}
+function selectAseo(){ STATE.view='aseo'; renderTabs(); renderAll(); window.scrollTo({top:0,behavior:'smooth'}); aseoLoad(); }
+function aseoLoad(){
+  if(!(CURRENT_USER && CURRENT_USER.codigo)){ ASEO.err='Para administrar Aseo, cierra la sesión y vuelve a entrar con tu código de Administración.'; renderAseoAdmin(); return; }
+  ASEO.loading=true; ASEO.err=''; renderAseoAdmin();
+  aseoReq({action:'aseoAdminList'}).then(function(res){
+    ASEO.loading=false;
+    if(res.success){ ASEO.data=res; } else { ASEO.err=res.error||'No se pudo cargar'; }
+    if(STATE.view==='aseo') renderAseoAdmin();
+  }).catch(function(){ ASEO.loading=false; ASEO.err='No se pudo conectar. Revisa tu internet e intenta de nuevo.'; if(STATE.view==='aseo') renderAseoAdmin(); });
+}
+function aseoPersonaNombre(c){ var p=(ASEO.data&&ASEO.data.personal||[]).filter(function(x){return x.codigo===c;})[0]; return p?p.nombre:''; }
+function aseoLoc(e){ if(!e.torre) return ''; if(e.torre==='Z') return 'Áreas comunes'+(e.zona?' · '+e.zona:''); return 'Torre '+e.torre+(e.piso!==''?' · Piso '+e.piso:'')+(e.zona?' · '+e.zona:''); }
+
+function renderAseoAdmin(){
+  var host=document.getElementById('mainList'); if(!host) return;
+  var keepTxt=(document.getElementById('asTxt')||{}).value||'', keepDest=(document.getElementById('asDest')||{}).value||'';
+  var d=ASEO.data, h='<div class="as-head"><div><h2>🧹 Aseo</h2><p>Personal, pautas por espacio, QR y tareas puntuales.</p></div><button class="btn btn-ghost btn-sm" onclick="aseoLoad()">↻ Actualizar</button></div>';
+  if(ASEO.err) h+='<div class="as-err">'+aEsc(ASEO.err)+'</div>';
+  if(!d){ host.innerHTML=h+(ASEO.loading?'<p class="as-m">Cargando…</p>':''); return; }
+  var nombrados=d.personal.filter(function(p){return p.nombre;}).length;
+  var act=d.personal.filter(function(p){return p.nombre&&p.activo;});
+  var tot=d.cumplimiento.reduce(function(a,c){return a+c.total;},0), ok=d.cumplimiento.reduce(function(a,c){return a+c.hechas;},0);
+  var pct=tot?Math.round(ok/tot*100):0;
+
+  /* cumplimiento */
+  h+='<div class="as-card"><h3>Cumplimiento de hoy</h3><p class="m">'+(tot?ok+' de '+tot+' tareas hechas ('+pct+'%)':'Nadie tiene tareas asignadas hoy.')+'</p>';
+  d.cumplimiento.slice().sort(function(a,b){return (a.hechas/a.total)-(b.hechas/b.total);}).forEach(function(c){
+    var p=Math.round(c.hechas/c.total*100);
+    h+='<div class="as-row" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;font-size:.88rem"><b>'+aEsc(c.nombre)+' <span class="mono as-m">'+aEsc(c.codigo)+'</span></b><span class="mono">'+c.hechas+'/'+c.total+'</span></div><div class="as-bar"><i style="width:'+p+'%;'+(p===100?'':'background:#CF6A1F')+'"></i></div></div>';
+  });
+  h+='</div>';
+
+  /* tarea puntual */
+  h+='<div class="as-card"><h3>Enviar una tarea puntual</h3><p class="m">Le llega al celular de la persona y aparece arriba en “Mi pauta”.</p>'+
+    '<select id="asDest" class="as-input"><option value="*">Todas las personas ('+act.length+')</option>'+act.map(function(p){return '<option value="'+p.codigo+'">'+aEsc(p.nombre)+' · '+p.codigo+'</option>';}).join('')+'</select>'+
+    '<input id="asTxt" class="as-input" style="margin-top:8px" maxlength="200" placeholder="Ej: Limpiar derrame en ascensor Torre D">'+
+    '<button class="btn btn-primary" id="asSend" onclick="aseoSendTask()">Enviar tarea</button>';
+  if(d.puntuales.length){
+    h+='<div class="as-sub">Enviadas hoy y pendientes</div>'+d.puntuales.map(function(t){
+      return '<div class="as-row"><span style="flex:1;font-size:.86rem"><b>'+aEsc(t.nombre||t.codigo)+'</b> · '+aEsc(t.texto)+'<br><span class="as-m">'+aEsc(t.hora)+'</span></span><span class="as-pill '+(t.hecha?'ok':'')+'">'+(t.hecha?'Hecha ✓':'Pendiente')+'</span></div>';
+    }).join('');
+  }
+  h+='</div>';
+
+  /* espacios */
+  h+='<div class="as-card"><h3>Espacios, pautas y QR</h3><p class="m">Cada espacio tiene su lista de tareas y una etiqueta con QR para pegar ahí.</p>';
+  if(!d.espacios.length) h+='<p class="as-m">Aún no hay espacios. Crea el primero: por ejemplo “Hall y ascensores Torre A”.</p>';
+  d.espacios.forEach(function(e){
+    var asg=e.asignados.indexOf('*')>-1?'Todas las personas':(e.asignados.length?e.asignados.map(aseoPersonaNombre).filter(Boolean).join(', ')||e.asignados.length+' personas':'Sin asignar');
+    h+='<button class="as-row as-btn" onclick="aseoEditEspacio(\''+e.id+'\')"><span class="as-qr">'+aseoQrSvg(e.id)+'</span><span style="flex:1;min-width:0"><b>'+aEsc(e.nombre)+(e.activo?'':' <span class="as-pill">Apagado</span>')+'</b><br><span class="as-m">'+aEsc(e.etiqueta||aseoLoc(e))+'</span><br><span class="as-m">'+e.tareas.length+' tarea'+(e.tareas.length===1?'':'s')+' · '+aEsc(e.frecuencia)+' · '+aEsc(asg)+'</span></span><span class="as-m">›</span></button>';
+  });
+  h+='<div class="btn-row"><button class="btn btn-ghost" onclick="aseoEditEspacio(\'\')">＋ Nuevo espacio</button>'+(d.espacios.length?'<button class="btn btn-ghost" onclick="aseoPrintLabels()">🖨️ Imprimir todas las etiquetas</button>':'')+'</div></div>';
+
+  /* personal */
+  h+='<div class="as-card"><h3>Personal y códigos</h3><p class="m">'+nombrados+' de 60 códigos tienen nombre. Un código sin nombre no puede entrar.</p><button class="btn btn-primary" style="margin-top:0" onclick="aseoOpenPersonal()">Asignar nombres a los códigos</button></div>';
+  host.innerHTML=h;
+  var t2=document.getElementById('asTxt'), d2=document.getElementById('asDest'); if(t2&&keepTxt) t2.value=keepTxt; if(d2&&keepDest) d2.value=keepDest;
+}
+
+function aseoSendTask(){
+  var dest=document.getElementById('asDest').value, txt=document.getElementById('asTxt').value.trim();
+  if(!txt){ showToast('Escribe la tarea'); return; }
+  var b=document.getElementById('asSend'); if(b){ b.disabled=true; b.textContent='Enviando…'; }
+  aseoReq({action:'aseoAdminSendTask', codigo:dest, texto:txt}).then(function(res){
+    if(res.success){ showToast('Tarea enviada a '+res.n+' persona'+(res.n===1?'':'s')); aseoLoad(); }
+    else { showToast(res.error||'No se pudo enviar'); renderAseoAdmin(); }
+  }).catch(function(){ showToast('Sin conexión: no se envió'); renderAseoAdmin(); });
+}
+
+/* ---------- Personal y códigos ---------- */
+function aseoOpenPersonal(){
+  ASEO.pd=ASEO.data.personal.map(function(p){return {codigo:p.codigo,nombre:p.nombre,activo:p.activo};}); ASEO.pfilter='all'; aseoPersRender(0);
+}
+function aseoPersRender(scroll){
+  var pd=ASEO.pd, n=pd.filter(function(p){return p.nombre.trim();}).length;
+  var h='<h2>Personal y códigos</h2><div class="sub">'+n+' de 60 códigos con nombre. Un código sin nombre no entra.</div>'+
+    '<div class="as-blk"><b>Pegar una lista</b><div class="as-m" style="margin:2px 0 6px">Un nombre por línea. Se asignan en orden a los códigos que están sin nombre.</div><textarea id="asBulk" class="as-input" style="min-height:84px" placeholder="Ana Pérez&#10;Luisa Rojas"></textarea><button class="btn btn-ghost btn-sm" style="margin-top:6px" onclick="aseoBulk()">Asignar a los códigos libres</button></div>'+
+    '<div class="chip-row">'+[['all','Todos'],['free','Sin nombre'],['used','Con nombre']].map(function(f){return '<span class="chip '+(ASEO.pfilter===f[0]?'selected':'')+'" onclick="ASEO.pfilter=\''+f[0]+'\';aseoPersRender(document.querySelector(\'.modal\').scrollTop)">'+f[1]+'</span>';}).join('')+'</div>';
+  pd.forEach(function(p,i){
+    var has=!!p.nombre.trim(); if(ASEO.pfilter==='free'&&has) return; if(ASEO.pfilter==='used'&&!has) return;
+    h+='<div class="as-prow'+(has&&!p.activo?' off':'')+'"><span class="mono as-code">'+p.codigo+'</span><input class="as-input" maxlength="60" placeholder="Sin asignar" value="'+aEsc(p.nombre)+'" oninput="ASEO.pd['+i+'].nombre=this.value" aria-label="Nombre del código '+p.codigo+'">'+
+      '<button class="as-tgl '+(p.activo?'on':'')+'" onclick="ASEO.pd['+i+'].activo=!ASEO.pd['+i+'].activo;aseoPersRender(document.querySelector(\'.modal\').scrollTop)" title="Encender o apagar este código" aria-label="Encender o apagar el código '+p.codigo+'"><i></i></button></div>';
+  });
+  h+='<div class="as-m" style="margin:8px 0">El interruptor apaga un código sin borrar el nombre (por ejemplo, si alguien deja de trabajar).</div><div class="btn-row"><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" style="margin-top:0" onclick="aseoSavePersonal()">Guardar</button></div>';
+  showModal(h); var m=document.querySelector('.modal'); if(m) m.scrollTop=scroll||0;
+}
+function aseoBulk(){
+  var lines=(document.getElementById('asBulk').value||'').split(/\n/).map(function(x){return x.trim();}).filter(Boolean), q=0;
+  ASEO.pd.forEach(function(p){ if(q<lines.length && !p.nombre.trim()){ p.nombre=lines[q++]; p.activo=true; } });
+  showToast(q+' nombre'+(q===1?'':'s')+' asignado'+(q===1?'':'s')+(q<lines.length?' · sobraron '+(lines.length-q)+' (no hay más códigos libres)':''));
+  aseoPersRender(0);
+}
+function aseoSavePersonal(){
+  aseoReq({action:'aseoAdminSavePersonal', items:ASEO.pd.map(function(p){return {codigo:p.codigo,nombre:p.nombre.trim(),activo:p.activo};})}).then(function(res){
+    if(res.success){ closeModal(); showToast('Listo: se guardaron los códigos'); aseoLoad(); } else showToast(res.error||'No se pudo guardar');
+  }).catch(function(){ showToast('Sin conexión: no se guardó'); });
+}
+
+/* ---------- Editor de espacio ---------- */
+function aseoEditEspacio(id){
+  var e=id?ASEO.data.espacios.filter(function(x){return x.id===id;})[0]:null;
+  ASEO.ed = e ? JSON.parse(JSON.stringify(e)) : {id:'', nombre:'', etiqueta:'', torre:'', piso:'', zona:'', frecuencia:'Todos los días', activo:true, tareas:['',''], asignados:[]};
+  aseoEdRender(0);
+}
+function aseoEdRender(scroll){
+  var e=ASEO.ed, personas=ASEO.data.personal.filter(function(p){return p.nombre&&p.activo;}), todas=e.asignados.indexOf('*')>-1;
+  var h='<h2>'+(e.id?'Pauta del espacio':'Nuevo espacio')+'</h2><div class="sub">Lo que guardes lo ve el personal asignado al instante.</div>'+
+    '<div class="as-blk"><label class="as-lb">Nombre del espacio</label><input class="as-input" maxlength="80" value="'+aEsc(e.nombre)+'" oninput="ASEO.ed.nombre=this.value" placeholder="Ej: Hall y ascensores">'+
+    '<label class="as-lb">Ubicación (para que el reporte salga con el lugar correcto)</label><div style="display:flex;gap:6px"><select class="as-input" style="flex:1.3" onchange="ASEO.ed.torre=this.value;aseoEdRender(document.querySelector(\'.modal\').scrollTop)"><option value="">Sin ubicación</option>'+['A','B','C','D'].map(function(t){return '<option value="'+t+'"'+(e.torre===t?' selected':'')+'>Torre '+t+'</option>';}).join('')+'<option value="Z"'+(e.torre==='Z'?' selected':'')+'>Áreas comunes</option></select>'+
+    (e.torre&&e.torre!=='Z'?'<input class="as-input" style="flex:.7" type="number" min="-3" max="24" value="'+aEsc(e.piso)+'" oninput="ASEO.ed.piso=this.value" placeholder="Piso">':'')+'</div>'+
+    (e.torre?'<input class="as-input" style="margin-top:6px" maxlength="60" value="'+aEsc(e.zona)+'" oninput="ASEO.ed.zona=this.value" placeholder="'+(e.torre==='Z'?'Lugar (Piscina, Gimnasio…)':'Parte (Pasillo, Hall, Escalera de emergencia…)')+'">':'')+
+    '<label class="as-lb">Nombre en la pauta (opcional)</label><input class="as-input" maxlength="100" value="'+aEsc(e.etiqueta)+'" oninput="ASEO.ed.etiqueta=this.value" placeholder="'+aEsc(aseoLoc(e)||'Ej: Torre A · Hall')+'"></div>';
+  h+='<div class="as-blk"><b>Tareas</b><div class="as-m" style="margin:2px 0 8px">Una por casilla. Cambia el texto, el orden o borra.</div>';
+  e.tareas.forEach(function(t,i){
+    h+='<div class="as-trow"><input class="as-input" maxlength="160" value="'+aEsc(t)+'" oninput="ASEO.ed.tareas['+i+']=this.value" placeholder="Ej: Limpiar y trapear el piso" aria-label="Tarea '+(i+1)+'"><div class="as-tb"><button class="btn btn-ghost btn-sm" onclick="aseoEdMove('+i+',-1)" aria-label="Subir">▲</button><button class="btn btn-ghost btn-sm" onclick="aseoEdMove('+i+',1)" aria-label="Bajar">▼</button><button class="btn btn-ghost btn-sm" style="color:#C1544B" onclick="aseoEdDel('+i+')" aria-label="Borrar">✕</button></div></div>';
+  });
+  h+='<button class="btn btn-ghost btn-sm" onclick="ASEO.ed.tareas.push(\'\');aseoEdRender(document.querySelector(\'.modal\').scrollTop+200)">＋ Agregar tarea</button></div>';
+  h+='<div class="as-blk"><b>Cuándo</b><div class="chip-row">'+['Todos los días','Lunes a viernes','Fin de semana'].map(function(f){return '<span class="chip '+(e.frecuencia===f?'selected':'')+'" onclick="ASEO.ed.frecuencia=\''+f+'\';aseoEdRender(document.querySelector(\'.modal\').scrollTop)">'+f+'</span>';}).join('')+'</div></div>';
+  h+='<div class="as-blk"><b>Quién la hace</b><div class="chip-row"><span class="chip '+(todas?'selected':'')+'" onclick="aseoEdAsg(\'*\')">Todas las personas</span>'+
+    (todas?'':personas.map(function(p){return '<span class="chip '+(e.asignados.indexOf(p.codigo)>-1?'selected':'')+'" onclick="aseoEdAsg(\''+p.codigo+'\')">'+aEsc(p.nombre)+' · '+p.codigo+'</span>';}).join(''))+'</div>'+
+    (!todas&&!personas.length?'<div class="as-m">Primero asigna nombres en “Personal y códigos”.</div>':'')+
+    '<label class="as-chk"><input type="checkbox" '+(e.activo?'checked':'')+' onchange="ASEO.ed.activo=this.checked"> Espacio activo (si lo apagas, la pauta deja de mostrarse y el QR no abre)</label></div>';
+  if(e.id){
+    h+='<div class="as-blk"><b>Etiqueta QR</b><div class="as-m" style="margin:2px 0 8px">Se imprime y se pega en el espacio. El QR solo lleva el nombre del espacio: la pauta no va dentro y siempre pide el código.</div><div class="as-label"><div class="as-lq">'+aseoQrSvg(e.id)+'</div><b>'+aEsc(e.nombre)+'</b><span>'+aEsc(e.etiqueta||aseoLoc(e))+'</span><small>Escanea y entra con tu código</small></div><div class="btn-row"><button class="btn btn-ghost btn-sm" onclick="aseoPrintLabels(\''+e.id+'\')">🖨️ Imprimir etiqueta</button><button class="btn btn-ghost btn-sm" onclick="aseoCopyLink(\''+e.id+'\')">🔗 Copiar enlace</button></div></div>';
+  } else h+='<div class="as-m" style="margin:0 0 8px">Guarda el espacio para ver e imprimir su QR.</div>';
+  h+='<div class="btn-row"><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" id="asEdSave" style="margin-top:0" onclick="aseoSaveEspacio()">Guardar</button></div>';
+  showModal(h); var m=document.querySelector('.modal'); if(m) m.scrollTop=scroll||0;
+}
+function aseoEdMove(i,d){ var t=ASEO.ed.tareas, j=i+d; if(j<0||j>=t.length) return; var x=t[i]; t[i]=t[j]; t[j]=x; aseoEdRender(document.querySelector('.modal').scrollTop); }
+function aseoEdDel(i){ ASEO.ed.tareas.splice(i,1); aseoEdRender(document.querySelector('.modal').scrollTop); }
+function aseoEdAsg(c){
+  var a=ASEO.ed.asignados;
+  if(c==='*'){ ASEO.ed.asignados = a.indexOf('*')>-1 ? [] : ['*']; }
+  else { var i=a.indexOf(c); if(i>-1) a.splice(i,1); else a.push(c); }
+  aseoEdRender(document.querySelector('.modal').scrollTop);
+}
+function aseoSaveEspacio(){
+  var e=ASEO.ed;
+  if(!e.nombre.trim()){ showToast('Ponle un nombre al espacio'); return; }
+  var tareas=e.tareas.map(function(t){return t.trim();}).filter(Boolean);
+  var etq=e.etiqueta.trim()||aseoLoc(e)||e.nombre.trim();
+  var b=document.getElementById('asEdSave'); if(b){ b.disabled=true; b.textContent='Guardando…'; }
+  aseoReq({action:'aseoAdminSaveEspacio', espacio:{id:e.id, nombre:e.nombre.trim(), etiqueta:etq, torre:e.torre, piso:e.piso, zona:e.zona.trim(), frecuencia:e.frecuencia, activo:e.activo, tareas:tareas, asignados:e.asignados}}).then(function(res){
+    if(res.success){ closeModal(); showToast('Pauta guardada'); aseoLoad(); }
+    else { showToast(res.error||'No se pudo guardar'); if(b){ b.disabled=false; b.textContent='Guardar'; } }
+  }).catch(function(){ showToast('Sin conexión: no se guardó'); if(b){ b.disabled=false; b.textContent='Guardar'; } });
+}
+function aseoCopyLink(id){
+  var u=aseoQrUrl(id);
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(function(){ showToast('Enlace copiado'); },function(){ showToast(u); }); }
+  else showToast(u);
+}
+function aseoPrintLabels(id){
+  var list=ASEO.data.espacios.filter(function(e){return e.activo && (!id || e.id===id);});
+  if(!list.length){ showToast('No hay espacios activos para imprimir'); return; }
+  var w=window.open('','_blank');
+  if(!w){ showToast('Permite las ventanas emergentes para imprimir'); return; }
+  var labels=list.map(function(e){
+    return '<div class="l"><div class="q">'+aseoQrSvg(e.id)+'</div><h2>'+aEsc(e.nombre)+'</h2><p>'+aEsc(e.etiqueta||aseoLoc(e))+'</p><small>Escanea con la cámara del celular<br>y escribe tu código</small><em>Jardines de Vicuña Mackenna</em></div>';
+  }).join('');
+  w.document.write('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Etiquetas QR · Jardines de Vicuña Mackenna</title><style>'+
+    '@page{size:A4;margin:12mm} body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#1F2A44} .g{display:grid;grid-template-columns:1fr 1fr;gap:8mm}'+
+    '.l{border:2px dashed #9aa3b5;border-radius:10px;padding:8mm 6mm;text-align:center;break-inside:avoid;page-break-inside:avoid} .q{width:62mm;height:62mm;margin:0 auto 4mm} .q svg{width:100%;height:100%}'+
+    'h2{margin:0 0 1mm;font-size:17pt;line-height:1.1} p{margin:0 0 3mm;font-size:11pt;color:#4A5568} small{display:block;font-size:9.5pt;font-weight:bold;letter-spacing:.03em;text-transform:uppercase} em{display:block;margin-top:3mm;font-size:8pt;color:#6b7280;font-style:normal}'+
+    '</style></head><body><div class="g">'+labels+'</div><script>window.onload=function(){setTimeout(function(){window.print();},300);};<\/script></body></html>');
+  w.document.close();
+}
+
+</script>
+<script>
+/* ================= PERFIL ASEO · app del personal ================= */
+(function(){
+  'use strict';
+  var root = document.getElementById('aseoRoot');
+  var TORRES = {A:{c:'var(--ta)',on:'var(--on-a)'},B:{c:'var(--tb)',on:'var(--on-b)'},C:{c:'var(--tc)',on:'var(--on-c)'},D:{c:'var(--td)',on:'var(--on-d)'},Z:{c:'var(--ink)',on:'var(--paper)'}};
+  var ZONAS_TORRE = ['Pasillo','Escalera de emergencia','Shaft','Ascensor','Hall'];
+  var ZONAS_COMUN = [['🏊','Piscina'],['🏋️','Gimnasio'],['🔥','Quincho'],['🌳','Jardines'],['🛝','Juegos infantiles'],['🅿️','Estacionamiento'],['🛋️','Salones'],['🚻','Baños'],['🗑️','Basureros'],['🛎️','Conserjería'],['🧺','Lavandería'],['📍','Otro lugar']];
+  /* [icono, texto que ve la persona, categoría que recibe Mantención] */
+  var CATS = [['💡','Luz o ampolleta','LUCES'],['💧','Filtración o gotera','FILTRACIONES'],['🚪','Puerta o manilla','PUERTAS'],['🪟','Vidrio o ventana','VENTANAS/VIDRIOS'],['🛗','Ascensor','ASCENSOR'],['🗑️','Basura o basurero','BASUREROS'],['🧱','Piso o muro dañado','PISO ROTO'],['⚡','Enchufe o eléctrico','ELÉCTRICA'],['🐀','Plaga o mal olor','PLAGAS/MAL OLOR'],['🪧','Cartel o señal','CARTEL S. EMERGENCIA'],['🎨','Pintura','PINTURA'],['✏️','Otra cosa','OTROS']];
+  var ESTADOS = {'Nuevo':['Enviado','var(--warn)'],'Sin revisar':['Enviado','var(--warn)'],'Pendiente':['Recibido','var(--warn)'],'Derivado':['En arreglo','#2F6FA8'],'En proceso':['En arreglo','#2F6FA8'],'Resuelto':['Resuelto ✓','var(--ok)'],'OK':['Resuelto ✓','var(--ok)'],'Descartado':['Cerrado','var(--soft)']};
+  var AUTH_ERR = {no_existe:1, sin_asignar:1, apagado:1};
+
+  /* ---------- utilidades ---------- */
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function $(id){ return document.getElementById(id); }
+  function lsGet(k,def){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):def; }catch(e){ return def; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } }
+  function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  function apiUrl(){ return (typeof CFG!=='undefined' && CFG && CFG.apiUrl) ? CFG.apiUrl : DEFAULT_API_URL; }
+  function post(payload, ms){
+    var ctrl = (typeof AbortController!=='undefined') ? new AbortController() : null;
+    var t = ctrl ? setTimeout(function(){ ctrl.abort(); }, ms||30000) : null;
+    return fetch(apiUrl(), {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload), signal: ctrl?ctrl.signal:undefined})
+      .then(function(r){ if(t) clearTimeout(t); return r.json(); })
+      .catch(function(e){ if(t) clearTimeout(t); throw e; });
+  }
+  function pisoLbl(p){ var n=parseInt(p,10); if(isNaN(n)) return ''; return n<0 ? 'Subterráneo '+Math.abs(n) : 'Piso '+n; }
+  function locLabel(l){ if(l.torre==='Z') return 'Áreas comunes · '+(l.zona||''); return 'Torre '+l.torre+' · '+pisoLbl(l.piso)+(l.zona?' · '+l.zona:''); }
+  function locOk(){ var l=S.loc; if(!l.torre) return false; if(l.torre==='Z') return !!l.zona; return l.piso!==''; }
+  function torreKey(t){ t=String(t||''); return /^Torre [A-D]$/.test(t) ? t.slice(-1) : 'Z'; }
+  function recLabel(r){ var k=torreKey(r.torre); if(k==='Z') return 'Áreas comunes'+(r.origen?' · '+r.origen:''); var p=pisoLbl(r.piso); return 'Torre '+k+(p?' · '+p:'')+(r.origen?' · '+r.origen:''); }
+  function catIcon(name){ for(var i=0;i<CATS.length;i++){ if(CATS[i][2]===name||CATS[i][1]===name) return CATS[i][0]; } return '🔧'; }
+  function catText(name){ for(var i=0;i<CATS.length;i++){ if(CATS[i][2]===name) return CATS[i][1]; } return name; }
+  function whenLbl(f){
+    var m=/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(String(f||'')); if(!m) return '';
+    var d=new Date(+m[1],+m[2]-1,+m[3]), n=new Date(), a=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+    var days=Math.round((a-d)/86400000);
+    if(days<=0) return 'hoy, '+m[4]+':'+m[5]; if(days===1) return 'ayer'; return 'hace '+days+' días';
+  }
+  function taskRefE(sid,i){ return 'E:'+sid+':'+i; }
+
+  /* ---------- estado ---------- */
+  var S = { screen:'login', step:1, code:'', user:'', err:'', toast:'', busy:false, online:true,
+    loc:{torre:'',piso:'',zona:''}, cat:-1, nota:'', urg:false, photo:'', photoB64:'', last:null, sent:null,
+    pauta:{espacios:[],puntuales:[]}, reportes:[], hoy:'', space:null, pending:'', scanMsg:'', scanning:false, keep:false, offlineSpace:false };
+  var toastT=null, flushing=false, lastHome=0;
+
+  function save(){ lsSet('aseo_session', S.code ? {codigo:S.code, nombre:S.user} : null); }
+  function queue(){ return lsGet('aseo_q', []); }
+  function queuePush(p, rec){
+    var q=queue(); q.push({p:p, rec:rec||null});
+    if(!lsSet('aseo_q', q) && p.foto_base64){ delete p.foto_base64; q[q.length-1].p=p; lsSet('aseo_q', q); }
+  }
+  function savedMap(){ return lsGet('aseo_saved', {}); }
+
+  /* ---------- progreso ---------- */
+  function progress(){
+    var tot=0, ok=0;
+    S.pauta.espacios.forEach(function(e){ e.tareas.forEach(function(t){ tot++; if(t.hecho) ok++; }); });
+    S.pauta.puntuales.forEach(function(t){ tot++; if(t.hecho) ok++; });
+    return {tot:tot, ok:ok, pend:S.pauta.puntuales.filter(function(t){return !t.hecho;}).length};
+  }
+
+  /* ---------- vistas ---------- */
+  function header(){
+    var sub = 'Jardines de Vicuña Mackenna'+(S.code?' · '+esc(S.user)+' · '+esc(S.code):'');
+    var ttl = S.screen==='pauta' ? 'Mi pauta' : (S.screen==='scan') ? 'Escanear espacio' : S.screen==='gate' ? 'Escanear espacio' : S.screen==='espacio' ? esc(S.space.nombre) : 'Reporte rápido';
+    var h = '<div class="top"><div class="top-row"><h1>'+ttl+'<small>'+sub+'</small></h1>';
+    if(S.code && (S.screen==='home'||S.screen==='pauta'||S.screen==='scan')) h += '<button class="ghost-btn" data-a="logout">Salir</button>';
+    h += '</div>';
+    if(S.screen==='wiz'){
+      var names=['¿Dónde?','¿Qué pasó?','Foto y enviar'];
+      h += '<div class="steps">'+[1,2,3].map(function(n){return '<i class="'+(n<=S.step?'aon':'')+'"></i>';}).join('')+'</div><div class="stepname">Paso '+S.step+' de 3 · '+names[S.step-1]+'</div>';
+    }
+    return h+'</div>';
+  }
+  function vLogin(){
+    return '<div class="login"><div class="mark">🧹</div><h2>Hola 👋</h2><p class="al">Escribe tu código de 4 dígitos para entrar.</p>'+
+      '<div class="afield"><label for="uCode">Tu código</label><input class="inp" id="uCode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" value="'+esc(S.code)+'" style="font-family:var(--mono); letter-spacing:.3em; text-align:center; font-size:1.6rem"></div>'+
+      (S.err?'<div class="err" role="alert">'+esc(S.err)+'</div>':'')+
+      '<button class="abtn primary big" data-a="login" style="margin-top:2px"'+(S.busy?' disabled':'')+'>'+(S.busy?'Entrando…':'Entrar')+'</button>'+
+      '<p class="ahint" style="text-align:center">Cada persona tiene su propio código. Si no tienes uno, pídeselo a Administración.</p>'+
+      '<div class="can"><h4>Aquí puedes</h4><ul><li class="y">Reportar una falla en menos de 1 minuto</li><li class="y">Ver si ya la atendieron</li><li class="y">Ver y marcar tu pauta del día</li></ul></div>'+
+      '<button class="linkbtn" data-a="admin" style="margin-top:14px">Soy de Administración o Volante</button></div>';
+  }
+  function vHome(){
+    var pg = progress();
+    var h = '<p class="hello">Hola, '+esc(S.user)+'</p><p class="hello-s">¿Viste algo que arreglar? Avísalo aquí.</p>';
+    h += '<button class="abtn primary big" data-a="new">＋ Reportar una falla</button>';
+    if(S.last && S.last.torre) h += '<div style="height:12px"></div><button class="quick" data-a="same"><span style="font-size:1.7rem">📍</span><div><b>Seguir en el mismo lugar</b><span>'+esc(locLabel(S.last))+'</span></div></button>';
+    if(pg.tot>0){
+      h += '<button class="pcard" data-a="tab" data-v="pauta"><div class="r"><span style="font-size:1.6rem">✅</span><b>Mi pauta de hoy</b><span class="an">'+pg.ok+'/'+pg.tot+'</span></div><div class="prog"><i style="width:'+Math.round(pg.ok/pg.tot*100)+'%"></i></div>'+(pg.pend?'<span class="newtag">● '+pg.pend+' tarea'+(pg.pend>1?'s':'')+' nueva'+(pg.pend>1?'s':'')+' de Administración</span>':'')+'</button>';
+    }
+    h += '<div class="rep-actions"><h2>Mis reportes</h2><button class="linkbtn" data-a="refresh" style="padding:0">↻ Actualizar</button></div>';
+    var pend = queue().filter(function(x){ return x.p.action==='aseoReport' && x.rec; }).map(function(x){ return x.rec; });
+    var list = pend.map(function(r){ return {t:r.t, where:r.where, cat:r.cat, ic:r.ic, st:'__q', when:'en tu celular, sin enviar', folio:'Pendiente'}; })
+      .concat(S.reportes.map(function(r){ return {t:torreKey(r.torre), where:recLabel(r), cat:catText(r.categoria), ic:catIcon(r.categoria), st:r.estado, when:whenLbl(r.fecha), folio:r.folio, urg:r.urgente}; }));
+    if(!list.length) h += '<p class="ahint" style="margin-left:0">Todavía no has reportado nada. Cuando lo hagas, aquí verás si ya lo están arreglando.</p>';
+    h += list.map(function(r){
+      var e = r.st==='__q' ? ['Sin enviar','var(--warn)'] : (ESTADOS[r.st]||[r.st,'var(--soft)']); var T=TORRES[r.t]||TORRES.Z;
+      return '<div class="rep" style="--c:'+T.c+';--on:'+T.on+'"><div class="rep-top"><span class="tag">'+(r.t==='Z'?'Común':'Torre '+esc(r.t))+'</span><span class="folio">'+esc(r.folio)+'</span><span class="st" style="--sc:'+e[1]+'">'+esc(e[0])+'</span></div><h3>'+r.ic+' '+esc(r.cat)+(r.urg?' 🚨':'')+'</h3><p>'+esc(r.where)+' · '+esc(r.when)+'</p></div>';
+    }).join('');
+    return h;
+  }
+  function taskBtn(ref, text, done, extra, special){
+    return '<button class="task '+(done?'adone':'')+(special?' special':'')+'" data-a="chk" data-v="'+esc(ref)+'" data-t="'+esc(text)+'" aria-pressed="'+(done?'true':'false')+'"><span class="bx">✓</span><span class="tx">'+(special?'<span class="from">De Administración'+(extra?' · '+esc(extra):'')+'</span><br>':'')+esc(text)+'</span></button>';
+  }
+  function vPauta(){
+    var pg = progress(); var d = new Date(); var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    var h = '<p class="hello" style="font-size:1.45rem">Hoy, '+dias[d.getDay()]+' '+d.getDate()+'</p>';
+    if(!pg.tot) return h+'<p class="hello-s">No tienes tareas asignadas para hoy.</p><p class="ahint" style="margin-left:0">Cuando Administración te asigne una pauta o te mande una tarea, aparecerá aquí.</p>';
+    h += '<p class="hello-s" style="margin-bottom:10px">'+pg.ok+' de '+pg.tot+' tareas hechas</p><div class="prog" style="margin:0 0 16px"><i style="width:'+Math.round(pg.ok/pg.tot*100)+'%"></i></div>';
+    if(pg.ok===pg.tot) h += '<div class="allok">🎉 ¡Pauta del día completa! Gracias, '+esc(S.user)+'.</div>';
+    if(S.pauta.puntuales.length) h += '<div class="pgroup"><h3>Tarea nueva</h3>'+S.pauta.puntuales.map(function(t){ return taskBtn('T:'+t.id, t.texto, t.hecho, t.hora, true); }).join('')+'</div>';
+    S.pauta.espacios.forEach(function(e){
+      var c=0; e.tareas.forEach(function(t){ if(t.hecho) c++; });
+      h += '<div class="pgroup"><h3>'+esc(e.etiqueta||e.nombre)+'<span class="c">'+c+'/'+e.tareas.length+'</span></h3>'+e.tareas.map(function(t){ return taskBtn(taskRefE(e.id,t.i), t.t, t.hecho); }).join('')+'</div>';
+    });
+    return h;
+  }
+  function vScan(){
+    var h = '<div class="video">'+(S.scanning?'<video id="scanVideo" playsinline muted></video>':'')+
+      '<div class="view" style="position:absolute; inset:0; border-radius:20px; background:transparent"><i></i><i></i><i></i><i></i>'+(S.scanning?'':'<span>Apunta al QR pegado en el espacio</span>')+'</div></div>';
+    h += '<div style="height:12px"></div>';
+    h += S.scanning ? '<button class="abtn awide" data-a="stopscan">Cerrar la cámara</button>' : '<button class="abtn primary awide" data-a="startscan">📷 Abrir la cámara</button>';
+    if(S.scanMsg) h += '<p class="err" style="margin-top:12px">'+esc(S.scanMsg)+'</p>';
+    h += '<p class="ahint">También puedes usar la cámara normal del celular: apunta al QR, toca el aviso y te traerá a esta página. Después te pide tu código.</p>';
+    if(S.pauta.espacios.length){
+      h += '<div class="asub">¿No puedes escanear? <span>Elige tu espacio</span></div><div class="qrlist">';
+      S.pauta.espacios.forEach(function(e){ h += '<button class="it" data-a="space" data-v="'+esc(e.id)+'"><span style="font-size:1.6rem">📍</span><span><b>'+esc(e.nombre)+'</b><span class="s">'+esc(e.etiqueta||'')+'</span></span></button>'; });
+      h += '</div>';
+    }
+    return h;
+  }
+  function vGate(){
+    return '<div class="login" style="padding-top:4px"><div class="spacehead" style="text-align:left"><span style="font-size:2rem">📍</span><div><h2>Pauta del espacio</h2><p>Escaneaste el QR de un espacio.</p></div></div>'+
+      '<h2 style="font-size:1.35rem">Escribe tu código</h2><p class="al" style="margin-bottom:14px">La pauta de este espacio solo la ve quien entra con su código.</p>'+
+      '<div class="afield"><input class="inp" id="gCode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" style="font-family:var(--mono); letter-spacing:.3em; text-align:center; font-size:1.6rem" aria-label="Tu código" value=""></div>'+
+      (S.err?'<div class="err" role="alert">'+esc(S.err)+'</div>':'')+
+      '<button class="abtn primary big" data-a="gate"'+(S.busy?' disabled':'')+'>'+(S.busy?'Abriendo…':'Ver la pauta')+'</button><div style="height:8px"></div><button class="linkbtn" data-a="gateback">‹ Volver</button></div>';
+  }
+  function vEspacio(){
+    var sp=S.space, c=0; sp.tareas.forEach(function(t){ if(t.hecho) c++; });
+    var sv = !!savedMap()[sp.id];
+    var h = '<div class="spacehead"><span style="font-size:2rem">📍</span><div><h2>'+esc(sp.nombre)+'</h2><p>'+esc(sp.etiqueta||'')+'</p><p>'+esc(sp.frecuencia||'')+' · validado con tu código'+(S.offlineSpace?' · sin internet':'')+'</p></div></div>';
+    h += '<div class="pgroup"><h3>Qué hacer aquí<span class="c">'+c+'/'+sp.tareas.length+'</span></h3>'+(sp.tareas.length?sp.tareas.map(function(t){ return taskBtn(taskRefE(sp.id,t.i), t.t, t.hecho); }).join(''):'<p class="ahint" style="margin-left:0">Este espacio todavía no tiene tareas.</p>')+'</div>';
+    h += '<button class="save '+(sv?'aon':'')+'" data-a="savesp">'+(sv?'✓ Pauta guardada en tu celular':'⬇️ Guardar esta pauta en mi celular')+'</button><p class="ahint">'+(sv?'La verás aunque no haya internet en el subterráneo.':'Así la tienes aunque no haya internet en el subterráneo.')+'</p>';
+    return h;
+  }
+  function vStep1(){
+    var l=S.loc, h='';
+    if(S.last && S.last.torre) h += '<button class="quick" data-a="same1"><span style="font-size:1.6rem">📍</span><div><b>Usar el último lugar</b><span>'+esc(locLabel(S.last))+'</span></div></button>';
+    h += '<div class="q">¿En qué torre estás?</div><div class="torres">';
+    ['A','B','C','D'].forEach(function(t){ h += '<button class="tw '+(l.torre===t?'asel':'')+'" style="--c:'+TORRES[t].c+';--on:'+TORRES[t].on+'" data-a="torre" data-v="'+t+'">'+t+'<small>Torre</small></button>'; });
+    h += '</div><button class="comun '+(l.torre==='Z'?'asel':'')+'" data-a="torre" data-v="Z"><span style="font-size:1.5rem">🌳</span> Áreas comunes</button>';
+    if(l.torre && l.torre!=='Z'){
+      h += '<div class="asub">¿En qué piso?</div><div class="pisos">';
+      for(var p=1;p<=24;p++) h += '<button class="p '+(String(l.piso)===String(p)?'asel':'')+'" data-a="piso" data-v="'+p+'">'+p+'</button>';
+      h += '</div><div class="pisos sub3">';
+      [-1,-2,-3].forEach(function(p){ h += '<button class="p '+(String(l.piso)===String(p)?'asel':'')+'" data-a="piso" data-v="'+p+'">Subt. '+p+'</button>'; });
+      h += '</div>';
+      if(l.piso!==''){
+        h += '<div class="asub">¿En qué parte? <span>(si quieres)</span></div><div class="chips">';
+        ZONAS_TORRE.forEach(function(z){ h += '<button class="achip '+(l.zona===z?'asel':'')+'" data-a="zona" data-v="'+esc(z)+'">'+esc(z)+'</button>'; });
+        h += '</div>';
+      }
+    }
+    if(l.torre==='Z'){
+      h += '<div class="asub">¿Qué lugar?</div><div class="grid3">';
+      ZONAS_COMUN.forEach(function(z){ h += '<button class="atile '+(l.zona===z[1]?'asel':'')+'" data-a="zona" data-v="'+esc(z[1])+'"><span class="ic">'+z[0]+'</span>'+esc(z[1])+'</button>'; });
+      h += '</div>';
+    }
+    return h;
+  }
+  function vStep2(){
+    var h = '<div class="sumline"><button class="sum" data-a="step" data-v="1"><em>Lugar</em>'+esc(locLabel(S.loc))+'</button></div><div class="q" style="margin-top:12px">¿Qué pasó?</div><div class="grid3">';
+    CATS.forEach(function(c,i){ h += '<button class="atile '+(S.cat===i?'asel':'')+'" data-a="cat" data-v="'+i+'"><span class="ic">'+c[0]+'</span>'+esc(c[1])+'</button>'; });
+    return h+'</div>';
+  }
+  function otra(){ return S.cat>=0 && CATS[S.cat][2]==='OTROS'; }
+  function vStep3(){
+    var c=CATS[S.cat];
+    var h = '<div class="sumline"><button class="sum" data-a="step" data-v="1"><em>Lugar</em>'+esc(locLabel(S.loc))+'</button><button class="sum" data-a="step" data-v="2"><em>Falla</em>'+c[0]+' '+esc(c[1])+'</button></div>';
+    h += '<div class="asub">Foto <span>(ideal: lo arreglan más rápido)</span></div>';
+    h += '<label class="photo '+(S.photo?'has':'')+'" for="pFile">'+(S.photo?'<img alt="Foto del reporte" src="'+S.photo+'"><span class="retake">Cambiar foto</span>':'<span class="cam">📷</span>Sacar foto')+'<input type="file" id="pFile" accept="image/*" capture="environment" hidden></label>';
+    if(!S.photo) h += '<p class="ahint">No es obligatoria: sin foto también se envía.</p>';
+    h += '<div class="asub">Detalle <span>'+(otra()?'(cuéntanos qué es)':'(opcional)')+'</span></div><textarea id="nota" maxlength="300" placeholder="Ej: parpadea y hace ruido">'+esc(S.nota)+'</textarea>';
+    h += '<div style="height:14px"></div><button class="aurg '+(S.urg?'aon':'')+'" data-a="urg" aria-pressed="'+(S.urg?'true':'false')+'"><span style="font-size:1.8rem">🚨</span><span style="flex:1"><b>Es urgente</b><span class="s">Hay riesgo: agua cayendo, vidrio roto, cable suelto…</span></span><span class="sw"></span></button>';
+    if(S.err) h += '<p class="err" role="alert" style="margin-top:12px">'+esc(S.err)+'</p>';
+    return h;
+  }
+  function vDone(){
+    var s=S.sent;
+    return '<div class="adone"><div class="check">'+(s.queued?'🕓':'✓')+'</div><h2>'+(s.queued?'Guardado en tu celular':'¡Enviado!')+'</h2>'+(s.folio?'<div class="fol">'+esc(s.folio)+'</div>':'')+
+      '<p>'+(s.queued?'No hay internet ahora. Se enviará solo cuando tengas señal.':'Administración ya lo recibió. Gracias, '+esc(S.user)+'.')+'</p>'+
+      '<button class="abtn primary big" data-a="again">＋ Otra falla aquí mismo</button><div style="height:10px"></div>'+
+      '<button class="abtn awide" data-a="new">Cambiar de lugar</button><div style="height:6px"></div>'+
+      '<button class="abtn awide" data-a="home">Terminar</button></div>';
+  }
+  function vNav(){
+    var pg=progress();
+    function b(id,ic,lb,badge){ return '<button class="'+(S.screen===id?'aon':'')+'" data-a="tab" data-v="'+id+'"><span class="i">'+ic+'</span>'+lb+(badge?'<span class="abadge">'+badge+'</span>':'')+'</button>'; }
+    return '<div class="nav">'+b('home','🏠','Inicio')+b('pauta','✅','Mi pauta',pg.pend)+b('scan','📷','Escanear')+'</div>';
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    if(S.screen!=='scan') stopScan();
+    var app = $('aseoApp'); if(!app) return;
+    var b = app.querySelector('.body'); var keepScroll = b ? b.scrollTop : 0;
+    var body, bar='';
+    if(S.screen==='login') body = vLogin();
+    else if(S.screen==='home') body = vHome();
+    else if(S.screen==='pauta') body = vPauta();
+    else if(S.screen==='scan') body = vScan();
+    else if(S.screen==='espacio') body = vEspacio();
+    else if(S.screen==='gate') body = vGate();
+    else if(S.screen==='done') body = vDone();
+    else {
+      body = S.step===1 ? vStep1() : S.step===2 ? vStep2() : vStep3();
+      var canNext = S.step===1 ? locOk() : S.step===2 ? S.cat>=0 : (!otra() || S.nota.trim().length>2);
+      bar = '<div class="bar"><button class="abtn" data-a="back" aria-label="Volver">‹ Volver</button>'+
+        (S.step<3 ? '<button class="abtn primary" data-a="next" '+(canNext?'':'disabled')+'>Siguiente ›</button>'
+                  : '<button class="abtn primary ok" data-a="send" '+(canNext&&!S.busy?'':'disabled')+'>'+(S.busy?'Enviando…':'Enviar reporte ✓')+'</button>')+'</div>';
+    }
+    if(S.code && (S.screen==='home'||S.screen==='pauta'||S.screen==='scan')) bar = vNav();
+    if(S.screen==='espacio') bar = '<div class="bar"><button class="abtn" data-a="espback">‹ Volver</button><button class="abtn primary" data-a="repHere">🚨 Reportar falla aquí</button></div>';
+    app.innerHTML = (S.online?'':'<div class="offline">Sin internet · lo que hagas se enviará solo después</div>')+header()+'<div class="body" id="aseoBody">'+body+'</div>'+bar+(S.toast?'<div class="atoast" role="status">'+esc(S.toast)+'</div>':'');
+    var nb = $('aseoBody'); if(nb) nb.scrollTop = (S.keep ? keepScroll : 0); S.keep=false;
+    var gc=$('gCode'); if(gc && S.screen==='gate' && !S.err) { try{ gc.focus(); }catch(e){} }
+  }
+  function say(t){ S.toast=t; clearTimeout(toastT); toastT=setTimeout(function(){ S.toast=''; S.keep=true; render(); }, 2600); S.keep=true; render(); }
+  function saveNota(){ var n=$('nota'); if(n) S.nota=n.value; }
+
+  /* ---------- datos ---------- */
+  function applyHome(res){
+    S.pauta = res.pauta || {espacios:[],puntuales:[]}; S.reportes = res.reportes || []; S.hoy = res.hoy || '';
+  }
+  function forceLogout(msg){
+    S.code=''; S.user=''; S.pauta={espacios:[],puntuales:[]}; S.reportes=[]; save(); lsDel('aseo_home');
+    S.screen='login'; S.err=msg||''; render();
+  }
+  function loadHome(silent){
+    if(!S.code) return;
+    lastHome = Date.now();
+    post({action:'aseoHome', codigo:S.code}).then(function(res){
+      S.online = true;
+      if(res.success){ applyHome(res); lsSet('aseo_home', res); }
+      else if(AUTH_ERR[res.tipo]) { forceLogout(res.error); return; }
+      if(S.screen!=='wiz' && S.screen!=='gate' && S.screen!=='scan') { S.keep=true; render(); } else if(!S.online) render();
+    }).catch(function(){ S.online=false; if(!silent) say('No hay internet. Mostrando lo último guardado.'); else render(); });
+  }
+  function flushQueue(){
+    if(flushing) return; var q=queue(); if(!q.length) return;
+    flushing=true;
+    (function next(){
+      var q2=queue(); if(!q2.length){ flushing=false; if(S.code) loadHome(true); return; }
+      var item=q2[0];
+      post(item.p).then(function(res){
+        var drop = true;
+        if(!res.success && AUTH_ERR[res.tipo]){ var qq=queue(); qq.shift(); lsSet('aseo_q', qq); flushing=false; if(S.code && item.p.codigo===S.code) forceLogout(res.error); return; }
+        var qa=queue(); qa.shift(); lsSet('aseo_q', qa); S.online=true; next();
+      }).catch(function(){ flushing=false; });
+    })();
+  }
+
+  /* ---------- escáner ---------- */
+  var stream=null, scanTimer=null;
+  function stopScan(){
+    if(scanTimer){ clearInterval(scanTimer); scanTimer=null; }
+    if(stream){ try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} stream=null; }
+    S.scanning=false;
+  }
+  function parseSpaceId(text){ var m=/[#&?]e=([A-Za-z0-9]+)/.exec(String(text||'')); return m?m[1]:''; }
+  function startScan(){
+    if(!('BarcodeDetector' in window) || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      S.scanMsg='Este celular no permite escanear desde aquí. Usa la cámara normal del celular y apunta al QR: te traerá de vuelta a esta página.'; render(); return;
+    }
+    S.scanMsg=''; S.scanning=true; render();
+    navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}, audio:false}).then(function(s){
+      stream=s; var v=$('scanVideo'); if(!v){ stopScan(); return; }
+      v.srcObject=s; try{ v.play(); }catch(e){}
+      var det=new BarcodeDetector({formats:['qr_code']});
+      scanTimer=setInterval(function(){
+        if(!v || v.readyState<2) return;
+        det.detect(v).then(function(r){
+          if(!r || !r.length) return;
+          var id=parseSpaceId(r[0].rawValue);
+          stopScan();
+          if(id) openGate(id); else { S.scanMsg='Ese QR no es de un espacio de la comunidad.'; render(); }
+        }).catch(function(){});
+      }, 450);
+    }).catch(function(){ S.scanning=false; S.scanMsg='No pude abrir la cámara. Revisa el permiso del navegador, o usa la cámara normal del celular.'; render(); });
+  }
+  function openGate(id){ S.pending=id; S.err=''; S.busy=false; S.screen='gate'; try{ history.replaceState(null,'',location.pathname+location.search+'#e='+id); }catch(e){} render(); }
+
+  /* ---------- acciones ---------- */
+  function clearHash(){ try{ if(location.hash) history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+  function startWiz(loc, step){
+    S.loc = loc || {torre:'',piso:'',zona:''}; S.cat=-1; S.nota=''; S.urg=false; S.photo=''; S.photoB64=''; S.err=''; S.busy=false; S.step=step; S.screen='wiz';
+  }
+  function toggleTask(ref, texto){
+    var m=/^E:([A-Za-z0-9]+):(\d+)$/.exec(ref), now=null;
+    function flip(t){ now = !t.hecho; t.hecho = now; }
+    if(m){
+      var sid=m[1], idx=+m[2];
+      S.pauta.espacios.forEach(function(e){ if(e.id===sid) e.tareas.forEach(function(t){ if(t.i===idx) flip(t); }); });
+      if(S.space && S.space.id===sid) S.space.tareas.forEach(function(t){ if(t.i===idx){ if(now===null) flip(t); else t.hecho=now; } });
+      var sv=savedMap(); if(sv[sid] && S.space && S.space.id===sid){ sv[sid].espacio=S.space; lsSet('aseo_saved', sv); }
+    } else {
+      var tid=ref.slice(2);
+      S.pauta.puntuales.forEach(function(t){ if(t.id===tid) flip(t); });
+    }
+    if(now===null) return;
+    queuePush({action:'aseoCheck', codigo:S.code, ref:ref, texto:texto, hecho:now});
+    lsSet('aseo_home', {success:true, codigo:S.code, nombre:S.user, hoy:S.hoy, pauta:S.pauta, reportes:S.reportes});
+    flushQueue();
+  }
+  function sendReport(){
+    if(S.busy) return;
+    var l=S.loc, c=CATS[S.cat];
+    var m = l.torre==='Z' ? {torre:'Común', piso:0, origen:l.zona||''} : {torre:'Torre '+l.torre, piso:parseInt(l.piso,10), origen:l.zona||''};
+    var payload={action:'aseoReport', codigo:S.code, torre:m.torre, piso:m.piso, origen:m.origen, categoria:c[2], detalle:S.nota.trim(), urgente:S.urg,
+      cid:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), userAgent:navigator.userAgent};
+    if(S.photoB64){ payload.foto_base64=S.photoB64; payload.foto_mime='image/jpeg'; }
+    var rec={t:torreKey(m.torre), where:locLabel(l), cat:c[1], ic:c[0]};
+    S.busy=true; S.err=''; render();
+    post(payload).then(function(res){
+      S.busy=false;
+      if(res.success){
+        S.last={torre:l.torre,piso:l.piso,zona:l.zona}; lsSet('aseo_last',S.last);
+        S.sent={folio:res.folio, queued:false}; S.screen='done'; render(); loadHome(true);
+      } else if(AUTH_ERR[res.tipo]){ forceLogout(res.error); }
+      else { S.err='No se pudo enviar: '+(res.error||'error')+'. Intenta de nuevo.'; render(); }
+    }).catch(function(){
+      S.busy=false; queuePush(payload, rec);
+      S.last={torre:l.torre,piso:l.piso,zona:l.zona}; lsSet('aseo_last',S.last);
+      S.online=false; S.sent={folio:'', queued:true}; S.screen='done'; render();
+    });
+  }
+  function doLogin(){
+    var c=$('uCode'); var raw=(c&&c.value||'').trim(); S.code=''; 
+    if(!/^\d{4}$/.test(raw)){ S.err='Escribe los 4 dígitos de tu código.'; render(); var cc=$('uCode'); if(cc) cc.value=raw; return; }
+    S.busy=true; S.err=''; render(); var c2=$('uCode'); if(c2) c2.value=raw;
+    post({action:'aseoLogin', codigo:raw, userAgent:navigator.userAgent}).then(function(res){
+      S.busy=false;
+      if(res.success){ S.code=res.codigo; S.user=res.nombre; S.err=''; save(); S.screen='home'; render(); loadHome(true); flushQueue(); }
+      else { S.err=res.error||'No se pudo entrar.'; render(); var c3=$('uCode'); if(c3) c3.value=raw; }
+    }).catch(function(){ S.busy=false; S.err='No hay internet. Intenta de nuevo cuando tengas señal.'; render(); var c4=$('uCode'); if(c4) c4.value=raw; });
+  }
+  function doGate(){
+    var g=$('gCode'); var raw=(g&&g.value||'').trim();
+    if(!/^\d{4}$/.test(raw)){ S.err='Escribe los 4 dígitos de tu código.'; render(); return; }
+    if(S.code && raw!==S.code){ S.err='Ese código es de otra persona. Escribe el tuyo.'; render(); return; }
+    S.busy=true; S.err=''; render();
+    post({action:'aseoSpace', codigo:raw, espacio:S.pending}).then(function(res){
+      S.busy=false;
+      if(res.success){
+        if(!S.code){ S.code=raw; S.user=res.nombre; save(); loadHome(true); flushQueue(); }
+        S.space=res.espacio; S.offlineSpace=false; S.screen='espacio';
+        var sv=savedMap(); if(sv[S.space.id]){ sv[S.space.id]={codigo:raw, espacio:S.space}; lsSet('aseo_saved', sv); }
+        render();
+      } else { S.err=res.error||'No se pudo abrir.'; render(); }
+    }).catch(function(){
+      S.busy=false;
+      var sv=savedMap()[S.pending];
+      if(sv && sv.codigo===raw){ S.code=S.code||raw; S.space=sv.espacio; S.offlineSpace=true; S.screen='espacio'; S.online=false; render(); }
+      else { S.err='No hay internet y esta pauta no está guardada en tu celular.'; render(); }
+    });
+  }
+
+  function act(a, v, el){
+    saveNota();
+    if(a==='login') return doLogin();
+    if(a==='gate') return doGate();
+    if(a==='admin'){ location.href = location.pathname+'?main=1'; return; }
+    else if(a==='logout'){ S.code=''; S.user=''; S.pauta={espacios:[],puntuales:[]}; S.reportes=[]; save(); lsDel('aseo_home'); S.err=''; S.screen='login'; }
+    else if(a==='tab'){ S.screen=v; S.scanMsg=''; clearHash(); if(v==='home'||v==='pauta') { if(Date.now()-lastHome>15000) loadHome(true); } }
+    else if(a==='refresh'){ loadHome(false); S.keep=true; }
+    else if(a==='new'){ startWiz(null,1); }
+    else if(a==='same'||a==='same1'){ startWiz({torre:S.last.torre,piso:S.last.piso,zona:S.last.zona},2); }
+    else if(a==='again'){ var l=S.loc; startWiz({torre:l.torre,piso:l.piso,zona:l.zona},2); }
+    else if(a==='torre'){ S.loc={torre:v,piso:'',zona:''}; }
+    else if(a==='piso'){ S.loc.piso=v; S.loc.zona=''; }
+    else if(a==='zona'){ S.loc.zona=(S.loc.torre!=='Z' && S.loc.zona===v) ? '' : v; }
+    else if(a==='cat'){ S.cat=parseInt(v,10); S.step=3; }
+    else if(a==='urg'){ S.urg=!S.urg; S.keep=true; }
+    else if(a==='next'){ S.step=Math.min(3,S.step+1); }
+    else if(a==='back'){ if(S.step>1) S.step--; else S.screen='home'; }
+    else if(a==='step'){ S.step=parseInt(v,10); }
+    else if(a==='send'){ return sendReport(); }
+    else if(a==='home'){ S.screen='home'; }
+    else if(a==='chk'){ toggleTask(v, el.getAttribute('data-t')||''); S.keep=true; }
+    else if(a==='space'){ openGate(v); return; }
+    else if(a==='gateback'){ clearHash(); S.screen=S.code?'scan':'login'; S.err=''; }
+    else if(a==='espback'){ clearHash(); S.screen=S.code?'home':'login'; }
+    else if(a==='startscan'){ return startScan(); }
+    else if(a==='stopscan'){ stopScan(); }
+    else if(a==='savesp'){ var sv=savedMap(); if(sv[S.space.id]) delete sv[S.space.id]; else sv[S.space.id]={codigo:S.code, espacio:S.space}; lsSet('aseo_saved', sv); S.keep=true; }
+    else if(a==='repHere'){ var lc=S.space.loc||{}; var okLoc = lc.torre && (lc.torre==='Z' ? lc.zona : lc.piso!==''); startWiz(okLoc?{torre:lc.torre,piso:lc.piso||'',zona:lc.zona||''}:null, okLoc?2:1); }
+    render();
+  }
+
+  /* ---------- eventos ---------- */
+  root.innerHTML = '<div class="app" id="aseoApp"></div>';
+  root.addEventListener('click', function(e){
+    var t = e.target.closest('[data-a]'); if(!t || !root.contains(t) || t.disabled) return;
+    act(t.getAttribute('data-a'), t.getAttribute('data-v'), t);
+  });
+  root.addEventListener('input', function(e){ if(e.target.id==='nota') S.nota=e.target.value; });
+  root.addEventListener('keydown', function(e){
+    if(e.key==='Enter' && e.target.id==='uCode') act('login'); if(e.key==='Enter' && e.target.id==='gCode') act('gate');
+  });
+  root.addEventListener('change', function(e){
+    if(e.target.id!=='pFile') return;
+    var f=e.target.files && e.target.files[0]; if(!f) return;
+    var fr=new FileReader();
+    fr.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var k=Math.min(1,1280/Math.max(img.width,img.height)), c=document.createElement('canvas');
+        c.width=Math.max(1,Math.round(img.width*k)); c.height=Math.max(1,Math.round(img.height*k));
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        var url=c.toDataURL('image/jpeg',.72); S.photo=url; S.photoB64=url.split(',')[1]; saveNota(); S.keep=true; render();
+      };
+      img.onerror=function(){ say('No pude leer esa foto. Prueba con otra.'); };
+      img.src=fr.result;
+    };
+    fr.readAsDataURL(f);
+  });
+  window.addEventListener('online', function(){ S.online=true; flushQueue(); if(S.code) loadHome(true); });
+  window.addEventListener('offline', function(){ S.online=false; if(!root.classList.contains('hidden')) render(); });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && S.code && !root.classList.contains('hidden') && Date.now()-lastHome>20000){ loadHome(true); flushQueue(); } });
+  window.addEventListener('hashchange', function(){
+    var id=parseSpaceId(location.hash); if(!id) return;
+    if(root.classList.contains('hidden')) open({espacio:id}); else if(S.screen!=='espacio' || (S.space&&S.space.id!==id)) { stopScan(); openGate(id); }
+  });
+  setInterval(function(){ if(queue().length) flushQueue(); }, 25000);
+
+  /* ---------- API pública ---------- */
+  function open(opts){
+    opts = opts||{};
+    var ls=$('loginScreen'), ap=$('app'); if(ls) ls.classList.add('hidden'); if(ap) ap.classList.add('hidden');
+    document.body.style.paddingBottom='0'; root.classList.remove('hidden');
+    var sess = lsGet('aseo_session', null); S.last = lsGet('aseo_last', null); S.online = navigator.onLine!==false;
+    S.code=''; S.user='';
+    if(sess && sess.codigo){ S.code=sess.codigo; S.user=sess.nombre; var c=lsGet('aseo_home', null); if(c && c.codigo===sess.codigo) applyHome(c); }
+    if(opts.espacio){ S.pending=opts.espacio; S.err=''; S.screen='gate'; if(S.code) loadHome(true); }
+    else if(S.code){ S.screen='home'; loadHome(true); }
+    else S.screen='login';
+    render(); flushQueue();
+  }
+  function shouldOpen(){
+    if(/[?&]main=1/.test(location.search)) return false;
+    if(parseSpaceId(location.hash)) return true;
+    var sess=lsGet('aseo_session',null);
+    var mainSess=null; try{ mainSess=sessionStorage.getItem('mant_session_user') || localStorage.getItem('mant_remember'); }catch(e){}
+    return !!(sess && sess.codigo && !mainSess);
+  }
+  window.Aseo = { open:open, shouldOpen:shouldOpen, parseSpaceId:parseSpaceId, _S:S };
+})();
 
 </script>
 </body>

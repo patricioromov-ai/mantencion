@@ -793,6 +793,12 @@
 #aseoRoot .pf-nav{flex:none; display:flex; border-top:1px solid var(--line); background:var(--paper); padding-bottom:env(safe-area-inset-bottom,0px)}
 #aseoRoot .pf-nav button{flex:1; border:0; background:none; padding:9px 4px 11px; display:flex; flex-direction:column; align-items:center; gap:3px; font-size:.72rem; font-weight:700; color:var(--soft); font-family:inherit}
 #aseoRoot .pf-nav button svg{width:24px; height:24px}
+#aseoRoot .pf-ni{position:relative; display:inline-flex}
+#aseoRoot .pf-bdg{position:absolute; top:-4px; right:-9px; min-width:18px; height:18px; padding:0 5px; border-radius:999px; background:var(--err); color:#fff; font-size:.68rem; font-weight:800; display:flex; align-items:center; justify-content:center; line-height:1}
+#aseoRoot .pf-alert{width:100%; display:flex; align-items:center; gap:10px; text-align:left; background:color-mix(in srgb,var(--ochre) 16%,var(--card)); border:1px solid color-mix(in srgb,var(--ochre) 55%,var(--line)); border-radius:14px; padding:11px 13px; margin-bottom:12px; font-family:inherit; font-size:.9rem; color:var(--ink); cursor:pointer}
+#aseoRoot .pf-alert svg{width:22px; height:22px; flex:none; stroke:var(--ochre); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+#aseoRoot .pf-alert > span:nth-child(2){flex:1}
+#aseoRoot .pf-go{font-weight:800; color:var(--ink)}
 #aseoRoot .pf-nav button[aria-current="page"]{color:var(--ink)}
 #aseoRoot .pf-nav button[aria-current="page"] svg{color:var(--ochre)}
 #aseoRoot .pf-hero{display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:center}
@@ -851,6 +857,8 @@
 #aseoRoot .pf-acts .pf-btn{flex:1}
 #aseoRoot .top .ghost-btn+.ghost-btn{margin-left:0}
 
+#aseoRoot .pf-chips + .pf-field, #aseoRoot .pf-chips + .pf-muted{margin-top:14px}
+
 /* ===== Admin · Aseo ===== */
 .as-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin:4px 0 12px}
 .as-head h2{margin:0; font-family:var(--serif); font-size:1.35rem}
@@ -893,16 +901,58 @@
 .as-prow .as-perfil{flex:none; width:7.4em; padding:8px 6px; font-size:.8rem}
 .as-prow .as-input:not(.as-perfil){min-width:0}
 
+/* ===== Pantalla previa "¿Con qué perfil entras?" + login principal por perfil ===== */
+#roleScreen{align-items:flex-start; padding:28px 18px 36px}
+#roleScreen .rl-wrap{width:100%; max-width:440px; margin:0 auto}
+#roleScreen .rl-brand{font-family:var(--mono); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--text-dim); margin:6px 0 10px; display:flex; align-items:center; gap:8px}
+#roleScreen .rl-brand i{width:22px; height:3px; border-radius:2px; background:var(--ochre); display:inline-block}
+#roleScreen h1{font-family:var(--serif); font-weight:600; letter-spacing:-.01em; font-size:1.75rem; line-height:1.15; margin:0 0 6px; color:var(--ink)}
+#roleScreen .rl-sub{color:var(--text-dim); font-size:.92rem; line-height:1.45; margin:0 0 20px}
+#roleScreen .rl-lab{font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--text-dim); margin:20px 2px 8px}
+#roleScreen .rl-lab small{display:block; text-transform:none; letter-spacing:0; font-family:inherit; font-size:.78rem; margin-top:2px}
+#roleScreen .rl-card{width:100%; display:flex; align-items:center; gap:13px; text-align:left; background:#FBFBF8; border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin:0 0 10px; cursor:pointer; font-family:inherit; color:var(--ink); min-height:68px; box-shadow:0 1px 2px rgba(31,42,68,.06); transition:transform .08s, border-color .12s, box-shadow .12s}
+#roleScreen .rl-card:hover{border-color:var(--ink-soft)}
+#roleScreen .rl-card:active{transform:scale(.985)}
+#roleScreen .rl-card:focus-visible{outline:3px solid var(--ochre); outline-offset:2px}
+#roleScreen .rl-ico{flex:none; width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; background:var(--tint,#E9E6DA)}
+#roleScreen .rl-t{flex:1; min-width:0}
+#roleScreen .rl-t b{display:block; font-size:1.02rem; font-weight:700}
+#roleScreen .rl-t span{display:block; font-size:.82rem; color:var(--text-dim); margin-top:2px; line-height:1.3}
+#roleScreen .rl-go{flex:none; color:var(--text-dim); font-size:1.4rem; line-height:1}
+#roleScreen .rl-foot{margin:18px 2px 0; font-size:.8rem; color:var(--text-dim); line-height:1.45}
+#loginScreen .rl-back{background:none; border:0; padding:6px 4px; margin:-8px 0 8px -4px; font-family:inherit; font-size:.88rem; font-weight:700; color:var(--ink-soft); cursor:pointer; display:inline-flex; align-items:center; gap:4px}
+#loginScreen .rl-back:focus-visible{outline:3px solid var(--ochre); outline-offset:2px; border-radius:6px}
+#loginScreen .rl-badge{display:flex; align-items:center; gap:12px; margin:0 0 6px}
+#loginScreen .rl-badge .rl-ico{width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; background:var(--tint,#E9E6DA)}
+#loginScreen .rl-badge small{display:block; font-family:var(--mono); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:var(--text-dim)}
+#loginScreen .rl-badge h1{margin:0}
+
 </style>
 </head>
 <body>
 
+<div id="roleScreen" class="fullscreen hidden" role="main">
+  <div class="rl-wrap">
+    <div class="rl-brand"><i></i>Jardines de Vicuña Mackenna</div>
+    <h1>¿Con qué perfil entras?</h1>
+    <p class="rl-sub">Elige el tuyo. Después te pedimos solo lo necesario para entrar.</p>
+    <div class="rl-lab">Administración y terreno<small>Con tu nombre y el código de acceso</small></div>
+    <button class="rl-card" onclick="chooseRole('Admin')" style="--tint:#E4E7F0"><span class="rl-ico" aria-hidden="true">🏢</span><span class="rl-t"><b>Administración</b><span>Panel, plan de trabajo, informes y equipo</span></span><span class="rl-go" aria-hidden="true">›</span></button>
+    <button class="rl-card" onclick="chooseRole('Volante')" style="--tint:#F3E7CF"><span class="rl-ico" aria-hidden="true">👷</span><span class="rl-t"><b>Volante</b><span>Reportar y seguir fallas en terreno</span></span><span class="rl-go" aria-hidden="true">›</span></button>
+    <div class="rl-lab">Personal con código de 4 dígitos<small>Solo necesitas tu código personal</small></div>
+    <button class="rl-card" onclick="chooseRole('Limpieza')" style="--tint:#DDEBE4"><span class="rl-ico" aria-hidden="true">🧹</span><span class="rl-t"><b>Limpieza</b><span>Mi pauta del día y reportar fallas</span></span><span class="rl-go" aria-hidden="true">›</span></button>
+    <button class="rl-card" onclick="chooseRole('Supervisora')" style="--tint:#E8E0F1"><span class="rl-ico" aria-hidden="true">🧑‍💼</span><span class="rl-t"><b>Supervisora de limpieza</b><span>Cumplimiento, tareas y pautas</span></span><span class="rl-go" aria-hidden="true">›</span></button>
+    <button class="rl-card" onclick="chooseRole('Mantención')" style="--tint:#F4E1D6"><span class="rl-ico" aria-hidden="true">🛠️</span><span class="rl-t"><b>Encargado de mantención</b><span>Mi pauta de trabajos, por prioridad</span></span><span class="rl-go" aria-hidden="true">›</span></button>
+    <p class="rl-foot">¿No tienes tu código? Pídeselo a Administración. Cada persona tiene el suyo.</p>
+  </div>
+</div>
+
 <div id="loginScreen" class="fullscreen hidden">
   <div class="card-setup">
-    <h1>🔒 Iniciar sesión</h1>
-    <p>Ingresa tus datos y el código de acceso. Queda registrado quién entra, cuándo y desde dónde.</p>
+    <button class="rl-back" type="button" onclick="showRoleScreen()">‹ Cambiar perfil</button>
+    <div class="rl-badge"><span class="rl-ico" id="loginIco" aria-hidden="true">🔒</span><div><small>Entras como</small><h1 id="loginRol">Iniciar sesión</h1></div></div>
+    <p id="loginHelp">Ingresa tu nombre y el código de acceso. Queda registrado quién entra, cuándo y desde dónde.</p>
     <div class="field"><label>Nombre</label><input type="text" id="loginNombre" name="mant_nombre_field" placeholder="Ej: Patricio" autocomplete="off" autocapitalize="words"></div>
-    <div class="field"><label>Correo (recomendado)</label><input type="email" id="loginEmail" name="mant_email_field" placeholder="tucorreo@ejemplo.com" autocomplete="off"></div>
     <div class="field"><label>Código de acceso</label><input type="password" id="loginCodigo" name="mant_codigo_field" placeholder="Código" inputmode="text" autocomplete="new-password"></div>
     <div class="field" style="display:flex; align-items:center; gap:8px; margin-top:10px;">
       <input type="checkbox" id="loginRemember" style="width:auto;">
@@ -910,7 +960,6 @@
     </div>
     <button class="btn btn-primary" id="loginBtn" onclick="submitLogin()">Ingresar</button>
     <div class="err-msg hidden" id="loginErr"></div>
-    <div style="text-align:center; margin-top:16px;"><a href="#" onclick="Aseo.open(); return false;" style="color:var(--text-dim); font-size:.86rem;">🧹 Soy del personal (limpieza, supervisión o mantención)</a></div>
   </div>
 </div>
 
@@ -1038,15 +1087,45 @@ function init(){
     return;
   }
 
-  showLoginScreen();
+  showRoleScreen();
 }
 
-function showLoginScreen(prefill){
-  document.getElementById('loginScreen').classList.remove('hidden');
-  if(prefill){
-    document.getElementById('loginNombre').value = prefill.nombre || '';
-    document.getElementById('loginEmail').value = prefill.email || '';
+let LOGIN_ROLE = null; // 'Admin' | 'Volante' mientras se ingresa por la pantalla principal
+const ROLE_INFO = {
+  Admin:{ico:'🏢', name:'Administración', tint:'#E4E7F0', help:'Ingresa tu nombre y el código de acceso de Administración.'},
+  Volante:{ico:'👷', name:'Volante', tint:'#F3E7CF', help:'Ingresa tu nombre y el código de acceso de Volante.'},
+  Limpieza:{name:'Limpieza'}, Supervisora:{name:'Supervisora de limpieza'}, 'Mantención':{name:'Encargado de mantención'}
+};
+function showRoleScreen(){
+  LOGIN_ROLE = null;
+  const ls = document.getElementById('loginScreen'), ap = document.getElementById('app'), ar = document.getElementById('aseoRoot');
+  if(ls) ls.classList.add('hidden'); if(ap) ap.classList.add('hidden'); if(ar) ar.classList.add('hidden');
+  document.body.style.paddingBottom = '';
+  document.getElementById('roleScreen').classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+function chooseRole(r){
+  if(r === 'Admin' || r === 'Volante'){
+    LOGIN_ROLE = r;
+    let last = ''; try{ last = localStorage.getItem('mant_last_name') || ''; }catch(e){}
+    document.getElementById('roleScreen').classList.add('hidden');
+    showLoginScreen({ nombre: last });
+    setTimeout(()=>{ const f = document.getElementById(last ? 'loginCodigo' : 'loginNombre'); if(f) f.focus(); }, 60);
+    return;
   }
+  document.getElementById('roleScreen').classList.add('hidden');
+  Aseo.open({ want: r });
+}
+function showLoginScreen(prefill){
+  const rs = document.getElementById('roleScreen'); if(rs) rs.classList.add('hidden');
+  document.getElementById('loginScreen').classList.remove('hidden');
+  const ri = ROLE_INFO[LOGIN_ROLE];
+  document.getElementById('loginIco').textContent = ri ? ri.ico : '🔒';
+  document.getElementById('loginIco').style.setProperty('--tint', ri ? ri.tint : '#E9E6DA');
+  document.getElementById('loginRol').textContent = ri ? ri.name : 'Iniciar sesión';
+  document.getElementById('loginHelp').textContent = (ri ? ri.help : 'Ingresa tu nombre y el código de acceso.') + ' Queda registrado quién entra, cuándo y desde dónde.';
+  const er = document.getElementById('loginErr'); if(er) er.classList.add('hidden');
+  if(prefill && prefill.nombre !== undefined){ document.getElementById('loginNombre').value = prefill.nombre || ''; }
 }
 
 function getLocationString(){
@@ -1063,7 +1142,7 @@ function getLocationString(){
 
 function submitLogin(){
   const nombre = document.getElementById('loginNombre').value.trim();
-  const email = document.getElementById('loginEmail').value.trim();
+  const email = '';
   const codigo = document.getElementById('loginCodigo').value.trim();
   const remember = document.getElementById('loginRemember').checked;
   if(!nombre){ showLoginError('Ingresa tu nombre'); return; }
@@ -1084,6 +1163,12 @@ async function doLogin(nombre, email, codigo, remember, silent){
   try {
     const res = await apiPost(payload);
     if(res.success){
+      if(LOGIN_ROLE && !silent && res.rol !== LOGIN_ROLE){
+        showLoginScreen({ nombre });
+        showLoginError('Ese código es de ' + (ROLE_INFO[res.rol] ? ROLE_INFO[res.rol].name : res.rol) + ', no de ' + ROLE_INFO[LOGIN_ROLE].name + '. Si es tu código, toca “Cambiar perfil” y elige el correcto.');
+        return;
+      }
+      try{ localStorage.setItem('mant_last_name', nombre); }catch(e){}
       CURRENT_USER = { nombre, email, rol: res.rol, codigo: (res.rol === 'Admin' ? codigo : '') };
       sessionStorage.setItem('mant_session_user', JSON.stringify(CURRENT_USER));
       if(remember){ localStorage.setItem('mant_remember', JSON.stringify({nombre, email, codigo})); }
@@ -4182,7 +4267,7 @@ function renderMant(){
   var enc=m.encargados.length?m.encargados.map(function(e){return aEsc(e.nombre)+' <span class="mono as-m">'+e.codigo+'</span>';}).join(' · '):'<span style="color:#C1544B">Nadie tiene perfil Mantención todavía. Asígnalo en Limpieza › Personal, códigos y perfiles.</span>';
   h+='<div class="as-card"><h3>Encargado de mantención</h3><p class="m" style="margin-bottom:6px">'+enc+'</p>'+
      '<p class="m" style="margin:0"><b>'+vis+'</b> de '+m.fallas.length+' fallas activas le llegan hoy con estas reglas. Las ve en “Mi pauta de hoy”, ordenadas por prioridad.</p></div>';
-  h+='<div class="as-card"><h3>Regla automática</h3><p class="m">Le llegan las fallas derivadas a estas áreas. Una falla sin área derivada no le llega hasta que la derives o se la asignes a mano.</p><div class="chip-row">'+
+  h+='<div class="as-card"><h3>Regla automática</h3><p class="m">Le llegan las fallas derivadas a estas áreas. Las derivadas a <b>“Encargado de mantención”</b> le llegan siempre, sin importar el área. Una falla sin área derivada no le llega hasta que la derives o se la asignes a mano.</p><div class="chip-row">'+
      m.areas.map(function(a,i){ return '<span class="chip '+(d.reglas.indexOf(a)>-1?'selected':'')+'" onclick="mantToggleArea('+i+')">'+aEsc(a)+'</span>'; }).join('')+'</div></div>';
   h+='<div class="as-card"><h3>Excepciones por falla</h3><p class="m">La asignación manual manda sobre la regla.</p>';
   if(!m.fallas.length) h+='<p class="as-m">No hay fallas activas.</p>';
@@ -4227,7 +4312,7 @@ function mantSave(){
     check:'<path d="M5 12.5l4.5 4.5L19 7"/>', circ:'<circle cx="12" cy="12" r="8"/>',
     list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
     send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>', pen:'<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>',
-    cam:'<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>', plus:'<path d="M12 5v14M5 12h14"/>'
+    cam:'<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>', plus:'<path d="M12 5v14M5 12h14"/>', inbox:'<path d="M4 13l2-8h12l2 8v6H4zM4 13h4l1 2h6l1-2h4"/>'
   };
   function ic(n){ return '<svg class="pf-i" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>'; }
   function navic(n){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>'; }
@@ -4288,14 +4373,14 @@ function mantSave(){
     return '<div class="top"><div class="top-row"><h1>'+esc(titulo)+'<small>'+esc(sub)+'</small></h1><button class="ghost-btn" data-pf="refresh" aria-label="Actualizar">↻</button><button class="ghost-btn" data-pf="salir">Salir</button></div></div>';
   }
   function navBar(tabs){
-    return '<nav class="pf-nav" aria-label="Secciones">'+tabs.map(function(t){ return '<button data-pf="tab" data-v="'+t[0]+'" '+(P.tab===t[0]?'aria-current="page"':'')+'>'+navic(t[2])+t[1]+'</button>'; }).join('')+'</nav>';
+    return '<nav class="pf-nav" aria-label="Secciones">'+tabs.map(function(t){ return '<button data-pf="tab" data-v="'+t[0]+'" '+(P.tab===t[0]?'aria-current="page"':'')+'><span class="pf-ni">'+navic(t[2])+(t[3]?'<span class="pf-bdg">'+t[3]+'</span>':'')+'</span>'+t[1]+'</button>'; }).join('')+'</nav>';
   }
 
   /* ---------- supervisora ---------- */
   function vSup(){
     var d=P.data;
     if(!d) return '<div class="pf-h">Cargando…</div><div class="pf-muted">Un momento.</div>';
-    return P.tab==='cump' ? vCump(d) : P.tab==='tareas' ? vTareas(d) : vPautas(d);
+    return P.tab==='cump' ? vCump(d) : P.tab==='derivar' ? vDerivar(d) : P.tab==='tareas' ? vTareas(d) : vPautas(d);
   }
   function vCump(d){
     var rows=d.cumplimiento.map(function(p){ var ok=p.tareas.filter(function(t){return t.hecho;}).length; return {p:p, n:p.tareas.length, ok:ok}; });
@@ -4303,6 +4388,7 @@ function mantSave(){
     var N=act.reduce(function(a,r){return a+r.n;},0), OK=act.reduce(function(a,r){return a+r.ok;},0), pct=N?Math.round(OK*100/N):0;
     rows.sort(function(a,b){ var ka=a.n?a.ok/a.n:2, kb=b.n?b.ok/b.n:2; return ka-kb; });
     var h='<div class="pf-h">Hoy, '+esc(fechaLbl(d.hoy))+'</div>';
+    if(nDer(d)) h+='<button class="pf-alert" data-pf="tab" data-v="derivar">'+ic('inbox')+'<span><b>'+nDer(d)+' falla'+(nDer(d)===1?'':'s')+' por derivar</b><span class="pf-muted"> · Administración te las envió</span></span><span class="pf-go">Ver ›</span></button>';
     if(!N){ h+='<div class="pf-card">Nadie tiene tareas de pauta hoy.</div>'; }
     else h+='<div class="pf-card pf-hero"><div class="pf-pct">'+pct+'<small>%</small></div><div><b>'+OK+' de '+N+' tareas</b><div class="pf-bar '+(pct>=80?'':pct>=50?'w':'e')+'" style="margin:7px 0"><i style="width:'+pct+'%"></i></div><span class="pf-muted">Incluye tareas puntuales</span></div></div>';
     h+='<div class="pf-lab">Por persona · las más atrasadas primero</div>';
@@ -4317,6 +4403,14 @@ function mantSave(){
         (r.n?'<div class="pf-prow-bot"><div class="pf-bar '+(f<.5?'e':f<1?'w':'')+'"><i style="width:'+Math.round(f*100)+'%"></i></div><span>'+r.ok+'/'+r.n+'</span><span>'+(last?'última '+esc(last):'sin marcas')+'</span></div>':'')+
         (open&&r.n?'<ul class="pf-tl">'+p.tareas.map(function(t){ return '<li class="'+(t.hecho?'d':'')+'">'+ic(t.hecho?'check':'circ')+'<span>'+esc(t.t)+'<span class="pf-sp">'+esc(t.esp)+'</span></span><span class="pf-hr">'+esc(t.hora||'')+'</span></li>'; }).join('')+'</ul>':'')+'</button>';
     });
+    return h;
+  }
+  function nDer(d){ return (d.porDerivar||[]).length; }
+  function vDerivar(d){
+    var L=d.porDerivar||[];
+    var h='<div class="pf-h">Por derivar</div><div class="pf-muted" style="margin:-4px 0 12px">Fallas que Administración te envió. Elige si la hace una persona de limpieza o la pasas al encargado de mantención.</div>';
+    if(!L.length) return h+'<div class="pf-card">No tienes fallas por derivar. Todo al día.</div>';
+    L.forEach(function(f){ h+=fCard(f,'dopen'); });
     return h;
   }
   function vTareas(d){
@@ -4358,10 +4452,30 @@ function mantSave(){
       '<div class="pf-acts"><button class="pf-btn" data-pf="close">Cancelar</button><button class="pf-btn primary" data-pf="saveE"'+(P.busy?' disabled':'')+'>'+(P.busy?'Guardando…':'Guardar')+'</button></div>';
   }
 
+  function findD(folio){ return P.data && (P.data.porDerivar||[]).filter(function(f){return f.folio===folio;})[0]; }
+  function sheetD(){
+    var s=P.sheet, f=findD(s.folio);
+    if(!f) return '<div class="pf-grab"></div><h2>Esa falla ya no está en tu bandeja</h2><div class="pf-acts"><button class="pf-btn" data-pf="close">Cerrar</button></div>';
+    var pr=PRI[f.prioridad]||PRI.media, lim=s.dest==='limpieza', urg=(s.urg===null||s.urg===undefined)?!!f.urgente:s.urg;
+    function opt(v,t,sel){ return '<option value="'+esc(v)+'"'+(sel?' selected':'')+'>'+esc(t)+'</option>'; }
+    var ok = !P.busy && (!lim || !!s.para);
+    return '<div class="pf-grab"></div><div class="pf-fc-top" style="display:flex;gap:8px;align-items:center"><span class="pf-pill" style="background:'+pr[1]+';color:#fff">'+pr[0]+'</span><span class="pf-mono">'+esc(f.folio)+'</span><span class="ago" style="margin-left:auto">'+ago(f.dias)+'</span></div>'+
+      '<h2 style="margin-top:8px">'+esc(f.categoria)+'</h2>'+(f.detalle?'<p class="pf-detalle">'+esc(f.detalle)+'</p>':'')+
+      '<dl class="pf-kv"><dt>Ubicación</dt><dd>'+tch(torreOf(f))+' '+esc(ubic(f))+'</dd><dt>Estado</dt><dd>'+esc(f.estado)+'</dd></dl>'+
+      (f.foto?'<img class="pf-img" src="'+esc(f.foto)+'" alt="Foto del reporte" loading="lazy" onerror="this.style.display=\'none\'">':'')+
+      '<div class="pf-lab">¿Quién se encarga?</div><div class="pf-chips"><button class="pf-chip" data-pf="ddest" data-v="limpieza" aria-pressed="'+lim+'">Persona de limpieza</button><button class="pf-chip" data-pf="ddest" data-v="mantencion" aria-pressed="'+(!lim)+'">Encargado de mantención</button></div>'+
+      (lim?
+        '<label class="pf-field"><span>Para</span><select id="pfDPara">'+opt('','Elige a la persona…',!s.para)+opt('*','Todo el personal de limpieza ('+P.data.personal.length+')',s.para==='*')+P.data.personal.map(function(p){return opt(p.codigo,p.nombre+' · '+p.codigo,s.para===p.codigo);}).join('')+'</select></label>'+
+        '<div class="pf-tog"><button class="pf-sw" data-pf="durg" aria-pressed="'+(urg?'true':'false')+'" aria-label="Urgente"></button><span><b>Urgente</b><span class="pf-muted"> · aparece primero en su pauta</span></span></div>'
+       : '<div class="pf-muted" style="margin:8px 0 0">Le aparece al encargado en “Mi pauta de hoy”, según su prioridad.</div>')+
+      '<label class="pf-field"><span>Indicación (opcional)</span><textarea id="pfDNota" maxlength="120" placeholder="'+(lim?'Ej: Antes de las 10, avisar a conserjería':'Ej: Es pintura, no aseo')+'">'+esc(s.nota||'')+'</textarea></label>'+
+      '<div class="pf-acts"><button class="pf-btn" data-pf="close">Cancelar</button><button class="pf-btn primary" data-pf="dsend"'+(ok?'':' disabled')+'>'+(P.busy?'Enviando…':(lim?'Enviar a limpieza':'Pasar a mantención'))+'</button></div>';
+  }
+
   /* ---------- mantención ---------- */
-  function fCard(f){
+  function fCard(f, act){
     var pr=PRI[f.prioridad]||PRI.media;
-    return '<button class="pf-fc" style="--pc:'+pr[1]+'" data-pf="fopen" data-v="'+esc(f.folio)+'"><div class="pf-fc-top"><span class="pr">'+pr[0]+'</span><span class="pf-mono">'+esc(f.folio)+'</span>'+(f.urgente?'<span class="pf-pill err">Urgente</span>':'')+'<span class="ago">'+ago(f.dias)+'</span></div>'+
+    return '<button class="pf-fc" style="--pc:'+pr[1]+'" data-pf="'+(act||'fopen')+'" data-v="'+esc(f.folio)+'"><div class="pf-fc-top"><span class="pr">'+pr[0]+'</span><span class="pf-mono">'+esc(f.folio)+'</span>'+(f.urgente?'<span class="pf-pill err">Urgente</span>':'')+'<span class="ago">'+ago(f.dias)+'</span></div>'+
       '<div class="pf-fc-t">'+esc(f.categoria)+(f.detalle?' · '+esc(f.detalle):'')+'</div><div class="pf-fc-m">'+tch(torreOf(f))+'<span>'+esc(ubic(f))+'</span>'+(f.area?'<span>· '+esc(f.area)+'</span>':'')+'<span class="pf-pill '+(f.estado==='En proceso'?'warn':'')+'" style="margin-left:auto">'+esc(f.estado)+'</span></div></button>';
   }
   function vMant(){
@@ -4410,8 +4524,8 @@ function mantSave(){
     var h=(P.online?'':'<div class="offline">Sin internet · mostrando lo último guardado</div>')+
       top(sup?'Limpieza':'Mi pauta de hoy', (sup?'Supervisora':'Mantención')+' · '+P.name+' · '+P.code)+
       '<div class="body" id="aseoBody">'+(sup?vSup():vMant())+'</div>'+
-      (sup?navBar([['cump','Cumplimiento','check'],['tareas','Tareas','send'],['pautas','Pautas','list']]):'');
-    if(P.sheet) h+='<div class="pf-veil" data-pf="veil"><div class="pf-sheet" role="dialog" aria-modal="true">'+(P.sheet.t==='e'?sheetE():sheetF())+'</div></div>';
+      (sup?navBar([['cump','Cumplimiento','check'],['derivar','Por derivar','inbox',(P.data&&nDer(P.data))||0],['tareas','Tareas','send'],['pautas','Pautas','list']]):'');
+    if(P.sheet) h+='<div class="pf-veil" data-pf="veil"><div class="pf-sheet" role="dialog" aria-modal="true">'+(P.sheet.t==='e'?sheetE():P.sheet.t==='d'?sheetD():sheetF())+'</div></div>';
     if(P.toast) h+='<div class="atoast" role="status">'+esc(P.toast)+'</div>';
     app.innerHTML=h;
     var nb=$('aseoBody'); if(nb) nb.scrollTop=(P.keep?sc:0); P.keep=false;
@@ -4464,6 +4578,17 @@ function mantSave(){
       call({action:'supSaveEspacio', espacio:{id:d.id, tareas:tareas, frecuencia:d.frecuencia, asignados:d.asignados}}, function(){ P.sheet=null; say('Pauta de “'+d.nombre+'” guardada'); load(true); });
       return;
     }
+    if(a==='dopen'){ P.sheet={t:'d', folio:v, dest:'limpieza', para:'', urg:null, nota:''}; paint(); return; }
+    if(a==='ddest'){ saveDNota(); P.sheet.dest=v; P.keep=true; paint(); return; }
+    if(a==='durg'){ saveDNota(); var f0=findD(P.sheet.folio), cur=(P.sheet.urg===null)?!!(f0&&f0.urgente):P.sheet.urg; P.sheet.urg=!cur; P.keep=true; paint(); return; }
+    if(a==='dsend'){
+      saveDNota(); var s=P.sheet; if(P.busy||!s) return;
+      if(s.dest==='limpieza' && !s.para) return;
+      var f1=findD(s.folio), payload={action:'supDerivarFalla', folio:s.folio, destino:s.dest, nota:(s.nota||'').trim()};
+      if(s.dest==='limpieza'){ payload.para=s.para; payload.urgente=(s.urg===null)?!!(f1&&f1.urgente):s.urg; }
+      call(payload, function(res){ P.sheet=null; say(res.destino==='mantencion' ? res.folio+' pasada al encargado de mantención' : res.folio+' enviada a limpieza'); load(true); });
+      return;
+    }
     if(a==='close'){ P.sheet=null; P.keep=true; paint(); return; }
     if(a==='veil') return;
     if(a==='fopen'){ P.sheet={t:'f', folio:v, mode:'view', photo:'', nota:''}; paint(); return; }
@@ -4478,6 +4603,7 @@ function mantSave(){
     }
   }
   function saveNota(){ var n=$('pfNota'); if(n && P.sheet) P.sheet.nota=n.value; }
+  function saveDNota(){ var n=$('pfDNota'); if(n && P.sheet && P.sheet.t==='d') P.sheet.nota=n.value; }
 
   /* ---------- eventos ---------- */
   root.addEventListener('click', function(e){
@@ -4489,12 +4615,14 @@ function mantSave(){
     var t=e.target;
     if(t.id==='pfTxt'){ P.form.txt=t.value; var b=$('pfSend'); if(b) b.disabled=!t.value.trim()||P.busy; }
     else if(t.id==='pfNota' && P.sheet) P.sheet.nota=t.value;
+    else if(t.id==='pfDNota' && P.sheet) P.sheet.nota=t.value;
     else if(t.hasAttribute && t.hasAttribute('data-pfi') && P.sheet && P.sheet.d) P.sheet.d.tareas[+t.getAttribute('data-pfi')]=t.value;
   });
   root.addEventListener('change', function(e){
     var t=e.target;
     if(t.id==='pfPara') P.form.para=t.value;
     else if(t.id==='pfEsp') P.form.esp=t.value;
+    else if(t.id==='pfDPara' && P.sheet){ saveDNota(); P.sheet.para=t.value; P.keep=true; paint(); }
     else if(t.id==='pfFile'){
       var f=t.files && t.files[0]; if(!f) return; saveNota();
       compress(f, function(url){ P.sheet.photo=url; P.keep=true; paint(); });
@@ -4575,7 +4703,7 @@ function mantSave(){
   /* ---------- vistas ---------- */
   function header(){
     var sub = 'Jardines de Vicuña Mackenna'+(S.code?' · '+esc(S.user)+' · '+esc(S.code):'');
-    var ttl = S.screen==='pauta' ? 'Mi pauta' : (S.screen==='scan') ? 'Escanear espacio' : S.screen==='gate' ? 'Escanear espacio' : S.screen==='espacio' ? esc(S.space.nombre) : 'Reporte rápido';
+    var ttl = S.screen==='pauta' ? 'Mi pauta' : (S.screen==='scan') ? 'Escanear espacio' : S.screen==='gate' ? 'Escanear espacio' : S.screen==='espacio' ? esc(S.space.nombre) : (S.screen==='login' && S.want && S.want!=='Limpieza') ? 'Ingreso del personal' : 'Reporte rápido';
     var h = '<div class="top"><div class="top-row"><h1>'+ttl+'<small>'+sub+'</small></h1>';
     if(S.code && (S.screen==='home'||S.screen==='pauta'||S.screen==='scan')) h += '<button class="ghost-btn" data-a="logout">Salir</button>';
     h += '</div>';
@@ -4585,14 +4713,24 @@ function mantSave(){
     }
     return h+'</div>';
   }
+  var WANT = {
+    Limpieza:{ico:'🧹', name:'Limpieza', can:['Reportar una falla en menos de 1 minuto','Ver si ya la atendieron','Ver y marcar tu pauta del día']},
+    Supervisora:{ico:'🧑‍💼', name:'Supervisora de limpieza', can:['Ver el cumplimiento de hoy del personal','Repartir las fallas que te envía Administración','Enviar tareas y editar las pautas']},
+    'Mantención':{ico:'🛠️', name:'Encargado de mantención', can:['Ver tus trabajos de hoy, por prioridad','Empezar una falla y marcarla en proceso','Cerrarla con una foto de respaldo']}
+  };
+  function toChooser(){
+    if(window.AseoPerfiles) AseoPerfiles.reset();
+    S.code=''; S.user=''; S.perfil=''; S.want=''; S.pauta={espacios:[],puntuales:[]}; S.reportes=[]; save(); lsDel('aseo_home'); S.err=''; S.screen='login';
+    root.classList.add('hidden'); if(window.showRoleScreen) window.showRoleScreen();
+  }
   function vLogin(){
-    return '<div class="login"><div class="mark">🧹</div><h2>Hola 👋</h2><p class="al">Escribe tu código de 4 dígitos para entrar.</p>'+
+    var W=WANT[S.want]||WANT.Limpieza;
+    return '<div class="login"><button class="linkbtn" data-a="roles" style="margin:0 0 6px -2px">‹ Cambiar perfil</button><div class="mark">'+W.ico+'</div><p class="ahint" style="margin:0;text-align:center;text-transform:uppercase;letter-spacing:.1em;font-size:.7rem">Entras como</p><h2 style="margin-top:2px">'+esc(W.name)+'</h2><p class="al">Escribe tu código de 4 dígitos para entrar.</p>'+
       '<div class="afield"><label for="uCode">Tu código</label><input class="inp" id="uCode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" value="'+esc(S.code)+'" style="font-family:var(--mono); letter-spacing:.3em; text-align:center; font-size:1.6rem"></div>'+
       (S.err?'<div class="err" role="alert">'+esc(S.err)+'</div>':'')+
       '<button class="abtn primary big" data-a="login" style="margin-top:2px"'+(S.busy?' disabled':'')+'>'+(S.busy?'Entrando…':'Entrar')+'</button>'+
       '<p class="ahint" style="text-align:center">Cada persona tiene su propio código. Si no tienes uno, pídeselo a Administración.</p>'+
-      '<div class="can"><h4>Aquí puedes</h4><ul><li class="y">Reportar una falla en menos de 1 minuto</li><li class="y">Ver si ya la atendieron</li><li class="y">Ver y marcar tu pauta del día</li></ul></div>'+
-      '<button class="linkbtn" data-a="admin" style="margin-top:14px">Soy de Administración o Volante</button></div>';
+      '<div class="can"><h4>Aquí puedes</h4><ul>'+W.can.map(function(x){return '<li class="y">'+esc(x)+'</li>';}).join('')+'</ul></div></div>';
   }
   function vHome(){
     var pg = progress();
@@ -4749,7 +4887,9 @@ function mantSave(){
     S.pauta = res.pauta || {espacios:[],puntuales:[]}; S.reportes = res.reportes || []; S.hoy = res.hoy || '';
   }
   function forceLogout(msg){
+    if(!msg) return toChooser();
     if(window.AseoPerfiles) AseoPerfiles.reset();
+    S.want = S.perfil || S.want || 'Limpieza';
     S.code=''; S.user=''; S.perfil=''; S.pauta={espacios:[],puntuales:[]}; S.reportes=[]; save(); lsDel('aseo_home');
     S.screen='login'; S.err=msg||''; render();
   }
@@ -4857,6 +4997,10 @@ function mantSave(){
     S.busy=true; S.err=''; render(); var c2=$('uCode'); if(c2) c2.value=raw;
     post({action:'aseoLogin', codigo:raw, userAgent:navigator.userAgent}).then(function(res){
       S.busy=false;
+      if(res.success && S.want && (res.perfil||'Limpieza')!==S.want){
+        var got=WANT[res.perfil||'Limpieza']||WANT.Limpieza;
+        S.err='Ese código es de '+got.name+', no de '+WANT[S.want].name+'. Si es tu código, toca “Cambiar perfil” y elige el correcto.'; render(); var cx=$('uCode'); if(cx) cx.value=raw; return;
+      }
       if(res.success && res.perfil && res.perfil!=='Limpieza' && window.AseoPerfiles){ S.code=res.codigo; S.user=res.nombre; S.perfil=res.perfil; S.err=''; save(); S.screen='perfil'; render(); AseoPerfiles.mount(res.perfil, res.codigo, res.nombre); }
       else if(res.success){ S.code=res.codigo; S.user=res.nombre; S.perfil='Limpieza'; S.err=''; save(); S.screen='home'; render(); loadHome(true); flushQueue(); }
       else { S.err=res.error||'No se pudo entrar.'; render(); var c3=$('uCode'); if(c3) c3.value=raw; }
@@ -4887,8 +5031,9 @@ function mantSave(){
     saveNota();
     if(a==='login') return doLogin();
     if(a==='gate') return doGate();
-    if(a==='admin'){ location.href = location.pathname+'?main=1'; return; }
-    else if(a==='logout'){ S.code=''; S.user=''; S.perfil=''; S.pauta={espacios:[],puntuales:[]}; S.reportes=[]; save(); lsDel('aseo_home'); S.err=''; S.screen='login'; }
+    if(a==='roles'){ return toChooser(); }
+    if(a==='admin'){ return toChooser(); }
+    else if(a==='logout'){ return toChooser(); }
     else if(a==='tab'){ S.screen=v; S.scanMsg=''; clearHash(); if(v==='home'||v==='pauta') { if(Date.now()-lastHome>15000) loadHome(true); } }
     else if(a==='refresh'){ loadHome(false); S.keep=true; }
     else if(a==='new'){ startWiz(null,1); }
@@ -4963,9 +5108,11 @@ function mantSave(){
       if(S.perfil!=='Limpieza' && window.AseoPerfiles){ clearHash(); S.screen='perfil'; render(); AseoPerfiles.mount(S.perfil, S.code, S.user); return; }
       var c=lsGet('aseo_home', null); if(c && c.codigo===sess.codigo) applyHome(c);
     }
+    if(opts.want) S.want=opts.want;
     if(opts.espacio){ S.pending=opts.espacio; S.err=''; S.screen='gate'; if(S.code) loadHome(true); }
     else if(S.code){ S.screen='home'; loadHome(true); }
-    else S.screen='login';
+    else if(opts.want){ S.err=''; S.screen='login'; }
+    else { toChooser(); return; }
     render(); flushQueue();
   }
   function shouldOpen(){

@@ -859,6 +859,10 @@
 
 #aseoRoot .pf-chips + .pf-field, #aseoRoot .pf-chips + .pf-muted{margin-top:14px}
 
+#aseoRoot .pf-erow[aria-pressed="true"]{border-color:var(--ink); box-shadow:0 0 0 1px var(--ink) inset}
+#aseoRoot .pf-ck{flex:none; width:24px; height:24px; border-radius:7px; border:1.5px solid var(--line); display:grid; place-items:center; font-size:.85rem; font-weight:800}
+#aseoRoot .pf-erow[aria-pressed="true"] .pf-ck{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+
 /* ===== Admin · Aseo ===== */
 .as-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin:4px 0 12px}
 .as-head h2{margin:0; font-family:var(--serif); font-size:1.35rem}
@@ -4119,9 +4123,9 @@ function renderAseoAdmin(){
   if(!d.espacios.length) h+='<p class="as-m">Aún no hay espacios. Crea el primero: por ejemplo “Hall y ascensores Torre A”.</p>';
   d.espacios.forEach(function(e){
     var asg=e.asignados.indexOf('*')>-1?'Todas las personas':(e.asignados.length?e.asignados.map(aseoPersonaNombre).filter(Boolean).join(', ')||e.asignados.length+' personas':'Sin asignar');
-    h+='<button class="as-row as-btn" onclick="aseoEditEspacio(\''+e.id+'\')"><span class="as-qr">'+aseoQrSvg(e.id)+'</span><span style="flex:1;min-width:0"><b>'+aEsc(e.nombre)+(e.activo?'':' <span class="as-pill">Apagado</span>')+'</b><br><span class="as-m">'+aEsc(e.etiqueta||aseoLoc(e))+'</span><br><span class="as-m">'+e.tareas.length+' tarea'+(e.tareas.length===1?'':'s')+' · '+aEsc(e.frecuencia)+' · '+aEsc(asg)+'</span></span><span class="as-m">›</span></button>';
+    h+='<button class="as-row as-btn" onclick="aseoEditEspacio(\''+e.id+'\')"><span class="as-qr">'+aseoQrSvg(e.id)+'</span><span style="flex:1;min-width:0"><b>'+aEsc(e.nombre)+(e.activo?'':' <span class="as-pill">Apagado</span>')+'</b><br><span class="as-m">'+aEsc(e.etiqueta||aseoLoc(e))+'</span><br><span class="as-m">'+e.tareas.length+' tarea'+(e.tareas.length===1?'':'s')+' · '+aEsc(aseoFrecLbl(e.frecuencia))+' · '+aEsc(asg)+'</span></span><span class="as-m">›</span></button>';
   });
-  h+='<div class="btn-row"><button class="btn btn-ghost" onclick="aseoEditEspacio(\'\')">＋ Nuevo espacio</button>'+(d.espacios.length?'<button class="btn btn-ghost" onclick="aseoPrintLabels()">🖨️ Imprimir todas las etiquetas</button>':'')+'</div></div>';
+  h+='<div class="btn-row"><button class="btn btn-ghost" onclick="aseoEditEspacio(\'\')">＋ Nuevo espacio</button>'+(d.espacios.length>1?'<button class="btn btn-ghost" onclick="aseoBulkOpen()">👥 Asignar varios</button>':'')+(d.espacios.length?'<button class="btn btn-ghost" onclick="aseoPrintLabels()">🖨️ Imprimir todas las etiquetas</button>':'')+'</div></div>';
 
   /* personal */
   var cnt=function(pf){return d.personal.filter(function(p){return p.nombre&&(p.perfil||'Limpieza')===pf;}).length;};
@@ -4170,6 +4174,60 @@ function aseoSavePersonal(){
   }).catch(function(){ showToast('Sin conexión: no se guardó'); });
 }
 
+/* ---------- Frecuencia: días sueltos ---------- */
+var ASEO_DIAS_N=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+function aseoDiasDe(f){ var m=/^D[ií]as:\s*([1-7](?:\s*,\s*[1-7])*)\s*$/i.exec(String(f||'')); if(!m) return null; var s={}; m[1].split(',').forEach(function(x){ s[+x]=1; }); return Object.keys(s).map(Number).sort(function(a,b){ return a-b; }); }
+function aseoFrecLbl(f){ var d=aseoDiasDe(f); if(!d) return f||'Todos los días'; var n=d.map(function(i){ return ASEO_DIAS_N[i-1]; }); return n.length>1 ? n.slice(0,-1).join(', ')+' y '+n[n.length-1] : n[0]; }
+function aseoFrecInicial(f){ if(f==='Lunes a viernes') return [1,2,3,4,5]; if(f==='Fin de semana') return [6,7]; return [1,3,5]; }
+function aseoDiasStr(d){ return 'Días: '+d.slice().sort(function(a,b){ return a-b; }).join(','); }
+function aseoDiasChips(dias, fn){ return '<div class="chip-row" style="margin-top:8px">'+ASEO_DIAS_N.map(function(n,i){ return '<span class="chip '+(dias.indexOf(i+1)>-1?'selected':'')+'" onclick="'+fn+'('+(i+1)+')">'+n+'</span>'; }).join('')+'</div>'; }
+function aseoEdFrec(v){ var e=ASEO.ed; if(v==='dias'){ if(!aseoDiasDe(e.frecuencia)) e.frecuencia=aseoDiasStr(aseoFrecInicial(e.frecuencia)); } else e.frecuencia=v; aseoEdRender(document.querySelector('.modal').scrollTop); }
+function aseoEdDia(n){ var e=ASEO.ed, d=aseoDiasDe(e.frecuencia)||[], i=d.indexOf(n); if(i>-1){ if(d.length===1){ showToast('Deja al menos un día'); return; } d.splice(i,1); } else d.push(n); e.frecuencia=aseoDiasStr(d); aseoEdRender(document.querySelector('.modal').scrollTop); }
+
+/* ---------- Asignar varios espacios a la vez ---------- */
+function aseoBulkOpen(){ ASEO.bk={torre:'*', sel:{}, pers:[], modo:'agregar', frec:''}; aseoBulkRender(0); }
+function aseoBkVisibles(){ var b=ASEO.bk; return ASEO.data.espacios.filter(function(e){ return b.torre==='*' || (b.torre==='-' ? !e.torre : e.torre===b.torre); }); }
+function aseoBulkRender(scroll){
+  var b=ASEO.bk, vis=aseoBkVisibles(), personas=aseoLimpieza(), todas=b.pers.indexOf('*')>-1, nSel=Object.keys(b.sel).length;
+  var tors=[['*','Todas'],['A','Torre A'],['B','Torre B'],['C','Torre C'],['D','Torre D'],['Z','Áreas comunes']];
+  if(ASEO.data.espacios.some(function(e){ return !e.torre; })) tors.push(['-','Sin ubicación']);
+  var h='<h2>Asignar varios espacios</h2><div class="sub">Elige los espacios, a quién se los das y, si quieres, cuándo se hacen. Se aplica de una vez.</div>';
+  h+='<div class="as-blk"><b>1 · Espacios</b><div class="chip-row" style="margin-top:6px">'+tors.map(function(x){ return '<span class="chip '+(b.torre===x[0]?'selected':'')+'" onclick="ASEO.bk.torre=\''+x[0]+'\';aseoBulkRender(document.querySelector(\'.modal\').scrollTop)">'+x[1]+'</span>'; }).join('')+'</div>';
+  if(!vis.length) h+='<div class="as-m" style="margin-top:8px">No hay espacios en esta ubicación.</div>';
+  else {
+    var allOn=vis.every(function(e){ return b.sel[e.id]; });
+    h+='<div style="margin:8px 0 2px"><button class="btn btn-ghost btn-sm" onclick="aseoBkAll('+(allOn?'false':'true')+')">'+(allOn?'Quitar todos':'Marcar todos')+' ('+vis.length+')</button></div>';
+    vis.forEach(function(e){
+      var asg=e.asignados.indexOf('*')>-1?'Todas las personas':(e.asignados.length?e.asignados.map(aseoPersonaNombre).filter(Boolean).join(', ')||e.asignados.length+' personas':'Sin asignar');
+      h+='<label class="as-chk" style="align-items:flex-start"><input type="checkbox" '+(b.sel[e.id]?'checked':'')+' onchange="aseoBkTog(\''+e.id+'\',this.checked)"><span><b>'+aEsc(e.nombre)+'</b><br><span class="as-m">'+aEsc(e.etiqueta||aseoLoc(e))+' · '+aEsc(aseoFrecLbl(e.frecuencia))+' · '+aEsc(asg)+'</span></span></label>';
+    });
+  }
+  h+='</div>';
+  h+='<div class="as-blk"><b>2 · Personas</b><div class="chip-row" style="margin-top:6px"><span class="chip '+(todas?'selected':'')+'" onclick="aseoBkPers(\'*\')">Todas las personas</span>'+
+    (todas?'':personas.map(function(p){ return '<span class="chip '+(b.pers.indexOf(p.codigo)>-1?'selected':'')+'" onclick="aseoBkPers(\''+p.codigo+'\')">'+aEsc(p.nombre)+' · '+p.codigo+'</span>'; }).join(''))+'</div>'+
+    (!todas&&!personas.length?'<div class="as-m">Primero asigna nombres con perfil Limpieza en “Personal, códigos y perfiles”.</div>':'')+
+    '<div class="chip-row" style="margin-top:10px">'+[['agregar','Sumar a las ya asignadas'],['reemplazar','Reemplazar a las anteriores'],['quitar','Quitar de estos espacios']].map(function(x){ return '<span class="chip '+(b.modo===x[0]?'selected':'')+'" onclick="ASEO.bk.modo=\''+x[0]+'\';aseoBulkRender(document.querySelector(\'.modal\').scrollTop)">'+x[1]+'</span>'; }).join('')+'</div></div>';
+  var dias=aseoDiasDe(b.frec);
+  h+='<div class="as-blk"><b>3 · Cuándo <span class="as-m">(opcional)</span></b><div class="chip-row" style="margin-top:6px">'+[['','No cambiar'],['Todos los días','Todos los días'],['Lunes a viernes','Lunes a viernes'],['Fin de semana','Fin de semana']].map(function(x){ return '<span class="chip '+(b.frec===x[0]?'selected':'')+'" onclick="ASEO.bk.frec=\''+x[0]+'\';aseoBulkRender(document.querySelector(\'.modal\').scrollTop)">'+x[1]+'</span>'; }).join('')+'<span class="chip '+(dias?'selected':'')+'" onclick="aseoBkFrec(\'dias\')">Elegir días</span></div>'+(dias?aseoDiasChips(dias,'aseoBkDia'):'')+'</div>';
+  var okPers=b.pers.length>0, okFrec=!!b.frec, can=nSel>0&&(okPers||okFrec)&&!(b.modo==='quitar'&&todas);
+  h+='<div class="as-m" style="margin:0 0 8px">'+(nSel?'Se aplicará a <b>'+nSel+'</b> espacio'+(nSel===1?'':'s')+'.':'Marca al menos un espacio.')+(b.modo==='quitar'&&todas?' Para quitar, elige personas concretas.':'')+(nSel&&!okPers&&!okFrec?' Elige personas o un horario.':'')+'</div>';
+  h+='<div class="btn-row"><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" id="asBkSave" style="margin-top:0"'+(can?'':' disabled')+' onclick="aseoBulkSave()">Aplicar</button></div>';
+  showModal(h); var m=document.querySelector('.modal'); if(m) m.scrollTop=scroll||0;
+}
+function aseoBkTog(id,on){ if(on) ASEO.bk.sel[id]=1; else delete ASEO.bk.sel[id]; aseoBulkRender(document.querySelector('.modal').scrollTop); }
+function aseoBkAll(on){ aseoBkVisibles().forEach(function(e){ if(on) ASEO.bk.sel[e.id]=1; else delete ASEO.bk.sel[e.id]; }); aseoBulkRender(document.querySelector('.modal').scrollTop); }
+function aseoBkPers(c){ var a=ASEO.bk.pers; if(c==='*'){ ASEO.bk.pers = a.indexOf('*')>-1 ? [] : ['*']; } else { var i=a.indexOf(c); if(i>-1) a.splice(i,1); else a.push(c); } aseoBulkRender(document.querySelector('.modal').scrollTop); }
+function aseoBkFrec(v){ var b=ASEO.bk; if(!aseoDiasDe(b.frec)) b.frec=aseoDiasStr(aseoFrecInicial(b.frec)); aseoBulkRender(document.querySelector('.modal').scrollTop); }
+function aseoBkDia(n){ var b=ASEO.bk, d=aseoDiasDe(b.frec)||[], i=d.indexOf(n); if(i>-1){ if(d.length===1){ showToast('Deja al menos un día'); return; } d.splice(i,1); } else d.push(n); b.frec=aseoDiasStr(d); aseoBulkRender(document.querySelector('.modal').scrollTop); }
+function aseoBulkSave(){
+  var b=ASEO.bk, ids=Object.keys(b.sel); if(!ids.length) return;
+  var btn=document.getElementById('asBkSave'); if(btn){ btn.disabled=true; btn.textContent='Aplicando…'; }
+  aseoReq({action:'aseoAdminBulk', ids:ids, personas:b.pers, modo:b.modo, frecuencia:b.frec}).then(function(res){
+    if(res.success){ closeModal(); showToast('Listo: '+res.n+' espacio'+(res.n===1?'':'s')+' actualizado'+(res.n===1?'':'s')); aseoLoad(); }
+    else { showToast(res.error||'No se pudo aplicar'); if(btn){ btn.disabled=false; btn.textContent='Aplicar'; } }
+  }).catch(function(){ showToast('Sin conexión: no se guardó'); if(btn){ btn.disabled=false; btn.textContent='Aplicar'; } });
+}
+
 /* ---------- Editor de espacio ---------- */
 function aseoEditEspacio(id){
   var e=id?ASEO.data.espacios.filter(function(x){return x.id===id;})[0]:null;
@@ -4189,7 +4247,8 @@ function aseoEdRender(scroll){
     h+='<div class="as-trow"><input class="as-input" maxlength="160" value="'+aEsc(t)+'" oninput="ASEO.ed.tareas['+i+']=this.value" placeholder="Ej: Limpiar y trapear el piso" aria-label="Tarea '+(i+1)+'"><div class="as-tb"><button class="btn btn-ghost btn-sm" onclick="aseoEdMove('+i+',-1)" aria-label="Subir">▲</button><button class="btn btn-ghost btn-sm" onclick="aseoEdMove('+i+',1)" aria-label="Bajar">▼</button><button class="btn btn-ghost btn-sm" style="color:#C1544B" onclick="aseoEdDel('+i+')" aria-label="Borrar">✕</button></div></div>';
   });
   h+='<button class="btn btn-ghost btn-sm" onclick="ASEO.ed.tareas.push(\'\');aseoEdRender(document.querySelector(\'.modal\').scrollTop+200)">＋ Agregar tarea</button></div>';
-  h+='<div class="as-blk"><b>Cuándo</b><div class="chip-row">'+['Todos los días','Lunes a viernes','Fin de semana'].map(function(f){return '<span class="chip '+(e.frecuencia===f?'selected':'')+'" onclick="ASEO.ed.frecuencia=\''+f+'\';aseoEdRender(document.querySelector(\'.modal\').scrollTop)">'+f+'</span>';}).join('')+'</div></div>';
+  var dias=aseoDiasDe(e.frecuencia);
+  h+='<div class="as-blk"><b>Cuándo</b><div class="chip-row">'+['Todos los días','Lunes a viernes','Fin de semana'].map(function(f){return '<span class="chip '+(e.frecuencia===f?'selected':'')+'" onclick="aseoEdFrec(\''+f+'\')">'+f+'</span>';}).join('')+'<span class="chip '+(dias?'selected':'')+'" onclick="aseoEdFrec(\'dias\')">Elegir días</span></div>'+(dias?aseoDiasChips(dias,'aseoEdDia')+'<div class="as-m" style="margin-top:6px">Se hace: '+aEsc(aseoFrecLbl(e.frecuencia))+'</div>':'')+'</div>';
   h+='<div class="as-blk"><b>Quién la hace</b><div class="chip-row"><span class="chip '+(todas?'selected':'')+'" onclick="aseoEdAsg(\'*\')">Todas las personas</span>'+
     (todas?'':personas.map(function(p){return '<span class="chip '+(e.asignados.indexOf(p.codigo)>-1?'selected':'')+'" onclick="aseoEdAsg(\''+p.codigo+'\')">'+aEsc(p.nombre)+' · '+p.codigo+'</span>';}).join(''))+'</div>'+
     (!todas&&!personas.length?'<div class="as-m">Primero asigna nombres con perfil Limpieza en “Personal, códigos y perfiles”.</div>':'')+
@@ -4430,7 +4489,39 @@ function mantSave(){
     });
     return h;
   }
-  function frecLbl(e){ return e.frecuencia; }
+  var DIAS_N=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+  function diasDe(f){ var m=/^D[ií]as:\s*([1-7](?:\s*,\s*[1-7])*)\s*$/i.exec(String(f||'')); if(!m) return null; var s={}; m[1].split(',').forEach(function(x){ s[+x]=1; }); return Object.keys(s).map(Number).sort(function(a,b){ return a-b; }); }
+  function diasStr(d){ return 'Días: '+d.slice().sort(function(a,b){ return a-b; }).join(','); }
+  function frecIni(f){ return f==='Lunes a viernes' ? [1,2,3,4,5] : f==='Fin de semana' ? [6,7] : [1,3,5]; }
+  function lblFrec(f){ var d=diasDe(f); if(!d) return f||'Todos los días'; var n=d.map(function(i){ return DIAS_N[i-1]; }); return n.length>1 ? n.slice(0,-1).join(', ')+' y '+n[n.length-1] : n[0]; }
+  function frecLbl(e){ return lblFrec(e.frecuencia); }
+  function diaChips(dias, a){ return '<div class="pf-chips" style="margin-top:8px">'+DIAS_N.map(function(n,i){ return '<button class="pf-chip" data-pf="'+a+'" data-v="'+(i+1)+'" aria-pressed="'+(dias.indexOf(i+1)>-1)+'">'+n+'</button>'; }).join('')+'</div>'; }
+  function togDia(obj, key, n){ var d=diasDe(obj[key])||[], i=d.indexOf(n); if(i>-1){ if(d.length===1){ say('Deja al menos un día'); return; } d.splice(i,1); } else d.push(n); obj[key]=diasStr(d); }
+  function sheetB(){
+    var b=P.sheet, esp=P.data.espacios, pers=P.data.personal, todas=b.pers.indexOf('*')>-1, nSel=Object.keys(b.sel).length;
+    var tors=[['*','Todas'],['A','Torre A'],['B','Torre B'],['C','Torre C'],['D','Torre D'],['Z','Áreas comunes']];
+    if(esp.some(function(e){ return !e.torre; })) tors.push(['-','Sin ubicación']);
+    var vis=esp.filter(function(e){ return b.torre==='*' || (b.torre==='-' ? !e.torre : e.torre===b.torre); });
+    var allOn=vis.length && vis.every(function(e){ return b.sel[e.id]; });
+    var dias=diasDe(b.frec), okP=b.pers.length>0, okF=!!b.frec, can=nSel>0 && (okP||okF) && !(b.modo==='quitar'&&todas) && !P.busy;
+    var h='<div class="pf-grab"></div><h2>Asignar varios espacios</h2><div class="pf-muted">Elige los espacios, a quién se los das y, si quieres, cuándo se hacen. Se aplica de una vez.</div>'+
+      '<div class="pf-lab">1 · Espacios</div><div class="pf-chips">'+tors.map(function(x){ return '<button class="pf-chip" data-pf="btor" data-v="'+x[0]+'" aria-pressed="'+(b.torre===x[0])+'">'+x[1]+'</button>'; }).join('')+'</div>';
+    if(!vis.length) h+='<div class="pf-muted" style="margin-top:10px">No hay espacios en esta ubicación.</div>';
+    else {
+      h+='<div style="margin:10px 0 8px"><button class="pf-btn sm" data-pf="ball" data-v="'+(allOn?'0':'1')+'">'+(allOn?'Quitar todos':'Marcar todos')+' ('+vis.length+')</button></div>';
+      vis.forEach(function(e){
+        var asg=e.asignados.indexOf('*')>-1?'Todas las personas':(e.asignados.length?e.asignados.map(function(c){ var p=pers.filter(function(x){return x.codigo===c;})[0]; return p?p.nombre.split(' ')[0]:c; }).join(', '):'sin asignar');
+        h+='<button class="pf-erow" data-pf="bsel" data-v="'+esc(e.id)+'" aria-pressed="'+(!!b.sel[e.id])+'"><div><b>'+tch(e.torre)+' '+esc(e.nombre)+'</b><span class="m">'+esc(lblFrec(e.frecuencia))+' · '+esc(asg)+'</span></div><span class="pf-ck" aria-hidden="true">'+(b.sel[e.id]?'✓':'')+'</span></button>';
+      });
+    }
+    h+='<div class="pf-lab">2 · Personas</div><div class="pf-chips"><button class="pf-chip" data-pf="bpers" data-v="*" aria-pressed="'+todas+'">Todas las personas</button>'+
+      (todas?'':pers.map(function(p){ return '<button class="pf-chip" data-pf="bpers" data-v="'+esc(p.codigo)+'" aria-pressed="'+(b.pers.indexOf(p.codigo)>-1)+'">'+esc(p.nombre)+'</button>'; }).join(''))+'</div>'+
+      '<div class="pf-chips" style="margin-top:10px">'+[['agregar','Sumar a las ya asignadas'],['reemplazar','Reemplazar a las anteriores'],['quitar','Quitar de estos espacios']].map(function(x){ return '<button class="pf-chip" data-pf="bmodo" data-v="'+x[0]+'" aria-pressed="'+(b.modo===x[0])+'">'+x[1]+'</button>'; }).join('')+'</div>'+
+      '<div class="pf-lab">3 · Cuándo (opcional)</div><div class="pf-chips">'+[['','No cambiar'],['Todos los días','Todos los días'],['Lunes a viernes','Lunes a viernes'],['Fin de semana','Fin de semana']].map(function(x){ return '<button class="pf-chip" data-pf="bfrec" data-v="'+x[0]+'" aria-pressed="'+(b.frec===x[0])+'">'+x[1]+'</button>'; }).join('')+'<button class="pf-chip" data-pf="bfrec" data-v="dias" aria-pressed="'+(!!dias)+'">Elegir días</button></div>'+(dias?diaChips(dias,'bdia'):'')+
+      '<div class="pf-muted" style="margin-top:12px">'+(nSel?'Se aplicará a <b>'+nSel+'</b> espacio'+(nSel===1?'':'s')+'.':'Marca al menos un espacio.')+(b.modo==='quitar'&&todas?' Para quitar, elige personas concretas.':'')+(nSel&&!okP&&!okF?' Elige personas o un horario.':'')+'</div>'+
+      '<div class="pf-acts"><button class="pf-btn" data-pf="close">Cancelar</button><button class="pf-btn primary" data-pf="bsave"'+(can?'':' disabled')+'>'+(P.busy?'Aplicando…':'Aplicar')+'</button></div>';
+    return h;
+  }
   function vPautas(d){
     var h='<div class="pf-h">Pautas y asignaciones</div><div class="pf-muted" style="margin:-4px 0 12px">Toca un espacio para cambiar sus tareas, cuándo se hace o quién lo atiende.</div>';
     if(!d.espacios.length) h+='<div class="pf-card pf-muted">Aún no hay espacios. Administración los crea.</div>';
@@ -4438,13 +4529,14 @@ function mantSave(){
       var asg = e.asignados.indexOf('*')>-1 ? 'Todas las personas' : (e.asignados.length ? e.asignados.map(function(c){ var p=d.personal.filter(function(x){return x.codigo===c;})[0]; return p?p.nombre.split(' ')[0]:c; }).join(', ') : '<span style="color:var(--err)">sin asignar</span>');
       h+='<button class="pf-erow" data-pf="editE" data-v="'+esc(e.id)+'"><div><b>'+tch(e.torre)+' '+esc(e.nombre)+(e.activo?'':' <span class="pf-pill">Apagado</span>')+'</b><span class="m">'+esc(frecLbl(e))+' · '+e.tareas.length+' tarea'+(e.tareas.length===1?'':'s')+' · '+asg+'</span></div>'+ic('pen')+'</button>';
     });
+    if(d.espacios.length>1) h+='<button class="pf-btn" data-pf="bopen" style="width:100%;margin:2px 0 10px">'+ic('list')+' Asignar varios espacios a la vez</button>';
     h+='<div class="pf-card pf-muted" style="margin-top:6px">Los códigos del personal y las etiquetas QR las gestiona Administración.</div>';
     return h;
   }
   function sheetE(){
     var e=P.sheet.d, todas=e.asignados.indexOf('*')>-1;
     return '<div class="pf-grab"></div><h2>'+esc(e.nombre)+'</h2><div class="pf-muted">Lo que guardes lo ve el personal asignado al instante.</div>'+
-      '<div class="pf-lab">Cuándo</div><div class="pf-chips">'+FRECS.map(function(f){ return '<button class="pf-chip" data-pf="frec" data-v="'+esc(f)+'" aria-pressed="'+(e.frecuencia===f)+'">'+f+'</button>'; }).join('')+'</div>'+
+      '<div class="pf-lab">Cuándo</div><div class="pf-chips">'+FRECS.map(function(f){ return '<button class="pf-chip" data-pf="frec" data-v="'+esc(f)+'" aria-pressed="'+(e.frecuencia===f)+'">'+f+'</button>'; }).join('')+'<button class="pf-chip" data-pf="frec" data-v="dias" aria-pressed="'+(!!diasDe(e.frecuencia))+'">Elegir días</button></div>'+(diasDe(e.frecuencia)?diaChips(diasDe(e.frecuencia),'dia')+'<div class="pf-muted" style="margin-top:6px">Se hace: '+esc(lblFrec(e.frecuencia))+'</div>':'')+
       '<div class="pf-lab">Tareas</div><div id="pfTl">'+e.tareas.map(function(t,i){ return '<div class="pf-trow-e"><input type="text" maxlength="160" data-pfi="'+i+'" value="'+esc(t)+'" aria-label="Tarea '+(i+1)+'"><button class="pf-btn sm" data-pf="delT" data-v="'+i+'" aria-label="Quitar tarea">'+ic('x')+'</button></div>'; }).join('')+'</div>'+
       '<button class="pf-btn sm" data-pf="addT">'+ic('plus')+' Agregar tarea</button>'+
       '<div class="pf-lab">Quién lo atiende</div><div class="pf-chips"><button class="pf-chip" data-pf="asig" data-v="*" aria-pressed="'+todas+'">Todas las personas</button>'+
@@ -4525,7 +4617,7 @@ function mantSave(){
       top(sup?'Limpieza':'Mi pauta de hoy', (sup?'Supervisora':'Mantención')+' · '+P.name+' · '+P.code)+
       '<div class="body" id="aseoBody">'+(sup?vSup():vMant())+'</div>'+
       (sup?navBar([['cump','Cumplimiento','check'],['derivar','Por derivar','inbox',(P.data&&nDer(P.data))||0],['tareas','Tareas','send'],['pautas','Pautas','list']]):'');
-    if(P.sheet) h+='<div class="pf-veil" data-pf="veil"><div class="pf-sheet" role="dialog" aria-modal="true">'+(P.sheet.t==='e'?sheetE():P.sheet.t==='d'?sheetD():sheetF())+'</div></div>';
+    if(P.sheet) h+='<div class="pf-veil" data-pf="veil"><div class="pf-sheet" role="dialog" aria-modal="true">'+(P.sheet.t==='e'?sheetE():P.sheet.t==='d'?sheetD():P.sheet.t==='b'?sheetB():sheetF())+'</div></div>';
     if(P.toast) h+='<div class="atoast" role="status">'+esc(P.toast)+'</div>';
     app.innerHTML=h;
     var nb=$('aseoBody'); if(nb) nb.scrollTop=(P.keep?sc:0); P.keep=false;
@@ -4569,7 +4661,21 @@ function mantSave(){
       return;
     }
     if(a==='editE'){ var e=P.data.espacios.filter(function(x){return x.id===v;})[0]; if(e){ P.sheet={t:'e', d:JSON.parse(JSON.stringify(e))}; paint(); } return; }
-    if(a==='frec'){ P.sheet.d.frecuencia=v; P.keep=true; paint(); return; }
+    if(a==='frec'){ var fd=P.sheet.d; if(v==='dias'){ if(!diasDe(fd.frecuencia)) fd.frecuencia=diasStr(frecIni(fd.frecuencia)); } else fd.frecuencia=v; P.keep=true; paint(); return; }
+    if(a==='dia'){ togDia(P.sheet.d,'frecuencia',+v); P.keep=true; paint(); return; }
+    if(a==='bopen'){ P.sheet={t:'b', torre:'*', sel:{}, pers:[], modo:'agregar', frec:''}; paint(); return; }
+    if(a==='btor'){ P.sheet.torre=v; P.keep=true; paint(); return; }
+    if(a==='bsel'){ if(P.sheet.sel[v]) delete P.sheet.sel[v]; else P.sheet.sel[v]=1; P.keep=true; paint(); return; }
+    if(a==='ball'){ var bb=P.sheet; P.data.espacios.filter(function(e){ return bb.torre==='*' || (bb.torre==='-' ? !e.torre : e.torre===bb.torre); }).forEach(function(e){ if(v==='1') bb.sel[e.id]=1; else delete bb.sel[e.id]; }); P.keep=true; paint(); return; }
+    if(a==='bpers'){ var ps=P.sheet.pers; if(v==='*'){ P.sheet.pers = ps.indexOf('*')>-1 ? [] : ['*']; } else { var pi=ps.indexOf(v); if(pi>-1) ps.splice(pi,1); else ps.push(v); } P.keep=true; paint(); return; }
+    if(a==='bmodo'){ P.sheet.modo=v; P.keep=true; paint(); return; }
+    if(a==='bfrec'){ var bs=P.sheet; if(v==='dias'){ if(!diasDe(bs.frec)) bs.frec=diasStr(frecIni(bs.frec)); } else bs.frec=v; P.keep=true; paint(); return; }
+    if(a==='bdia'){ togDia(P.sheet,'frec',+v); P.keep=true; paint(); return; }
+    if(a==='bsave'){
+      var sb=P.sheet, bids=Object.keys(sb.sel); if(!bids.length||P.busy) return;
+      call({action:'supBulkAsignar', ids:bids, personas:sb.pers, modo:sb.modo, frecuencia:sb.frec}, function(res){ P.sheet=null; say(res.n+' espacio'+(res.n===1?'':'s')+' actualizado'+(res.n===1?'':'s')); load(true); });
+      return;
+    }
     if(a==='delT'){ P.sheet.d.tareas.splice(+v,1); P.keep=true; paint(); return; }
     if(a==='addT'){ P.sheet.d.tareas.push(''); P.keep=true; paint(); var ins=document.querySelectorAll('#pfTl input'); if(ins.length) ins[ins.length-1].focus(); return; }
     if(a==='asig'){ var as=P.sheet.d.asignados; if(v==='*'){ P.sheet.d.asignados = as.indexOf('*')>-1 ? [] : ['*']; } else { var i=as.indexOf(v); if(i>-1) as.splice(i,1); else as.push(v); } P.keep=true; paint(); return; }
@@ -4650,6 +4756,7 @@ function mantSave(){
   var AUTH_ERR = {no_existe:1, sin_asignar:1, apagado:1, perfil:1};
 
   /* ---------- utilidades ---------- */
+  function frecTxt(f){ var m=/^D[ií]as:\s*([1-7](?:\s*,\s*[1-7])*)\s*$/i.exec(String(f||'')); if(!m) return f||''; var N=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'], s={}; m[1].split(',').forEach(function(x){ s[+x]=1; }); var n=Object.keys(s).map(Number).sort(function(a,b){return a-b;}).map(function(i){ return N[i-1]; }); return n.length>1 ? n.slice(0,-1).join(', ')+' y '+n[n.length-1] : n[0]; }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
   function $(id){ return document.getElementById(id); }
   function lsGet(k,def){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):def; }catch(e){ return def; } }
@@ -4791,7 +4898,7 @@ function mantSave(){
   function vEspacio(){
     var sp=S.space, c=0; sp.tareas.forEach(function(t){ if(t.hecho) c++; });
     var sv = !!savedMap()[sp.id];
-    var h = '<div class="spacehead"><span style="font-size:2rem">📍</span><div><h2>'+esc(sp.nombre)+'</h2><p>'+esc(sp.etiqueta||'')+'</p><p>'+esc(sp.frecuencia||'')+' · validado con tu código'+(S.offlineSpace?' · sin internet':'')+'</p></div></div>';
+    var h = '<div class="spacehead"><span style="font-size:2rem">📍</span><div><h2>'+esc(sp.nombre)+'</h2><p>'+esc(sp.etiqueta||'')+'</p><p>'+esc(frecTxt(sp.frecuencia))+' · validado con tu código'+(S.offlineSpace?' · sin internet':'')+'</p></div></div>';
     h += '<div class="pgroup"><h3>Qué hacer aquí<span class="c">'+c+'/'+sp.tareas.length+'</span></h3>'+(sp.tareas.length?sp.tareas.map(function(t){ return taskBtn(taskRefE(sp.id,t.i), t.t, t.hecho); }).join(''):'<p class="ahint" style="margin-left:0">Este espacio todavía no tiene tareas.</p>')+'</div>';
     h += '<button class="save '+(sv?'aon':'')+'" data-a="savesp">'+(sv?'✓ Pauta guardada en tu celular':'⬇️ Guardar esta pauta en mi celular')+'</button><p class="ahint">'+(sv?'La verás aunque no haya internet en el subterráneo.':'Así la tienes aunque no haya internet en el subterráneo.')+'</p>';
     return h;

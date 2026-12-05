@@ -758,6 +758,99 @@
 #aseoRoot .tgl .sw{display:block}
 #aseoRoot .tgl.aon .sw{background:var(--ok)}
 #aseoRoot .tgl.aon .sw::after{transform:translateX(22px)}
+/* ===== Perfiles Supervisora y Mantención (dentro de #aseoRoot) ===== */
+#aseoRoot{--p0:#C1544B; --p1:#CF6A1F; --p2:#5B6B8F; --p3:#8A8F99}
+@media (prefers-color-scheme:dark){ #aseoRoot{--p0:#E27B72; --p1:#E08A4A; --p2:#8E9CC4; --p3:#8D93A3} }
+#aseoRoot .pf-i{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none}
+#aseoRoot .pf-muted{color:var(--soft); font-size:.86rem}
+#aseoRoot .pf-mono{font-family:var(--mono)}
+#aseoRoot .pf-h{font-family:var(--serif); font-weight:600; font-size:1.4rem; line-height:1.15; margin:2px 0 12px; letter-spacing:-.015em; text-wrap:balance}
+#aseoRoot .pf-lab{font-size:.74rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--soft); margin:18px 0 8px}
+#aseoRoot .pf-card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px}
+#aseoRoot .pf-pill{display:inline-flex; align-items:center; gap:5px; font-size:.7rem; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--sel); color:var(--ink); white-space:nowrap}
+#aseoRoot .pf-pill.ok{background:color-mix(in srgb,var(--ok) 20%,transparent); color:var(--ok)}
+#aseoRoot .pf-pill.warn{background:color-mix(in srgb,var(--warn) 22%,transparent); color:var(--warn)}
+#aseoRoot .pf-pill.err{background:color-mix(in srgb,var(--err) 20%,transparent); color:var(--err)}
+#aseoRoot .pf-bar{height:8px; border-radius:5px; background:var(--sel); overflow:hidden}
+#aseoRoot .pf-bar i{display:block; height:100%; background:var(--ok); border-radius:5px}
+#aseoRoot .pf-bar.w i{background:var(--warn)} #aseoRoot .pf-bar.e i{background:var(--err)}
+#aseoRoot .pf-btn{min-height:50px; border-radius:14px; border:1.5px solid var(--line); background:var(--card); font-weight:700; padding:0 16px; display:inline-flex; align-items:center; justify-content:center; gap:8px; font-family:inherit}
+#aseoRoot .pf-btn.primary{background:var(--btn); color:var(--btn-ink); border-color:var(--btn)}
+#aseoRoot .pf-btn.ok{background:var(--ok); border-color:var(--ok); color:#fff}
+#aseoRoot .pf-btn:disabled{opacity:.38; cursor:not-allowed}
+#aseoRoot .pf-btn.wide{width:100%}
+#aseoRoot .pf-btn.sm{min-height:40px; font-size:.86rem; padding:0 12px; border-radius:11px}
+#aseoRoot .pf-field{display:block; margin-bottom:12px}
+#aseoRoot .pf-field>span{display:block; font-size:.76rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--soft); margin-bottom:5px}
+#aseoRoot .pf-field select,#aseoRoot .pf-field textarea,#aseoRoot .pf-trow-e input{width:100%; border:1.5px solid var(--line); background:#fff; color:#1F2A44; border-radius:12px; padding:11px 12px; font-size:1rem; font-family:inherit}
+@media (prefers-color-scheme:dark){ #aseoRoot .pf-field select,#aseoRoot .pf-field textarea,#aseoRoot .pf-trow-e input{background:#10172A; color:#EEF0F5} }
+#aseoRoot .pf-field textarea{min-height:76px; resize:vertical}
+#aseoRoot .pf-chips{display:flex; flex-wrap:wrap; gap:7px}
+#aseoRoot .pf-chip{border:1.5px solid var(--line); background:var(--card); border-radius:999px; padding:7px 13px; font-size:.84rem; font-weight:600; font-family:inherit}
+#aseoRoot .pf-chip[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+#aseoRoot .pf-tch{display:inline-block; min-width:22px; text-align:center; font-family:var(--serif); font-weight:700; font-size:.8rem; color:#fff; background:var(--c,var(--soft)); border-radius:6px; padding:1px 6px}
+#aseoRoot .pf-tch.c{color:var(--on-c)}
+#aseoRoot .pf-nav{flex:none; display:flex; border-top:1px solid var(--line); background:var(--paper); padding-bottom:env(safe-area-inset-bottom,0px)}
+#aseoRoot .pf-nav button{flex:1; border:0; background:none; padding:9px 4px 11px; display:flex; flex-direction:column; align-items:center; gap:3px; font-size:.72rem; font-weight:700; color:var(--soft); font-family:inherit}
+#aseoRoot .pf-nav button svg{width:24px; height:24px}
+#aseoRoot .pf-nav button[aria-current="page"]{color:var(--ink)}
+#aseoRoot .pf-nav button[aria-current="page"] svg{color:var(--ochre)}
+#aseoRoot .pf-hero{display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:center}
+#aseoRoot .pf-pct{font-family:var(--serif); font-size:3rem; font-weight:700; line-height:1; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+#aseoRoot .pf-pct small{font-size:1.2rem; font-weight:600}
+#aseoRoot .pf-prow{width:100%; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:8px; display:block; font-family:inherit}
+#aseoRoot .pf-prow-top{display:flex; align-items:center; gap:8px}
+#aseoRoot .pf-prow-top b{flex:1; min-width:0}
+#aseoRoot .pf-prow-top .pf-mono{font-size:.78rem; color:var(--soft)}
+#aseoRoot .pf-prow-bot{display:flex; align-items:center; gap:10px; margin-top:8px; font-size:.8rem; color:var(--soft); font-variant-numeric:tabular-nums}
+#aseoRoot .pf-prow-bot .pf-bar{flex:1}
+#aseoRoot .pf-tl{margin:10px 0 0; padding:0; list-style:none; border-top:1px dashed var(--line)}
+#aseoRoot .pf-tl li{display:flex; gap:9px; padding:8px 0; font-size:.88rem; align-items:flex-start}
+#aseoRoot .pf-tl li svg{margin-top:2px}
+#aseoRoot .pf-tl li.d{color:var(--soft)}
+#aseoRoot .pf-tl li.d svg{color:var(--ok)} #aseoRoot .pf-tl li:not(.d) svg{color:var(--line)}
+#aseoRoot .pf-hr{margin-left:auto; font-family:var(--mono); font-size:.76rem; color:var(--soft)}
+#aseoRoot .pf-sp{display:block; font-size:.74rem; color:var(--soft)}
+#aseoRoot .pf-trow{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:8px}
+#aseoRoot .pf-trow p{margin:0 0 6px; font-weight:600}
+#aseoRoot .pf-trow .m{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; font-size:.8rem; color:var(--soft)}
+#aseoRoot .pf-tog{display:flex; align-items:center; gap:10px; margin-bottom:14px}
+#aseoRoot .pf-sw{width:46px; height:28px; border-radius:15px; border:0; background:var(--line); position:relative; flex:none; padding:0}
+#aseoRoot .pf-sw::after{content:""; position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%; background:#fff; transition:left .15s}
+#aseoRoot .pf-sw[aria-pressed="true"]{background:var(--ok)}
+#aseoRoot .pf-sw[aria-pressed="true"]::after{left:21px}
+#aseoRoot .pf-erow{width:100%; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:8px; display:flex; gap:10px; align-items:center; font-family:inherit}
+#aseoRoot .pf-erow>div{flex:1; min-width:0}
+#aseoRoot .pf-erow b{display:block}
+#aseoRoot .pf-erow .m{font-size:.8rem; color:var(--soft)}
+#aseoRoot .pf-trow-e{display:flex; gap:8px; margin-bottom:8px}
+#aseoRoot .pf-trow-e input{flex:1; min-width:0}
+#aseoRoot .pf-seg{display:flex; background:var(--sel); border-radius:12px; padding:4px; gap:4px; margin-bottom:14px}
+#aseoRoot .pf-seg button{flex:1; border:0; background:none; border-radius:9px; padding:9px 4px; font-weight:700; font-size:.86rem; color:var(--soft); font-family:inherit}
+#aseoRoot .pf-seg button[aria-selected="true"]{background:var(--card); color:var(--ink); box-shadow:0 1px 3px var(--shadow)}
+#aseoRoot .pf-counts{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px}
+#aseoRoot .pf-counts div{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 4px; text-align:center}
+#aseoRoot .pf-counts b{display:block; font-family:var(--serif); font-size:1.5rem; line-height:1.1; font-variant-numeric:tabular-nums}
+#aseoRoot .pf-counts span{font-size:.68rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--soft)}
+#aseoRoot .pf-fc{width:100%; text-align:left; background:var(--card); border:1px solid var(--line); border-left:7px solid var(--pc); border-radius:14px; padding:11px 12px; margin-bottom:9px; display:block; font-family:inherit}
+#aseoRoot .pf-fc-top{display:flex; gap:8px; align-items:center; font-size:.76rem; margin-bottom:4px}
+#aseoRoot .pf-fc-top .pr{font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--pc)}
+#aseoRoot .pf-fc-top .pf-mono{color:var(--soft)}
+#aseoRoot .pf-fc-top .ago{margin-left:auto; color:var(--soft)}
+#aseoRoot .pf-fc-t{font-weight:600; margin-bottom:7px}
+#aseoRoot .pf-fc-m{display:flex; flex-wrap:wrap; gap:6px 8px; align-items:center; font-size:.8rem; color:var(--soft)}
+#aseoRoot .pf-img{display:block; width:100%; max-height:240px; object-fit:cover; border-radius:12px; background:var(--sel)}
+#aseoRoot .pf-veil{position:absolute; inset:0; background:rgba(8,12,24,.5); display:flex; align-items:flex-end; z-index:20}
+#aseoRoot .pf-sheet{background:var(--paper); width:100%; max-height:92%; overflow-y:auto; border-radius:22px 22px 0 0; padding:14px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+#aseoRoot .pf-grab{width:42px; height:5px; border-radius:3px; background:var(--line); margin:0 auto 12px}
+#aseoRoot .pf-sheet h2{margin:0 0 4px; font-family:var(--serif); font-size:1.25rem; line-height:1.2}
+#aseoRoot .pf-detalle{margin:4px 0 0; font-size:.95rem}
+#aseoRoot .pf-kv{display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:12px 0; font-size:.88rem}
+#aseoRoot .pf-kv dt{color:var(--soft)} #aseoRoot .pf-kv dd{margin:0; font-weight:600}
+#aseoRoot .pf-acts{display:flex; gap:8px; margin-top:14px}
+#aseoRoot .pf-acts .pf-btn{flex:1}
+#aseoRoot .top .ghost-btn+.ghost-btn{margin-left:0}
+
 /* ===== Admin · Aseo ===== */
 .as-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin:4px 0 12px}
 .as-head h2{margin:0; font-family:var(--serif); font-size:1.35rem}
@@ -797,6 +890,8 @@
 .as-label b{display:block; font-family:var(--serif); font-size:1.05rem}
 .as-label span{display:block; font-size:.8rem; color:#4A5568}
 .as-label small{display:block; margin-top:5px; font-size:.7rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase}
+.as-prow .as-perfil{flex:none; width:7.4em; padding:8px 6px; font-size:.8rem}
+.as-prow .as-input:not(.as-perfil){min-width:0}
 
 </style>
 </head>
@@ -815,7 +910,7 @@
     </div>
     <button class="btn btn-primary" id="loginBtn" onclick="submitLogin()">Ingresar</button>
     <div class="err-msg hidden" id="loginErr"></div>
-    <div style="text-align:center; margin-top:16px;"><a href="#" onclick="Aseo.open(); return false;" style="color:var(--text-dim); font-size:.86rem;">🧹 Soy del personal de aseo</a></div>
+    <div style="text-align:center; margin-top:16px;"><a href="#" onclick="Aseo.open(); return false;" style="color:var(--text-dim); font-size:.86rem;">🧹 Soy del personal (limpieza, supervisión o mantención)</a></div>
   </div>
 </div>
 
@@ -840,7 +935,7 @@
 
 <div id="toast" class="toast"></div>
 
-<div id="aseoRoot" class="hidden" role="application" aria-label="Reporte rápido · personal de aseo"></div>
+<div id="aseoRoot" class="hidden" role="application" aria-label="Personal de terreno · limpieza, supervisión y mantención"></div>
 
 <script>
 /* ================= CONFIG / ESTADO ================= */
@@ -1125,7 +1220,7 @@ function renderTabs(){
   const dashTab = `<div class="tab ${STATE.view==='dashboard'?'active':''}" onclick="selectDashboard()">📊 Panel</div>`;
   const planTab = `<div class="tab ${STATE.view==='plan'?'active':''}" onclick="selectPlan()">📅 Plan</div>`;
   const infTab = `<div class="tab ${STATE.view==='informes'?'active':''}" onclick="selectInformes()">🖨️ Informes</div>`;
-  const aseoTab = `<div class="tab ${STATE.view==='aseo'?'active':''}" onclick="selectAseo()">🧹 Aseo</div>`;
+  const aseoTab = `<div class="tab ${STATE.view==='aseo'?'active':''}" onclick="selectAseo()">👥 Equipo</div>`;
   document.getElementById('tabsRow').innerHTML = homeTab + torreTabs + dashTab + planTab + fugasTab + deptosTab + aseoTab + infTab;
 }
 function selectHome(){ STATE.view='home'; if(STATE.home) STATE.home.alerta=null; renderTabs(); renderAll(); window.scrollTo({top:0,behavior:'smooth'}); }
@@ -1183,7 +1278,7 @@ function renderItemRow(i){
   const color = ESTADO_COLORS[est] || '#8A8A80';
   const staleBadge = isStale(i) ? ` <span class="stale-badge">⏰ Sin movimiento ${diasEntre(i.Fecha_Ultima_Actualizacion||i.Fecha_Deteccion)}d</span>` : '';
   const urgentPrefix = esUrgente(i) ? '🚨 ' : '';
-  const seguimientoTag = (esSeguimiento(i) ? ' <span class="stale-badge" style="color:#2F6FA8">📌 Seguimiento</span>' : '') + (i.Reportado_Por ? ' <span class="stale-badge" style="color:#3F7D6B">🧹 Aseo</span>' : '');
+  const seguimientoTag = (esSeguimiento(i) ? ' <span class="stale-badge" style="color:#2F6FA8">📌 Seguimiento</span>' : '') + (i.Reportado_Por ? ' <span class="stale-badge" style="color:#3F7D6B">🧹 Limpieza</span>' : '');
   return `<div class="item-row" onclick="openItemModal('${i.Folio}')" style="${esUrgente(i)?'background:#C1544B14':''}">
       <div class="dot" style="background:${color}"></div>
       <div class="item-main">
@@ -2907,7 +3002,7 @@ function itemDetailHtml(item){
     <div class="kv"><div class="k">Detectado</div><div>${item.Fecha_Deteccion || '—'} ${diasDetTxt && est!=='Resuelto' ? '('+diasEntre(item.Fecha_Deteccion)+'d)' : ''}</div></div>
     ${diasResTxt ? `<div class="kv"><div class="k">Resolución</div><div>${diasResTxt}</div></div>` : ''}
     <div class="kv"><div class="k">Última actualización</div><div>${item.Fecha_Ultima_Actualizacion || '—'} · ${item.Actualizado_Por||'—'}</div></div>
-    ${item.Reportado_Por ? `<div class="kv"><div class="k">Reportado por</div><div>🧹 ${item.Reportado_Por}</div></div>` : ''}
+    ${item.Reportado_Por ? `<div class="kv"><div class="k">Reportado por</div><div>🧹 ${String(item.Reportado_Por).replace(/^Aseo /,'Limpieza ')}</div></div>` : ''}
 
     ${nivelesBlockHtml(item)}
 
@@ -3874,7 +3969,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script>
 /* ================= ADMIN · ASEO (pantalla dentro de la app de mantención) ================= */
-var ASEO = { data:null, loading:false, err:'', pd:null, pfilter:'all', ed:null };
+var ASEO = { data:null, loading:false, err:'', pd:null, pfilter:'all', ed:null, tab:'limp', mant:null, mdraft:null, mloading:false, merr:'', msaving:false };
+var ASEO_PERFILES = ['Limpieza','Supervisora','Mantención'];
+function aseoLimpieza(){ return ((ASEO.data&&ASEO.data.personal)||[]).filter(function(p){return p.nombre&&p.activo&&(p.perfil||'Limpieza')==='Limpieza';}); }
 
 function aEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 function aseoBaseUrl(){ return (location.protocol==='http:'||location.protocol==='https:') ? (location.origin+location.pathname) : 'https://patricioromov-ai.github.io/mantencion/'; }
@@ -3888,7 +3985,7 @@ function aseoReq(payload){
 }
 function selectAseo(){ STATE.view='aseo'; renderTabs(); renderAll(); window.scrollTo({top:0,behavior:'smooth'}); aseoLoad(); }
 function aseoLoad(){
-  if(!(CURRENT_USER && CURRENT_USER.codigo)){ ASEO.err='Para administrar Aseo, cierra la sesión y vuelve a entrar con tu código de Administración.'; renderAseoAdmin(); return; }
+  if(!(CURRENT_USER && CURRENT_USER.codigo)){ ASEO.err='Para administrar el equipo, cierra la sesión y vuelve a entrar con tu código de Administración.'; renderAseoAdmin(); return; }
   ASEO.loading=true; ASEO.err=''; renderAseoAdmin();
   aseoReq({action:'aseoAdminList'}).then(function(res){
     ASEO.loading=false;
@@ -3902,16 +3999,18 @@ function aseoLoc(e){ if(!e.torre) return ''; if(e.torre==='Z') return 'Áreas co
 function renderAseoAdmin(){
   var host=document.getElementById('mainList'); if(!host) return;
   var keepTxt=(document.getElementById('asTxt')||{}).value||'', keepDest=(document.getElementById('asDest')||{}).value||'';
-  var d=ASEO.data, h='<div class="as-head"><div><h2>🧹 Aseo</h2><p>Personal, pautas por espacio, QR y tareas puntuales.</p></div><button class="btn btn-ghost btn-sm" onclick="aseoLoad()">↻ Actualizar</button></div>';
+  var d=ASEO.data, h='<div class="as-head"><div><h2>👥 Equipo</h2><p>Limpieza, Supervisora y Mantención.</p></div><button class="btn btn-ghost btn-sm" onclick="'+(ASEO.tab==='mant'?'mantLoad()':'aseoLoad()')+'">↻ Actualizar</button></div>'+
+    '<div class="chip-row" style="margin-bottom:12px">'+[['limp','🧹 Limpieza'],['mant','🛠️ Mantención']].map(function(t){return '<span class="chip '+(ASEO.tab===t[0]?'selected':'')+'" onclick="aseoTab(\''+t[0]+'\')">'+t[1]+'</span>';}).join('')+'</div>';
+  if(ASEO.tab==='mant'){ host.innerHTML=h+renderMant(); return; }
   if(ASEO.err) h+='<div class="as-err">'+aEsc(ASEO.err)+'</div>';
   if(!d){ host.innerHTML=h+(ASEO.loading?'<p class="as-m">Cargando…</p>':''); return; }
   var nombrados=d.personal.filter(function(p){return p.nombre;}).length;
-  var act=d.personal.filter(function(p){return p.nombre&&p.activo;});
+  var act=aseoLimpieza();
   var tot=d.cumplimiento.reduce(function(a,c){return a+c.total;},0), ok=d.cumplimiento.reduce(function(a,c){return a+c.hechas;},0);
   var pct=tot?Math.round(ok/tot*100):0;
 
   /* cumplimiento */
-  h+='<div class="as-card"><h3>Cumplimiento de hoy</h3><p class="m">'+(tot?ok+' de '+tot+' tareas hechas ('+pct+'%)':'Nadie tiene tareas asignadas hoy.')+'</p>';
+  h+='<div class="as-card"><h3>Cumplimiento de hoy · Limpieza</h3><p class="m">'+(tot?ok+' de '+tot+' tareas hechas ('+pct+'%)':'Nadie tiene tareas asignadas hoy.')+'</p>';
   d.cumplimiento.slice().sort(function(a,b){return (a.hechas/a.total)-(b.hechas/b.total);}).forEach(function(c){
     var p=Math.round(c.hechas/c.total*100);
     h+='<div class="as-row" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;font-size:.88rem"><b>'+aEsc(c.nombre)+' <span class="mono as-m">'+aEsc(c.codigo)+'</span></b><span class="mono">'+c.hechas+'/'+c.total+'</span></div><div class="as-bar"><i style="width:'+p+'%;'+(p===100?'':'background:#CF6A1F')+'"></i></div></div>';
@@ -3940,7 +4039,8 @@ function renderAseoAdmin(){
   h+='<div class="btn-row"><button class="btn btn-ghost" onclick="aseoEditEspacio(\'\')">＋ Nuevo espacio</button>'+(d.espacios.length?'<button class="btn btn-ghost" onclick="aseoPrintLabels()">🖨️ Imprimir todas las etiquetas</button>':'')+'</div></div>';
 
   /* personal */
-  h+='<div class="as-card"><h3>Personal y códigos</h3><p class="m">'+nombrados+' de 60 códigos tienen nombre. Un código sin nombre no puede entrar.</p><button class="btn btn-primary" style="margin-top:0" onclick="aseoOpenPersonal()">Asignar nombres a los códigos</button></div>';
+  var cnt=function(pf){return d.personal.filter(function(p){return p.nombre&&(p.perfil||'Limpieza')===pf;}).length;};
+  h+='<div class="as-card"><h3>Personal, códigos y perfiles</h3><p class="m">'+nombrados+' de 60 códigos tienen nombre ('+cnt('Limpieza')+' Limpieza · '+cnt('Supervisora')+' Supervisora · '+cnt('Mantención')+' Mantención). Un código sin nombre no puede entrar. El perfil decide qué ve cada persona.</p><button class="btn btn-primary" style="margin-top:0" onclick="aseoOpenPersonal()">Asignar nombres y perfiles</button></div>';
   host.innerHTML=h;
   var t2=document.getElementById('asTxt'), d2=document.getElementById('asDest'); if(t2&&keepTxt) t2.value=keepTxt; if(d2&&keepDest) d2.value=keepDest;
 }
@@ -3957,16 +4057,17 @@ function aseoSendTask(){
 
 /* ---------- Personal y códigos ---------- */
 function aseoOpenPersonal(){
-  ASEO.pd=ASEO.data.personal.map(function(p){return {codigo:p.codigo,nombre:p.nombre,activo:p.activo};}); ASEO.pfilter='all'; aseoPersRender(0);
+  ASEO.pd=ASEO.data.personal.map(function(p){return {codigo:p.codigo,nombre:p.nombre,activo:p.activo,perfil:p.perfil||'Limpieza'};}); ASEO.pfilter='all'; aseoPersRender(0);
 }
 function aseoPersRender(scroll){
   var pd=ASEO.pd, n=pd.filter(function(p){return p.nombre.trim();}).length;
-  var h='<h2>Personal y códigos</h2><div class="sub">'+n+' de 60 códigos con nombre. Un código sin nombre no entra.</div>'+
+  var h='<h2>Personal y perfiles</h2><div class="sub">'+n+' de 60 códigos con nombre. Un código sin nombre no entra. Limpieza reporta y marca su pauta, Supervisora revisa el cumplimiento y Mantención ve sus fallas.</div>'+
     '<div class="as-blk"><b>Pegar una lista</b><div class="as-m" style="margin:2px 0 6px">Un nombre por línea. Se asignan en orden a los códigos que están sin nombre.</div><textarea id="asBulk" class="as-input" style="min-height:84px" placeholder="Ana Pérez&#10;Luisa Rojas"></textarea><button class="btn btn-ghost btn-sm" style="margin-top:6px" onclick="aseoBulk()">Asignar a los códigos libres</button></div>'+
     '<div class="chip-row">'+[['all','Todos'],['free','Sin nombre'],['used','Con nombre']].map(function(f){return '<span class="chip '+(ASEO.pfilter===f[0]?'selected':'')+'" onclick="ASEO.pfilter=\''+f[0]+'\';aseoPersRender(document.querySelector(\'.modal\').scrollTop)">'+f[1]+'</span>';}).join('')+'</div>';
   pd.forEach(function(p,i){
     var has=!!p.nombre.trim(); if(ASEO.pfilter==='free'&&has) return; if(ASEO.pfilter==='used'&&!has) return;
     h+='<div class="as-prow'+(has&&!p.activo?' off':'')+'"><span class="mono as-code">'+p.codigo+'</span><input class="as-input" maxlength="60" placeholder="Sin asignar" value="'+aEsc(p.nombre)+'" oninput="ASEO.pd['+i+'].nombre=this.value" aria-label="Nombre del código '+p.codigo+'">'+
+      '<select class="as-input as-perfil" onchange="ASEO.pd['+i+'].perfil=this.value" aria-label="Perfil del código '+p.codigo+'">'+ASEO_PERFILES.map(function(pf){return '<option'+(p.perfil===pf?' selected':'')+'>'+pf+'</option>';}).join('')+'</select>'+
       '<button class="as-tgl '+(p.activo?'on':'')+'" onclick="ASEO.pd['+i+'].activo=!ASEO.pd['+i+'].activo;aseoPersRender(document.querySelector(\'.modal\').scrollTop)" title="Encender o apagar este código" aria-label="Encender o apagar el código '+p.codigo+'"><i></i></button></div>';
   });
   h+='<div class="as-m" style="margin:8px 0">El interruptor apaga un código sin borrar el nombre (por ejemplo, si alguien deja de trabajar).</div><div class="btn-row"><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" style="margin-top:0" onclick="aseoSavePersonal()">Guardar</button></div>';
@@ -3974,12 +4075,12 @@ function aseoPersRender(scroll){
 }
 function aseoBulk(){
   var lines=(document.getElementById('asBulk').value||'').split(/\n/).map(function(x){return x.trim();}).filter(Boolean), q=0;
-  ASEO.pd.forEach(function(p){ if(q<lines.length && !p.nombre.trim()){ p.nombre=lines[q++]; p.activo=true; } });
+  ASEO.pd.forEach(function(p){ if(q<lines.length && !p.nombre.trim()){ p.nombre=lines[q++]; p.activo=true; p.perfil=p.perfil||'Limpieza'; } });
   showToast(q+' nombre'+(q===1?'':'s')+' asignado'+(q===1?'':'s')+(q<lines.length?' · sobraron '+(lines.length-q)+' (no hay más códigos libres)':''));
   aseoPersRender(0);
 }
 function aseoSavePersonal(){
-  aseoReq({action:'aseoAdminSavePersonal', items:ASEO.pd.map(function(p){return {codigo:p.codigo,nombre:p.nombre.trim(),activo:p.activo};})}).then(function(res){
+  aseoReq({action:'aseoAdminSavePersonal', items:ASEO.pd.map(function(p){return {codigo:p.codigo,nombre:p.nombre.trim(),activo:p.activo,perfil:p.perfil};})}).then(function(res){
     if(res.success){ closeModal(); showToast('Listo: se guardaron los códigos'); aseoLoad(); } else showToast(res.error||'No se pudo guardar');
   }).catch(function(){ showToast('Sin conexión: no se guardó'); });
 }
@@ -3991,7 +4092,7 @@ function aseoEditEspacio(id){
   aseoEdRender(0);
 }
 function aseoEdRender(scroll){
-  var e=ASEO.ed, personas=ASEO.data.personal.filter(function(p){return p.nombre&&p.activo;}), todas=e.asignados.indexOf('*')>-1;
+  var e=ASEO.ed, personas=aseoLimpieza(), todas=e.asignados.indexOf('*')>-1;
   var h='<h2>'+(e.id?'Pauta del espacio':'Nuevo espacio')+'</h2><div class="sub">Lo que guardes lo ve el personal asignado al instante.</div>'+
     '<div class="as-blk"><label class="as-lb">Nombre del espacio</label><input class="as-input" maxlength="80" value="'+aEsc(e.nombre)+'" oninput="ASEO.ed.nombre=this.value" placeholder="Ej: Hall y ascensores">'+
     '<label class="as-lb">Ubicación (para que el reporte salga con el lugar correcto)</label><div style="display:flex;gap:6px"><select class="as-input" style="flex:1.3" onchange="ASEO.ed.torre=this.value;aseoEdRender(document.querySelector(\'.modal\').scrollTop)"><option value="">Sin ubicación</option>'+['A','B','C','D'].map(function(t){return '<option value="'+t+'"'+(e.torre===t?' selected':'')+'>Torre '+t+'</option>';}).join('')+'<option value="Z"'+(e.torre==='Z'?' selected':'')+'>Áreas comunes</option></select>'+
@@ -4006,7 +4107,7 @@ function aseoEdRender(scroll){
   h+='<div class="as-blk"><b>Cuándo</b><div class="chip-row">'+['Todos los días','Lunes a viernes','Fin de semana'].map(function(f){return '<span class="chip '+(e.frecuencia===f?'selected':'')+'" onclick="ASEO.ed.frecuencia=\''+f+'\';aseoEdRender(document.querySelector(\'.modal\').scrollTop)">'+f+'</span>';}).join('')+'</div></div>';
   h+='<div class="as-blk"><b>Quién la hace</b><div class="chip-row"><span class="chip '+(todas?'selected':'')+'" onclick="aseoEdAsg(\'*\')">Todas las personas</span>'+
     (todas?'':personas.map(function(p){return '<span class="chip '+(e.asignados.indexOf(p.codigo)>-1?'selected':'')+'" onclick="aseoEdAsg(\''+p.codigo+'\')">'+aEsc(p.nombre)+' · '+p.codigo+'</span>';}).join(''))+'</div>'+
-    (!todas&&!personas.length?'<div class="as-m">Primero asigna nombres en “Personal y códigos”.</div>':'')+
+    (!todas&&!personas.length?'<div class="as-m">Primero asigna nombres con perfil Limpieza en “Personal, códigos y perfiles”.</div>':'')+
     '<label class="as-chk"><input type="checkbox" '+(e.activo?'checked':'')+' onchange="ASEO.ed.activo=this.checked"> Espacio activo (si lo apagas, la pauta deja de mostrarse y el QR no abre)</label></div>';
   if(e.id){
     h+='<div class="as-blk"><b>Etiqueta QR</b><div class="as-m" style="margin:2px 0 8px">Se imprime y se pega en el espacio. El QR solo lleva el nombre del espacio: la pauta no va dentro y siempre pide el código.</div><div class="as-label"><div class="as-lq">'+aseoQrSvg(e.id)+'</div><b>'+aEsc(e.nombre)+'</b><span>'+aEsc(e.etiqueta||aseoLoc(e))+'</span><small>Escanea y entra con tu código</small></div><div class="btn-row"><button class="btn btn-ghost btn-sm" onclick="aseoPrintLabels(\''+e.id+'\')">🖨️ Imprimir etiqueta</button><button class="btn btn-ghost btn-sm" onclick="aseoCopyLink(\''+e.id+'\')">🔗 Copiar enlace</button></div></div>';
@@ -4054,6 +4155,358 @@ function aseoPrintLabels(id){
   w.document.close();
 }
 
+
+/* ---------- Mantención: qué fallas le tocan al encargado ---------- */
+function aseoTab(t){ ASEO.tab=t; renderAseoAdmin(); if(t==='mant' && !ASEO.mant && !ASEO.mloading) mantLoad(); }
+function mantLoad(){
+  if(!(CURRENT_USER && CURRENT_USER.codigo)){ ASEO.merr='Para administrar el equipo, cierra la sesión y vuelve a entrar con tu código de Administración.'; renderAseoAdmin(); return; }
+  ASEO.mloading=true; ASEO.merr=''; renderAseoAdmin();
+  aseoReq({action:'mantAdminGet'}).then(function(res){
+    ASEO.mloading=false;
+    if(res.success){ ASEO.mant=res; ASEO.mdraft={reglas:res.reglas.slice(), asig:{}}; } else ASEO.merr=res.error||'No se pudo cargar';
+    if(STATE.view==='aseo') renderAseoAdmin();
+  }).catch(function(){ ASEO.mloading=false; ASEO.merr='No se pudo conectar. Revisa tu internet e intenta de nuevo.'; if(STATE.view==='aseo') renderAseoAdmin(); });
+}
+function mantVal(f){ var d=ASEO.mdraft; return (d.asig[f.folio]!==undefined) ? d.asig[f.folio] : (f.manual||''); }
+function mantVisibleF(f){ var v=mantVal(f); if(v==='No') return false; if(v==='Sí') return true; return !!f.area && ASEO.mdraft.reglas.indexOf(f.area)>-1; }
+function mantDirty(){
+  var m=ASEO.mant, d=ASEO.mdraft; if(!m||!d) return false;
+  var a=m.reglas.slice().sort().join('|'), b=d.reglas.slice().sort().join('|');
+  return a!==b || Object.keys(d.asig).length>0;
+}
+function renderMant(){
+  var m=ASEO.mant, d=ASEO.mdraft, h='';
+  if(ASEO.merr) h+='<div class="as-err">'+aEsc(ASEO.merr)+'</div>';
+  if(!m){ return h+(ASEO.mloading?'<p class="as-m">Cargando…</p>':''); }
+  var vis=m.fallas.filter(mantVisibleF).length;
+  var enc=m.encargados.length?m.encargados.map(function(e){return aEsc(e.nombre)+' <span class="mono as-m">'+e.codigo+'</span>';}).join(' · '):'<span style="color:#C1544B">Nadie tiene perfil Mantención todavía. Asígnalo en Limpieza › Personal, códigos y perfiles.</span>';
+  h+='<div class="as-card"><h3>Encargado de mantención</h3><p class="m" style="margin-bottom:6px">'+enc+'</p>'+
+     '<p class="m" style="margin:0"><b>'+vis+'</b> de '+m.fallas.length+' fallas activas le llegan hoy con estas reglas. Las ve en “Mi pauta de hoy”, ordenadas por prioridad.</p></div>';
+  h+='<div class="as-card"><h3>Regla automática</h3><p class="m">Le llegan las fallas derivadas a estas áreas. Una falla sin área derivada no le llega hasta que la derives o se la asignes a mano.</p><div class="chip-row">'+
+     m.areas.map(function(a,i){ return '<span class="chip '+(d.reglas.indexOf(a)>-1?'selected':'')+'" onclick="mantToggleArea('+i+')">'+aEsc(a)+'</span>'; }).join('')+'</div></div>';
+  h+='<div class="as-card"><h3>Excepciones por falla</h3><p class="m">La asignación manual manda sobre la regla.</p>';
+  if(!m.fallas.length) h+='<p class="as-m">No hay fallas activas.</p>';
+  var P={critica:['Crítica','#C1544B'],alta:['Alta','#CF6A1F'],media:['Media','#C99A10'],baja:['Baja','#3F7D6B']};
+  m.fallas.forEach(function(f,i){
+    var v=mantVal(f), le=mantVisibleF(f), pr=P[f.prioridad]||P.media;
+    h+='<div class="as-row" style="display:block"><div style="display:flex;gap:8px;align-items:flex-start"><span class="as-pill" style="background:'+pr[1]+';color:#fff;border-color:'+pr[1]+'">'+pr[0]+'</span><span style="flex:1;min-width:0;font-size:.86rem"><b>'+aEsc(f.categoria)+'</b>'+(f.detalle?' · '+aEsc(f.detalle):'')+'<br><span class="as-m mono">'+aEsc(f.folio)+'</span> <span class="as-m">· '+aEsc(f.torre||'Común')+(f.origen?' · '+aEsc(f.origen):'')+' · '+(f.area?aEsc(f.area):'sin derivar')+'</span></span></div>'+
+      '<div style="display:flex;gap:8px;align-items:center;margin-top:8px"><select class="as-input" style="flex:1" onchange="mantSetAsig('+i+',this.value)" aria-label="Asignación de '+aEsc(f.folio)+'"><option value=""'+(v===''?' selected':'')+'>Según la regla</option><option value="Sí"'+(v==='Sí'?' selected':'')+'>Siempre al encargado</option><option value="No"'+(v==='No'?' selected':'')+'>Nunca al encargado</option></select><span class="as-pill '+(le?'ok':'')+'">'+(le?'Le llega':'No le llega')+'</span></div></div>';
+  });
+  h+='</div><div class="btn-row"><button class="btn btn-primary" style="margin-top:0" id="mantSave" onclick="mantSave()"'+(mantDirty()&&!ASEO.msaving?'':' disabled')+'>'+(ASEO.msaving?'Guardando…':'Guardar cambios')+'</button></div>';
+  return h;
+}
+function mantToggleArea(i){ var a=ASEO.mant.areas[i], r=ASEO.mdraft.reglas, j=r.indexOf(a); if(j>-1) r.splice(j,1); else r.push(a); renderAseoAdmin(); }
+function mantSetAsig(i,v){
+  var f=ASEO.mant.fallas[i]; if(!f) return;
+  if((f.manual||'')===v) delete ASEO.mdraft.asig[f.folio]; else ASEO.mdraft.asig[f.folio]=v;
+  renderAseoAdmin();
+}
+function mantSave(){
+  if(!mantDirty()||ASEO.msaving) return;
+  ASEO.msaving=true; renderAseoAdmin();
+  aseoReq({action:'mantAdminSave', reglas:ASEO.mdraft.reglas, asig:ASEO.mdraft.asig}).then(function(res){
+    ASEO.msaving=false;
+    if(res.success){ showToast('Listo: la pauta del encargado se actualizó'); mantLoad(); }
+    else { showToast(res.error||'No se pudo guardar'); renderAseoAdmin(); }
+  }).catch(function(){ ASEO.msaving=false; showToast('Sin conexión: no se guardó'); renderAseoAdmin(); });
+}
+
+</script>
+<script>
+/* ================= PERFILES SUPERVISORA Y MANTENCIÓN (dentro del módulo de personal) ================= */
+(function(){
+  'use strict';
+  var root = document.getElementById('aseoRoot');
+  var AUTH_ERR = {no_existe:1, sin_asignar:1, apagado:1, perfil:1};
+  var PRI = {critica:['Crítica','var(--p0)'], alta:['Alta','var(--p1)'], media:['Media','var(--p2)'], baja:['Baja','var(--p3)']};
+  var FRECS = ['Todos los días','Lunes a viernes','Fin de semana'];
+  var TC = {A:'var(--ta)',B:'var(--tb)',C:'var(--tc)',D:'var(--td)'};
+  var DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var IC = {
+    check:'<path d="M5 12.5l4.5 4.5L19 7"/>', circ:'<circle cx="12" cy="12" r="8"/>',
+    list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
+    send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>', pen:'<path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/>',
+    cam:'<path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>', plus:'<path d="M12 5v14M5 12h14"/>'
+  };
+  function ic(n){ return '<svg class="pf-i" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>'; }
+  function navic(n){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>'; }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function $(id){ return document.getElementById(id); }
+  function lsGet(k,def){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):def; }catch(e){ return def; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  function api(){ return window.Aseo && window.Aseo._api; }
+  function fechaLbl(h){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(h||'')); if(!m) return ''; var d=new Date(+m[1],+m[2]-1,+m[3]); return DIAS[d.getDay()]+' '+d.getDate()+' de '+MESES[d.getMonth()]; }
+  function tch(t){ return TC[t] ? '<span class="pf-tch'+(t==='C'?' c':'')+'" style="--c:'+TC[t]+'">'+t+'</span>' : ''; }
+  function ago(d){ return d<=0 ? 'hoy' : d===1 ? 'hace 1 día' : 'hace '+d+' días'; }
+  function pisoLbl(p){ var n=parseInt(p,10); if(isNaN(n)) return ''; return n<0 ? 'Subterráneo '+Math.abs(n) : 'Piso '+n; }
+  function ubic(f){
+    var t=/^Torre ([A-D])$/.exec(f.torre||''); var l=[];
+    if(t){ l.push('Torre '+t[1]); var p=pisoLbl(f.piso); if(p) l.push(p); } else l.push(f.torre||'Áreas comunes');
+    if(f.origen) l.push(f.origen);
+    return l.join(' · ');
+  }
+  function torreOf(f){ var t=/^Torre ([A-D])$/.exec(f.torre||''); return t?t[1]:''; }
+
+  var P = { perfil:'', code:'', name:'', tab:'', data:null, loading:false, online:true, busy:false, sheet:null, toast:'', keep:false,
+    form:{para:'*', esp:'', txt:'', urg:false}, openP:'', last:0 };
+  var toastT=null;
+
+  function say(t){ P.toast=t; clearTimeout(toastT); toastT=setTimeout(function(){ P.toast=''; P.keep=true; paint(); }, 2600); P.keep=true; paint(); }
+  function cacheKey(){ return 'aseo_pf_'+P.perfil+'_'+P.code; }
+  function failAuth(res){ if(res && AUTH_ERR[res.tipo]){ var a=api(); if(a) a.logout(res.error); return true; } return false; }
+
+  /* ---------- datos ---------- */
+  function load(silent){
+    if(!P.code) return;
+    P.last = Date.now(); P.loading = !silent && !P.data;
+    var action = P.perfil==='Supervisora' ? 'supList' : 'mantHome';
+    if(!silent) paint();
+    api().post({action:action, codigo:P.code, userAgent:navigator.userAgent}).then(function(res){
+      P.loading=false; P.online=true;
+      if(failAuth(res)) return;
+      if(res.success){ P.data=res; lsSet(cacheKey(), res); }
+      else if(!silent) say(res.error||'No se pudo cargar');
+      P.keep=true; paint();
+    }).catch(function(){
+      P.loading=false; P.online=false;
+      if(!silent) say('No hay internet. Mostrando lo último guardado.');
+      P.keep=true; paint();
+    });
+  }
+  function mount(perfil, codigo, nombre){
+    P.perfil=perfil; P.code=codigo; P.name=nombre; P.sheet=null; P.toast=''; P.openP='';
+    P.tab = perfil==='Supervisora' ? 'cump' : 'pend';
+    P.form={para:'*', esp:'', txt:'', urg:false};
+    var c=lsGet(cacheKey(), null); P.data = (c && c.success) ? c : null;
+    P.online = navigator.onLine!==false;
+    paint(); load(false);
+  }
+
+  /* ---------- vistas comunes ---------- */
+  function top(titulo, sub){
+    return '<div class="top"><div class="top-row"><h1>'+esc(titulo)+'<small>'+esc(sub)+'</small></h1><button class="ghost-btn" data-pf="refresh" aria-label="Actualizar">↻</button><button class="ghost-btn" data-pf="salir">Salir</button></div></div>';
+  }
+  function navBar(tabs){
+    return '<nav class="pf-nav" aria-label="Secciones">'+tabs.map(function(t){ return '<button data-pf="tab" data-v="'+t[0]+'" '+(P.tab===t[0]?'aria-current="page"':'')+'>'+navic(t[2])+t[1]+'</button>'; }).join('')+'</nav>';
+  }
+
+  /* ---------- supervisora ---------- */
+  function vSup(){
+    var d=P.data;
+    if(!d) return '<div class="pf-h">Cargando…</div><div class="pf-muted">Un momento.</div>';
+    return P.tab==='cump' ? vCump(d) : P.tab==='tareas' ? vTareas(d) : vPautas(d);
+  }
+  function vCump(d){
+    var rows=d.cumplimiento.map(function(p){ var ok=p.tareas.filter(function(t){return t.hecho;}).length; return {p:p, n:p.tareas.length, ok:ok}; });
+    var act=rows.filter(function(r){return r.n>0;});
+    var N=act.reduce(function(a,r){return a+r.n;},0), OK=act.reduce(function(a,r){return a+r.ok;},0), pct=N?Math.round(OK*100/N):0;
+    rows.sort(function(a,b){ var ka=a.n?a.ok/a.n:2, kb=b.n?b.ok/b.n:2; return ka-kb; });
+    var h='<div class="pf-h">Hoy, '+esc(fechaLbl(d.hoy))+'</div>';
+    if(!N){ h+='<div class="pf-card">Nadie tiene tareas de pauta hoy.</div>'; }
+    else h+='<div class="pf-card pf-hero"><div class="pf-pct">'+pct+'<small>%</small></div><div><b>'+OK+' de '+N+' tareas</b><div class="pf-bar '+(pct>=80?'':pct>=50?'w':'e')+'" style="margin:7px 0"><i style="width:'+pct+'%"></i></div><span class="pf-muted">Incluye tareas puntuales</span></div></div>';
+    h+='<div class="pf-lab">Por persona · las más atrasadas primero</div>';
+    if(!rows.length) h+='<div class="pf-card pf-muted">No hay personal de limpieza con nombre asignado.</div>';
+    rows.forEach(function(r){
+      var p=r.p, f=r.n?r.ok/r.n:0, st,sc;
+      if(!r.n){st='Sin pauta hoy';sc='';} else if(r.ok===r.n){st='Completa';sc='ok';} else if(r.ok===0){st='Sin iniciar';sc='err';} else {st='En curso';sc='warn';}
+      var hechos=p.tareas.filter(function(t){return t.hecho && t.hora;}).map(function(t){return t.hora;}).sort();
+      var last=hechos.length?hechos[hechos.length-1]:'';
+      var open=P.openP===p.codigo;
+      h+='<button class="pf-prow" data-pf="openP" data-v="'+esc(p.codigo)+'" aria-expanded="'+open+'"><div class="pf-prow-top"><b>'+esc(p.nombre)+'</b><span class="pf-mono">'+esc(p.codigo)+'</span><span class="pf-pill '+sc+'">'+st+'</span></div>'+
+        (r.n?'<div class="pf-prow-bot"><div class="pf-bar '+(f<.5?'e':f<1?'w':'')+'"><i style="width:'+Math.round(f*100)+'%"></i></div><span>'+r.ok+'/'+r.n+'</span><span>'+(last?'última '+esc(last):'sin marcas')+'</span></div>':'')+
+        (open&&r.n?'<ul class="pf-tl">'+p.tareas.map(function(t){ return '<li class="'+(t.hecho?'d':'')+'">'+ic(t.hecho?'check':'circ')+'<span>'+esc(t.t)+'<span class="pf-sp">'+esc(t.esp)+'</span></span><span class="pf-hr">'+esc(t.hora||'')+'</span></li>'; }).join('')+'</ul>':'')+'</button>';
+    });
+    return h;
+  }
+  function vTareas(d){
+    var F=P.form;
+    function opt(v,t,sel){ return '<option value="'+esc(v)+'"'+(sel?' selected':'')+'>'+esc(t)+'</option>'; }
+    var h='<div class="pf-h">Enviar tarea puntual</div><div class="pf-card">'+
+      '<label class="pf-field"><span>Para</span><select id="pfPara">'+opt('*','Todo el personal de limpieza ('+d.personal.length+')',F.para==='*')+d.personal.map(function(p){return opt(p.codigo,p.nombre+' · '+p.codigo,F.para===p.codigo);}).join('')+'</select></label>'+
+      '<label class="pf-field"><span>Espacio (opcional)</span><select id="pfEsp">'+opt('','Sin espacio específico',!F.esp)+d.espacios.filter(function(e){return e.activo;}).map(function(e){return opt(e.id,e.nombre,F.esp===e.id);}).join('')+'</select></label>'+
+      '<label class="pf-field"><span>Qué hay que hacer</span><textarea id="pfTxt" maxlength="200" placeholder="Ej: Limpiar vidrio roto en el acceso de Torre C">'+esc(F.txt)+'</textarea></label>'+
+      '<div class="pf-tog"><button class="pf-sw" data-pf="urg" aria-pressed="'+(F.urg?'true':'false')+'" aria-label="Urgente"></button><span><b>Urgente</b><span class="pf-muted"> · aparece primero en su pauta</span></span></div>'+
+      '<button class="pf-btn primary wide" id="pfSend" data-pf="enviar"'+((F.txt.trim()&&!P.busy)?'':' disabled')+'>'+ic('send')+' '+(P.busy?'Enviando…':'Enviar tarea')+'</button></div>'+
+      '<div class="pf-lab">Enviadas y pendientes</div>';
+    if(!d.enviadas.length) h+='<div class="pf-card pf-muted">Aún no hay tareas puntuales.</div>';
+    d.enviadas.forEach(function(x){
+      var done=x.ok===x.total;
+      h+='<div class="pf-trow"><p>'+esc(x.texto)+'</p><div class="m">'+(x.urgente?'<span class="pf-pill err">Urgente</span>':'')+'<span>Para '+esc(x.para)+'</span><span>· enviada '+(x.fecha===d.hoy?'':esc(x.fecha.slice(5))+' ')+esc(x.hora)+'</span><span class="pf-pill '+(done?'ok':'warn')+'" style="margin-left:auto">'+(done?'Hecha':x.ok+' de '+x.total+' hechas')+'</span></div></div>';
+    });
+    return h;
+  }
+  function frecLbl(e){ return e.frecuencia; }
+  function vPautas(d){
+    var h='<div class="pf-h">Pautas y asignaciones</div><div class="pf-muted" style="margin:-4px 0 12px">Toca un espacio para cambiar sus tareas, cuándo se hace o quién lo atiende.</div>';
+    if(!d.espacios.length) h+='<div class="pf-card pf-muted">Aún no hay espacios. Administración los crea.</div>';
+    d.espacios.forEach(function(e){
+      var asg = e.asignados.indexOf('*')>-1 ? 'Todas las personas' : (e.asignados.length ? e.asignados.map(function(c){ var p=d.personal.filter(function(x){return x.codigo===c;})[0]; return p?p.nombre.split(' ')[0]:c; }).join(', ') : '<span style="color:var(--err)">sin asignar</span>');
+      h+='<button class="pf-erow" data-pf="editE" data-v="'+esc(e.id)+'"><div><b>'+tch(e.torre)+' '+esc(e.nombre)+(e.activo?'':' <span class="pf-pill">Apagado</span>')+'</b><span class="m">'+esc(frecLbl(e))+' · '+e.tareas.length+' tarea'+(e.tareas.length===1?'':'s')+' · '+asg+'</span></div>'+ic('pen')+'</button>';
+    });
+    h+='<div class="pf-card pf-muted" style="margin-top:6px">Los códigos del personal y las etiquetas QR las gestiona Administración.</div>';
+    return h;
+  }
+  function sheetE(){
+    var e=P.sheet.d, todas=e.asignados.indexOf('*')>-1;
+    return '<div class="pf-grab"></div><h2>'+esc(e.nombre)+'</h2><div class="pf-muted">Lo que guardes lo ve el personal asignado al instante.</div>'+
+      '<div class="pf-lab">Cuándo</div><div class="pf-chips">'+FRECS.map(function(f){ return '<button class="pf-chip" data-pf="frec" data-v="'+esc(f)+'" aria-pressed="'+(e.frecuencia===f)+'">'+f+'</button>'; }).join('')+'</div>'+
+      '<div class="pf-lab">Tareas</div><div id="pfTl">'+e.tareas.map(function(t,i){ return '<div class="pf-trow-e"><input type="text" maxlength="160" data-pfi="'+i+'" value="'+esc(t)+'" aria-label="Tarea '+(i+1)+'"><button class="pf-btn sm" data-pf="delT" data-v="'+i+'" aria-label="Quitar tarea">'+ic('x')+'</button></div>'; }).join('')+'</div>'+
+      '<button class="pf-btn sm" data-pf="addT">'+ic('plus')+' Agregar tarea</button>'+
+      '<div class="pf-lab">Quién lo atiende</div><div class="pf-chips"><button class="pf-chip" data-pf="asig" data-v="*" aria-pressed="'+todas+'">Todas las personas</button>'+
+      (todas?'':P.data.personal.map(function(p){ return '<button class="pf-chip" data-pf="asig" data-v="'+esc(p.codigo)+'" aria-pressed="'+(e.asignados.indexOf(p.codigo)>-1)+'">'+esc(p.nombre)+'</button>'; }).join(''))+'</div>'+
+      '<div class="pf-acts"><button class="pf-btn" data-pf="close">Cancelar</button><button class="pf-btn primary" data-pf="saveE"'+(P.busy?' disabled':'')+'>'+(P.busy?'Guardando…':'Guardar')+'</button></div>';
+  }
+
+  /* ---------- mantención ---------- */
+  function fCard(f){
+    var pr=PRI[f.prioridad]||PRI.media;
+    return '<button class="pf-fc" style="--pc:'+pr[1]+'" data-pf="fopen" data-v="'+esc(f.folio)+'"><div class="pf-fc-top"><span class="pr">'+pr[0]+'</span><span class="pf-mono">'+esc(f.folio)+'</span>'+(f.urgente?'<span class="pf-pill err">Urgente</span>':'')+'<span class="ago">'+ago(f.dias)+'</span></div>'+
+      '<div class="pf-fc-t">'+esc(f.categoria)+(f.detalle?' · '+esc(f.detalle):'')+'</div><div class="pf-fc-m">'+tch(torreOf(f))+'<span>'+esc(ubic(f))+'</span>'+(f.area?'<span>· '+esc(f.area)+'</span>':'')+'<span class="pf-pill '+(f.estado==='En proceso'?'warn':'')+'" style="margin-left:auto">'+esc(f.estado)+'</span></div></button>';
+  }
+  function vMant(){
+    var d=P.data;
+    if(!d) return '<div class="pf-h">Cargando…</div><div class="pf-muted">Un momento.</div>';
+    var Pn=d.pendientes, H=d.hechas;
+    var crit=Pn.filter(function(f){return f.prioridad==='critica';}).length, alta=Pn.filter(function(f){return f.prioridad==='alta';}).length, proc=Pn.filter(function(f){return f.estado==='En proceso';}).length;
+    var h='<div class="pf-seg" role="tablist"><button role="tab" data-pf="tab" data-v="pend" aria-selected="'+(P.tab==='pend')+'">Pendientes ('+Pn.length+')</button><button role="tab" data-pf="tab" data-v="hechas" aria-selected="'+(P.tab==='hechas')+'">Hechas hoy ('+H.length+')</button></div>';
+    if(P.tab==='pend'){
+      h+='<div class="pf-h">Mi pauta de hoy</div><div class="pf-muted" style="margin:-6px 0 10px">'+esc(fechaLbl(d.hoy))+'</div><div class="pf-counts"><div><b style="color:var(--p0)">'+crit+'</b><span>Críticas</span></div><div><b style="color:var(--p1)">'+alta+'</b><span>Altas</span></div><div><b>'+proc+'</b><span>En proceso</span></div></div>';
+      if(!Pn.length) h+='<div class="pf-card">No tienes fallas pendientes. Buen trabajo.</div>';
+      Pn.forEach(function(f){ h+=fCard(f); });
+    } else {
+      h+='<div class="pf-h">Hechas hoy</div>';
+      if(!H.length) h+='<div class="pf-card pf-muted">Aún no has cerrado ninguna falla hoy.</div>';
+      H.forEach(function(f){ h+='<div class="pf-fc" style="--pc:var(--ok)"><div class="pf-fc-top"><span class="pr">Resuelta</span><span class="pf-mono">'+esc(f.folio)+'</span><span class="ago">'+esc(f.hora)+'</span></div><div class="pf-fc-t">'+esc(f.categoria)+(f.detalle?' · '+esc(f.detalle):'')+'</div><div class="pf-fc-m">'+tch(torreOf(f))+'<span>'+esc(ubic(f))+'</span><span class="pf-pill ok">'+ic('check')+' Con foto</span></div></div>'; });
+    }
+    return h;
+  }
+  function findF(folio){ return P.data && (P.data.pendientes.filter(function(f){return f.folio===folio;})[0]); }
+  function sheetF(){
+    var sh=P.sheet, f=findF(sh.folio);
+    if(!f) return '<div class="pf-grab"></div><h2>Esa falla ya no está en tu pauta</h2><div class="pf-acts"><button class="pf-btn" data-pf="close">Cerrar</button></div>';
+    var pr=PRI[f.prioridad]||PRI.media;
+    var h='<div class="pf-grab"></div><div class="pf-fc-top" style="display:flex;gap:8px;align-items:center"><span class="pf-pill" style="background:'+pr[1]+';color:#fff">'+pr[0]+'</span><span class="pf-mono pf-muted">'+esc(f.folio)+'</span><span class="pf-muted" style="margin-left:auto">'+ago(f.dias)+'</span></div>'+
+      '<h2 style="margin-top:8px">'+esc(f.categoria)+'</h2>'+(f.detalle?'<p class="pf-detalle">'+esc(f.detalle)+'</p>':'')+
+      '<dl class="pf-kv"><dt>Ubicación</dt><dd>'+tch(torreOf(f))+' '+esc(ubic(f))+'</dd>'+(f.area?'<dt>Área</dt><dd>'+esc(f.area)+'</dd>':'')+'<dt>Estado</dt><dd>'+esc(f.estado)+'</dd></dl>';
+    if(sh.mode==='view'){
+      h+=(f.foto?'<img class="pf-img" src="'+esc(f.foto)+'" alt="Foto del reporte" loading="lazy" onerror="this.style.display=\'none\'">':'')+
+        '<div class="pf-acts">'+(f.estado!=='En proceso'?'<button class="pf-btn" data-pf="empezar"'+(P.busy?' disabled':'')+'>Empezar</button>':'')+'<button class="pf-btn ok" data-pf="resolver">Marcar resuelta</button></div><div class="pf-acts"><button class="pf-btn" data-pf="close">Cerrar</button></div>';
+    } else {
+      h+='<div class="pf-lab">Foto de respaldo (obligatoria)</div>'+
+        (sh.photo?'<img class="pf-img got" src="'+sh.photo+'" alt="Foto de respaldo"><button class="pf-btn sm" data-pf="foto" style="margin-top:8px">'+ic('cam')+' Cambiar foto</button>':'<button class="pf-btn wide" data-pf="foto">'+ic('cam')+' Tomar foto</button>')+
+        '<input type="file" id="pfFile" accept="image/*" capture="environment" hidden>'+
+        '<label class="pf-field" style="margin-top:12px"><span>Nota (opcional)</span><textarea id="pfNota" maxlength="300" placeholder="Ej: Se cambió la luminaria y se probó">'+esc(sh.nota)+'</textarea></label>'+
+        '<div class="pf-acts"><button class="pf-btn" data-pf="volver">Volver</button><button class="pf-btn ok" data-pf="confirmar"'+((sh.photo&&!P.busy)?'':' disabled')+'>'+(P.busy?'Enviando…':'Confirmar resuelta')+'</button></div>';
+    }
+    return h;
+  }
+
+  /* ---------- render ---------- */
+  function paint(){
+    var app=$('aseoApp'); if(!app || !P.perfil) return;
+    var b=app.querySelector('.body'); var sc=b?b.scrollTop:0;
+    var sup=P.perfil==='Supervisora';
+    var h=(P.online?'':'<div class="offline">Sin internet · mostrando lo último guardado</div>')+
+      top(sup?'Limpieza':'Mi pauta de hoy', (sup?'Supervisora':'Mantención')+' · '+P.name+' · '+P.code)+
+      '<div class="body" id="aseoBody">'+(sup?vSup():vMant())+'</div>'+
+      (sup?navBar([['cump','Cumplimiento','check'],['tareas','Tareas','send'],['pautas','Pautas','list']]):'');
+    if(P.sheet) h+='<div class="pf-veil" data-pf="veil"><div class="pf-sheet" role="dialog" aria-modal="true">'+(P.sheet.t==='e'?sheetE():sheetF())+'</div></div>';
+    if(P.toast) h+='<div class="atoast" role="status">'+esc(P.toast)+'</div>';
+    app.innerHTML=h;
+    var nb=$('aseoBody'); if(nb) nb.scrollTop=(P.keep?sc:0); P.keep=false;
+  }
+
+  /* ---------- acciones ---------- */
+  function compress(file, cb){
+    var fr=new FileReader();
+    fr.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var k=Math.min(1,1280/Math.max(img.width,img.height)), c=document.createElement('canvas');
+        c.width=Math.max(1,Math.round(img.width*k)); c.height=Math.max(1,Math.round(img.height*k));
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        cb(c.toDataURL('image/jpeg',.72));
+      };
+      img.onerror=function(){ say('No pude leer esa foto. Prueba con otra.'); };
+      img.src=fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+  function call(payload, ok){
+    P.busy=true; P.keep=true; paint();
+    api().post(Object.assign({codigo:P.code, userAgent:navigator.userAgent}, payload), 60000).then(function(res){
+      P.busy=false; P.online=true;
+      if(failAuth(res)) return;
+      if(res.success) ok(res); else { P.keep=true; say(res.error||'No se pudo completar'); }
+    }).catch(function(){ P.busy=false; P.online=false; P.keep=true; say('No hay internet. No se guardó, intenta de nuevo.'); });
+  }
+  function act(a, v){
+    if(a==='salir'){ var ap=api(); if(ap) ap.logout(''); return; }
+    if(a==='refresh'){ load(false); return; }
+    if(a==='tab'){ P.tab=v; P.openP=''; paint(); return; }
+    if(a==='openP'){ P.openP = P.openP===v ? '' : v; P.keep=true; paint(); return; }
+    if(a==='urg'){ P.form.urg=!P.form.urg; P.keep=true; paint(); return; }
+    if(a==='enviar'){
+      var F=P.form; if(!F.txt.trim()||P.busy) return;
+      call({action:'supSendTask', para:F.para, espacio:F.esp, texto:F.txt.trim(), urgente:F.urg}, function(res){
+        P.form={para:'*', esp:'', txt:'', urg:false}; say('Tarea enviada a '+res.n+' persona'+(res.n===1?'':'s')); load(true);
+      });
+      return;
+    }
+    if(a==='editE'){ var e=P.data.espacios.filter(function(x){return x.id===v;})[0]; if(e){ P.sheet={t:'e', d:JSON.parse(JSON.stringify(e))}; paint(); } return; }
+    if(a==='frec'){ P.sheet.d.frecuencia=v; P.keep=true; paint(); return; }
+    if(a==='delT'){ P.sheet.d.tareas.splice(+v,1); P.keep=true; paint(); return; }
+    if(a==='addT'){ P.sheet.d.tareas.push(''); P.keep=true; paint(); var ins=document.querySelectorAll('#pfTl input'); if(ins.length) ins[ins.length-1].focus(); return; }
+    if(a==='asig'){ var as=P.sheet.d.asignados; if(v==='*'){ P.sheet.d.asignados = as.indexOf('*')>-1 ? [] : ['*']; } else { var i=as.indexOf(v); if(i>-1) as.splice(i,1); else as.push(v); } P.keep=true; paint(); return; }
+    if(a==='saveE'){
+      var d=P.sheet.d; var tareas=d.tareas.map(function(t){return t.trim();}).filter(Boolean);
+      call({action:'supSaveEspacio', espacio:{id:d.id, tareas:tareas, frecuencia:d.frecuencia, asignados:d.asignados}}, function(){ P.sheet=null; say('Pauta de “'+d.nombre+'” guardada'); load(true); });
+      return;
+    }
+    if(a==='close'){ P.sheet=null; P.keep=true; paint(); return; }
+    if(a==='veil') return;
+    if(a==='fopen'){ P.sheet={t:'f', folio:v, mode:'view', photo:'', nota:''}; paint(); return; }
+    if(a==='empezar'){ call({action:'mantEmpezar', folio:P.sheet.folio}, function(res){ var f=res.folio; P.sheet=null; say(f+' pasó a En proceso'); load(true); }); return; }
+    if(a==='resolver'){ P.sheet.mode='resolve'; paint(); return; }
+    if(a==='volver'){ saveNota(); P.sheet.mode='view'; P.keep=true; paint(); return; }
+    if(a==='foto'){ saveNota(); var fi=$('pfFile'); if(!fi){ P.sheet.mode='resolve'; paint(); fi=$('pfFile'); } if(fi) fi.click(); return; }
+    if(a==='confirmar'){
+      saveNota(); var s=P.sheet; if(!s.photo||P.busy) return;
+      call({action:'mantResolver', folio:s.folio, foto_base64:s.photo.split(',')[1], foto_mime:'image/jpeg', nota:s.nota}, function(res){ P.sheet=null; say(s.folio+' resuelta y enviada con foto'); load(true); });
+      return;
+    }
+  }
+  function saveNota(){ var n=$('pfNota'); if(n && P.sheet) P.sheet.nota=n.value; }
+
+  /* ---------- eventos ---------- */
+  root.addEventListener('click', function(e){
+    var t=e.target.closest('[data-pf]'); if(!t || !root.contains(t) || t.disabled || !P.perfil) return;
+    if(t.getAttribute('data-pf')==='veil'){ if(e.target===t) act('close'); return; }
+    act(t.getAttribute('data-pf'), t.getAttribute('data-v'));
+  });
+  root.addEventListener('input', function(e){
+    var t=e.target;
+    if(t.id==='pfTxt'){ P.form.txt=t.value; var b=$('pfSend'); if(b) b.disabled=!t.value.trim()||P.busy; }
+    else if(t.id==='pfNota' && P.sheet) P.sheet.nota=t.value;
+    else if(t.hasAttribute && t.hasAttribute('data-pfi') && P.sheet && P.sheet.d) P.sheet.d.tareas[+t.getAttribute('data-pfi')]=t.value;
+  });
+  root.addEventListener('change', function(e){
+    var t=e.target;
+    if(t.id==='pfPara') P.form.para=t.value;
+    else if(t.id==='pfEsp') P.form.esp=t.value;
+    else if(t.id==='pfFile'){
+      var f=t.files && t.files[0]; if(!f) return; saveNota();
+      compress(f, function(url){ P.sheet.photo=url; P.keep=true; paint(); });
+    }
+  });
+  window.addEventListener('online', function(){ if(P.perfil){ P.online=true; load(true); } });
+  window.addEventListener('offline', function(){ if(P.perfil){ P.online=false; paint(); } });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && P.perfil && P.code && !P.sheet && Date.now()-P.last>30000 && !root.classList.contains('hidden')) load(true); });
+
+  window.AseoPerfiles = { mount:mount, paint:paint, reset:function(){ P.perfil=''; P.code=''; P.data=null; P.sheet=null; } };
+})();
+
 </script>
 <script>
 /* ================= PERFIL ASEO · app del personal ================= */
@@ -4066,7 +4519,7 @@ function aseoPrintLabels(id){
   /* [icono, texto que ve la persona, categoría que recibe Mantención] */
   var CATS = [['💡','Luz o ampolleta','LUCES'],['💧','Filtración o gotera','FILTRACIONES'],['🚪','Puerta o manilla','PUERTAS'],['🪟','Vidrio o ventana','VENTANAS/VIDRIOS'],['🛗','Ascensor','ASCENSOR'],['🗑️','Basura o basurero','BASUREROS'],['🧱','Piso o muro dañado','PISO ROTO'],['⚡','Enchufe o eléctrico','ELÉCTRICA'],['🐀','Plaga o mal olor','PLAGAS/MAL OLOR'],['🪧','Cartel o señal','CARTEL S. EMERGENCIA'],['🎨','Pintura','PINTURA'],['✏️','Otra cosa','OTROS']];
   var ESTADOS = {'Nuevo':['Enviado','var(--warn)'],'Sin revisar':['Enviado','var(--warn)'],'Pendiente':['Recibido','var(--warn)'],'Derivado':['En arreglo','#2F6FA8'],'En proceso':['En arreglo','#2F6FA8'],'Resuelto':['Resuelto ✓','var(--ok)'],'OK':['Resuelto ✓','var(--ok)'],'Descartado':['Cerrado','var(--soft)']};
-  var AUTH_ERR = {no_existe:1, sin_asignar:1, apagado:1};
+  var AUTH_ERR = {no_existe:1, sin_asignar:1, apagado:1, perfil:1};
 
   /* ---------- utilidades ---------- */
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
@@ -4098,12 +4551,12 @@ function aseoPrintLabels(id){
   function taskRefE(sid,i){ return 'E:'+sid+':'+i; }
 
   /* ---------- estado ---------- */
-  var S = { screen:'login', step:1, code:'', user:'', err:'', toast:'', busy:false, online:true,
+  var S = { screen:'login', step:1, code:'', user:'', perfil:'', err:'', toast:'', busy:false, online:true,
     loc:{torre:'',piso:'',zona:''}, cat:-1, nota:'', urg:false, photo:'', photoB64:'', last:null, sent:null,
     pauta:{espacios:[],puntuales:[]}, reportes:[], hoy:'', space:null, pending:'', scanMsg:'', scanning:false, keep:false, offlineSpace:false };
   var toastT=null, flushing=false, lastHome=0;
 
-  function save(){ lsSet('aseo_session', S.code ? {codigo:S.code, nombre:S.user} : null); }
+  function save(){ lsSet('aseo_session', S.code ? {codigo:S.code, nombre:S.user, perfil:S.perfil||'Limpieza'} : null); }
   function queue(){ return lsGet('aseo_q', []); }
   function queuePush(p, rec){
     var q=queue(); q.push({p:p, rec:rec||null});
@@ -4265,6 +4718,7 @@ function aseoPrintLabels(id){
   function render(){
     if(S.screen!=='scan') stopScan();
     var app = $('aseoApp'); if(!app) return;
+    if(S.screen==='perfil'){ if(window.AseoPerfiles) AseoPerfiles.paint(); return; }
     var b = app.querySelector('.body'); var keepScroll = b ? b.scrollTop : 0;
     var body, bar='';
     if(S.screen==='login') body = vLogin();
@@ -4295,11 +4749,12 @@ function aseoPrintLabels(id){
     S.pauta = res.pauta || {espacios:[],puntuales:[]}; S.reportes = res.reportes || []; S.hoy = res.hoy || '';
   }
   function forceLogout(msg){
-    S.code=''; S.user=''; S.pauta={espacios:[],puntuales:[]}; S.reportes=[]; save(); lsDel('aseo_home');
+    if(window.AseoPerfiles) AseoPerfiles.reset();
+    S.code=''; S.user=''; S.perfil=''; S.pauta={espacios:[],puntuales:[]}; S.reportes=[]; save(); lsDel('aseo_home');
     S.screen='login'; S.err=msg||''; render();
   }
   function loadHome(silent){
-    if(!S.code) return;
+    if(!S.code || (S.perfil && S.perfil!=='Limpieza')) return;
     lastHome = Date.now();
     post({action:'aseoHome', codigo:S.code}).then(function(res){
       S.online = true;
@@ -4402,7 +4857,8 @@ function aseoPrintLabels(id){
     S.busy=true; S.err=''; render(); var c2=$('uCode'); if(c2) c2.value=raw;
     post({action:'aseoLogin', codigo:raw, userAgent:navigator.userAgent}).then(function(res){
       S.busy=false;
-      if(res.success){ S.code=res.codigo; S.user=res.nombre; S.err=''; save(); S.screen='home'; render(); loadHome(true); flushQueue(); }
+      if(res.success && res.perfil && res.perfil!=='Limpieza' && window.AseoPerfiles){ S.code=res.codigo; S.user=res.nombre; S.perfil=res.perfil; S.err=''; save(); S.screen='perfil'; render(); AseoPerfiles.mount(res.perfil, res.codigo, res.nombre); }
+      else if(res.success){ S.code=res.codigo; S.user=res.nombre; S.perfil='Limpieza'; S.err=''; save(); S.screen='home'; render(); loadHome(true); flushQueue(); }
       else { S.err=res.error||'No se pudo entrar.'; render(); var c3=$('uCode'); if(c3) c3.value=raw; }
     }).catch(function(){ S.busy=false; S.err='No hay internet. Intenta de nuevo cuando tengas señal.'; render(); var c4=$('uCode'); if(c4) c4.value=raw; });
   }
@@ -4432,7 +4888,7 @@ function aseoPrintLabels(id){
     if(a==='login') return doLogin();
     if(a==='gate') return doGate();
     if(a==='admin'){ location.href = location.pathname+'?main=1'; return; }
-    else if(a==='logout'){ S.code=''; S.user=''; S.pauta={espacios:[],puntuales:[]}; S.reportes=[]; save(); lsDel('aseo_home'); S.err=''; S.screen='login'; }
+    else if(a==='logout'){ S.code=''; S.user=''; S.perfil=''; S.pauta={espacios:[],puntuales:[]}; S.reportes=[]; save(); lsDel('aseo_home'); S.err=''; S.screen='login'; }
     else if(a==='tab'){ S.screen=v; S.scanMsg=''; clearHash(); if(v==='home'||v==='pauta') { if(Date.now()-lastHome>15000) loadHome(true); } }
     else if(a==='refresh'){ loadHome(false); S.keep=true; }
     else if(a==='new'){ startWiz(null,1); }
@@ -4502,7 +4958,11 @@ function aseoPrintLabels(id){
     document.body.style.paddingBottom='0'; root.classList.remove('hidden');
     var sess = lsGet('aseo_session', null); S.last = lsGet('aseo_last', null); S.online = navigator.onLine!==false;
     S.code=''; S.user='';
-    if(sess && sess.codigo){ S.code=sess.codigo; S.user=sess.nombre; var c=lsGet('aseo_home', null); if(c && c.codigo===sess.codigo) applyHome(c); }
+    if(sess && sess.codigo){
+      S.code=sess.codigo; S.user=sess.nombre; S.perfil=sess.perfil||'Limpieza';
+      if(S.perfil!=='Limpieza' && window.AseoPerfiles){ clearHash(); S.screen='perfil'; render(); AseoPerfiles.mount(S.perfil, S.code, S.user); return; }
+      var c=lsGet('aseo_home', null); if(c && c.codigo===sess.codigo) applyHome(c);
+    }
     if(opts.espacio){ S.pending=opts.espacio; S.err=''; S.screen='gate'; if(S.code) loadHome(true); }
     else if(S.code){ S.screen='home'; loadHome(true); }
     else S.screen='login';
@@ -4515,7 +4975,8 @@ function aseoPrintLabels(id){
     var mainSess=null; try{ mainSess=sessionStorage.getItem('mant_session_user') || localStorage.getItem('mant_remember'); }catch(e){}
     return !!(sess && sess.codigo && !mainSess);
   }
-  window.Aseo = { open:open, shouldOpen:shouldOpen, parseSpaceId:parseSpaceId, _S:S };
+  window.Aseo = { open:open, shouldOpen:shouldOpen, parseSpaceId:parseSpaceId, _S:S,
+    _api:{ post:post, logout:function(msg){ forceLogout(msg||''); } } };
 })();
 
 </script>

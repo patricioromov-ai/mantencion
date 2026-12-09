@@ -5,6 +5,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Checklist Mantención · Jardines de Vicuña Mackenna</title>
 <meta name="theme-color" content="#1F2A44">
+<script>
+/* ================= INSTALAR EN EL CELULAR · link del encargado de mantención (v5.6) ================= */
+/* El link `…/?perfil=mant` abre directo el ingreso por código y deja instalar la app (ícono propio).
+   El manifest se genera aquí mismo: la app sigue siendo un solo archivo. */
+(function(){
+  'use strict';
+  var DED = /[?&]perfil=mant(&|#|$)/.test(location.search);
+  var deferred = null, ready = false;
+  function base(){ return location.href.split('#')[0].split('?')[0].replace(/[^\/]*$/, ''); }
+  function link(){ return base() + '?perfil=mant'; }
+  function standalone(){
+    try{ return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }catch(e){ return false; }
+  }
+  function platform(){
+    var ua = navigator.userAgent || '';
+    if(/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document)) return 'ios';
+    if(/Android/.test(ua)) return 'android';
+    return 'otro';
+  }
+  function inApp(){ return /FBAN|FBAV|Instagram|Line\/|WhatsApp|; wv\)/i.test(navigator.userAgent || ''); }
+  /* Ícono: engranaje ocre sobre azul de la marca. maskable = a sangre completa (el sistema lo recorta). */
+  function icon(size, maskable){
+    var c = document.createElement('canvas'); c.width = c.height = size; var x = c.getContext('2d'); if(!x) return '';
+    var navy = '#1F2A44', ochre = '#C98A2C', s = size;
+    x.fillStyle = navy;
+    if(maskable){ x.fillRect(0, 0, s, s); }
+    else { var r = s * .22; x.beginPath(); x.moveTo(r, 0); x.arcTo(s, 0, s, s, r); x.arcTo(s, s, 0, s, r); x.arcTo(0, s, 0, 0, r); x.arcTo(0, 0, s, 0, r); x.closePath(); x.fill(); }
+    var k = maskable ? .8 : 1;            // zona segura para maskable
+    x.save(); x.translate(s / 2, s / 2); x.fillStyle = ochre;
+    for(var i = 0; i < 8; i++){ x.save(); x.rotate(i * Math.PI / 4); x.fillRect(-.075 * s * k, -.37 * s * k, .15 * s * k, .17 * s * k); x.restore(); }
+    x.beginPath(); x.arc(0, 0, .29 * s * k, 0, Math.PI * 2); x.fill();
+    x.fillStyle = navy; x.beginPath(); x.arc(0, 0, .12 * s * k, 0, Math.PI * 2); x.fill();
+    x.restore();
+    return c.toDataURL('image/png');
+  }
+  function put(rel, attrs){
+    var el = document.querySelector('link[rel="' + rel + '"]');
+    if(!el){ el = document.createElement('link'); el.rel = rel; document.head.appendChild(el); }
+    for(var k in attrs) el.setAttribute(k, attrs[k]);
+  }
+  function meta(name, content){
+    var el = document.querySelector('meta[name="' + name + '"]');
+    if(!el){ el = document.createElement('meta'); el.name = name; document.head.appendChild(el); }
+    el.content = content;
+  }
+  function ensure(){
+    if(ready) return; ready = true;
+    try{
+      var m = {
+        id: link(), name: 'Mantención · Jardines de Vicuña Mackenna', short_name: 'Mantención', lang: 'es',
+        description: 'Pauta y reportes de fallas del encargado de mantención',
+        start_url: link(), scope: base(), display: 'standalone', orientation: 'portrait',
+        background_color: '#1F2A44', theme_color: '#1F2A44',
+        icons: [
+          { src: icon(192, false), sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: icon(512, false), sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: icon(512, true), sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+        ]
+      };
+      put('manifest', { href: URL.createObjectURL(new Blob([JSON.stringify(m)], { type: 'application/manifest+json' })) });
+      put('apple-touch-icon', { href: icon(180, true) });
+      meta('apple-mobile-web-app-capable', 'yes'); meta('mobile-web-app-capable', 'yes');
+      meta('apple-mobile-web-app-title', 'Mantención'); meta('apple-mobile-web-app-status-bar-style', 'black-translucent');
+      document.title = 'Mantención · JDVM';
+    }catch(e){}
+  }
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; try{ window.dispatchEvent(new Event('mantinstall')); }catch(_){} });
+  window.addEventListener('appinstalled', function(){ deferred = null; try{ window.dispatchEvent(new Event('mantinstall')); }catch(_){} });
+  function prompt(){
+    if(!deferred) return Promise.resolve('manual');
+    var d = deferred; deferred = null;
+    try{ d.prompt(); return d.userChoice.then(function(c){ return c && c.outcome === 'accepted' ? 'ok' : 'no'; }); }catch(e){ return Promise.resolve('manual'); }
+  }
+  if(DED) ensure();
+  window.MantInstall = { dedicated: DED, link: link, ensure: ensure, standalone: standalone, platform: platform, inApp: inApp, canPrompt: function(){ return !!deferred; }, prompt: prompt, icon: icon };
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -741,6 +818,62 @@
 #staffRoot .pf-kv dd{margin:0; font-weight:600}
 #staffRoot .pf-acts{display:flex; gap:8px; margin-top:14px}
 #staffRoot .pf-acts .pf-btn{flex:1}
+#staffRoot .pr-queue{display:flex; gap:10px; align-items:center; justify-content:space-between; background:color-mix(in srgb,var(--warn) 14%,var(--card)); border:1px solid color-mix(in srgb,var(--warn) 45%,transparent); border-radius:12px; padding:10px 12px; margin-bottom:12px; font-size:.84rem}
+#staffRoot .pr-queue .pf-btn{flex:none}
+#staffRoot .pr-prog{display:flex; gap:6px; margin:8px 0 14px}
+#staffRoot .pr-prog i{flex:1; height:4px; border-radius:2px; background:var(--line)}
+#staffRoot .pr-prog i.on{background:var(--ochre)}
+#staffRoot .pr-q{font-family:var(--serif); font-weight:600; font-size:1.15rem; margin:2px 0 10px}
+#staffRoot .pr-q2{font-size:.72rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--soft); margin:14px 0 6px}
+#staffRoot .pr-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
+#staffRoot .pr-grid.three{grid-template-columns:repeat(3,1fr)}
+#staffRoot .pr-grid.four{grid-template-columns:repeat(4,1fr)}
+#staffRoot .pr-opt{background:var(--card); border:1.5px solid var(--line); color:var(--ink); border-radius:13px; padding:13px 8px; min-height:56px; font-family:inherit; font-size:.9rem; font-weight:700; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; line-height:1.15}
+#staffRoot .pr-opt.sm{padding:10px 6px; min-height:52px; font-size:.8rem}
+#staffRoot .pr-opt .ico{font-size:1.3rem; line-height:1}
+#staffRoot .pr-opt[aria-pressed="true"]{border-color:var(--ochre); background:var(--sel); box-shadow:inset 0 0 0 1px var(--ochre)}
+#staffRoot .pr-two{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+#staffRoot .pr-in{width:100%; min-height:48px; border:1.5px solid var(--line); background:#fff; color:#1F2A44; border-radius:12px; padding:0 12px; font:inherit; font-size:1rem}
+@media (prefers-color-scheme:dark){#staffRoot .pr-in{background:#10172A; color:#EEF0F5}}
+#staffRoot .pr-urg{display:flex; align-items:center; gap:10px; margin:4px 0 2px; padding:12px; border:1.5px solid var(--line); border-radius:12px; background:var(--card); font-weight:700; font-size:.95rem}
+#staffRoot .pr-urg input{width:22px; height:22px; accent-color:var(--err); flex:none}
+#staffRoot .pr-urg small{font-weight:500; color:var(--soft)}
+#staffRoot .pr-sum{margin-top:12px; padding:10px 12px; border-radius:12px; background:var(--card); border:1px dashed var(--line); font-size:.82rem; line-height:1.6}
+#staffRoot .pr-done{text-align:center; padding:6px 0 2px}
+#staffRoot .pr-check{width:58px; height:58px; margin:0 auto 6px; border-radius:50%; background:color-mix(in srgb,var(--ok) 20%,transparent); color:var(--ok); display:flex; align-items:center; justify-content:center; font-size:1.8rem; font-weight:800}
+#staffRoot .pr-folio{font-family:var(--mono); font-size:1.3rem; font-weight:800}
+#staffRoot .pr-steps{margin:0 0 6px; padding-left:22px; font-size:.95rem; line-height:1.5}
+#staffRoot .pr-steps li{margin-bottom:6px}
+#staffRoot .pr-warn{background:color-mix(in srgb,var(--warn) 16%,var(--card)); border:1px solid color-mix(in srgb,var(--warn) 50%,transparent); border-radius:12px; padding:10px 12px; font-size:.86rem; margin-bottom:10px}
+#staffRoot .pr-link{font-family:var(--mono); font-size:.8rem; word-break:break-all; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px}
+.as-link{font-family:var(--mono); font-size:.78rem; word-break:break-all; background:var(--panel-alt); border:1px solid var(--line); border-radius:8px; padding:9px 11px; margin-bottom:10px; color:var(--text)}
+.as-det{margin-top:10px; font-size:.84rem}
+.as-det summary{cursor:pointer; font-weight:600; color:var(--text-dim)}
+/* v5.7 · ficha completa del encargado: fotos, historial y zoom */
+#staffRoot .pf-fc-t{display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+#staffRoot .pd-cam{font-size:.8rem; line-height:1}
+#staffRoot .pf-detalle{white-space:pre-wrap; overflow-wrap:anywhere}
+#staffRoot .pd-gal{display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:8px; margin:4px 0 6px}
+#staffRoot .pd-th{position:relative; display:block; padding:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--sel); aspect-ratio:1/1; cursor:zoom-in; font:inherit; color:inherit}
+#staffRoot .pd-th img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+#staffRoot .pd-th span{position:absolute; left:0; right:0; bottom:0; padding:14px 7px 5px; font-size:.7rem; font-weight:700; color:#fff; text-align:left; background:linear-gradient(transparent,rgba(8,12,24,.78))}
+#staffRoot .pd-nota{background:color-mix(in srgb,var(--ochre) 13%,var(--card)); border:1px solid color-mix(in srgb,var(--ochre) 40%,transparent); border-radius:12px; padding:10px 12px; font-size:.88rem; margin:6px 0 4px; overflow-wrap:anywhere; white-space:pre-wrap}
+#staffRoot .pd-load,
+#staffRoot .pd-warn{font-size:.84rem; margin:12px 0 4px}
+#staffRoot .pd-tl{list-style:none; margin:4px 0 8px; padding:0 0 0 14px; border-left:2px solid var(--line)}
+#staffRoot .pd-tl li{position:relative; padding:0 0 12px 10px}
+#staffRoot .pd-tl li::before{content:''; position:absolute; left:-20px; top:4px; width:10px; height:10px; border-radius:50%; background:var(--ochre); border:2px solid var(--paper)}
+#staffRoot .pd-tl-h{font-size:.9rem}
+#staffRoot .pd-tl-m{font-size:.76rem; color:var(--soft)}
+#staffRoot .pd-tl-t{font-size:.86rem; margin-top:2px; overflow-wrap:anywhere}
+#staffRoot .pd-tl-n{font-size:.86rem; margin-top:2px; font-style:italic; overflow-wrap:anywhere}
+#staffRoot .pd-lb{position:absolute; inset:0; z-index:40; background:#05080f; display:flex; flex-direction:column; color:#fff}
+#staffRoot .pd-lb-top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px; font-size:.84rem; font-weight:600}
+#staffRoot .pd-lb-x{min-width:44px; min-height:44px; border:0; border-radius:50%; background:rgba(255,255,255,.14); color:#fff; font-size:1.1rem; cursor:pointer}
+#staffRoot .pd-lb-img{flex:1; min-height:0; display:flex; align-items:center; justify-content:center; padding:4px 8px}
+#staffRoot .pd-lb-img img{max-width:100%; max-height:100%; object-fit:contain; border-radius:6px}
+#staffRoot .pd-lb-bot{display:flex; gap:10px; justify-content:center; padding:10px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+#staffRoot .pd-lb-bot .pf-btn{flex:0 1 auto; min-width:54px; text-decoration:none; text-align:center; background:rgba(255,255,255,.16); color:#fff; border-color:rgba(255,255,255,.28)}
 #staffRoot .top .ghost-btn+.ghost-btn{margin-left:0}
 /* ===== Admin · Mantención ===== */
 .as-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin:4px 0 12px}
@@ -1229,7 +1362,7 @@ function renderItemRow(i){
   const color = ESTADO_COLORS[est] || '#8A8A80';
   const staleBadge = isStale(i) ? ` <span class="stale-badge">⏰ Sin movimiento ${diasEntre(i.Fecha_Ultima_Actualizacion||i.Fecha_Deteccion)}d</span>` : '';
   const urgentPrefix = esUrgente(i) ? '🚨 ' : '';
-  const seguimientoTag = (esSeguimiento(i) ? ' <span class="stale-badge" style="color:#2F6FA8">📌 Seguimiento</span>' : '') + (i.Reportado_Por ? ' <span class="stale-badge" style="color:#3F7D6B">🧹 Limpieza</span>' : '');
+  const seguimientoTag = (esSeguimiento(i) ? ' <span class="stale-badge" style="color:#2F6FA8">📌 Seguimiento</span>' : '') + (i.Reportado_Por ? ' <span class="stale-badge" style="color:#3F7D6B">' + (/^Mantenci/.test(i.Reportado_Por) ? '🛠️ Mantención' : '🧹 Limpieza') + '</span>' : '');
   return `<div class="item-row" onclick="openItemModal('${i.Folio}')" style="${esUrgente(i)?'background:#C1544B14':''}">
       <div class="dot" style="background:${color}"></div>
       <div class="item-main">
@@ -2390,6 +2523,7 @@ function modCardHtml(i, kind){
   const atr = (!cerrada && isAtrasada(i)) ? `<span class="fx-flag late">⌛ atrasada</span>` : '';
   const seg = esSeguimiento(i) ? `<span class="fx-flag seg">📌</span>` : '';
   const area = i.Area_Derivacion ? `<span class="fx-flag">→ ${i.Area_Derivacion}</span>` : '';
+  const por = i.Reportado_Por ? `<span class="fx-flag">${/^Mantenci/.test(i.Reportado_Por) ? '🛠️ Mantención' : '🧹 Limpieza'}</span>` : '';
   const img = i.Foto_Deteccion_URL ? `<img src="${esc(i.Foto_Deteccion_URL)}" loading="lazy" alt="" onerror="this.remove()">` : '';
   return `<div class="fx-card ${urg?'urg':''} ${cerrada?'done':''}" style="--pc:${pc}" onclick="openItemModal('${i.Folio}')">
     <div class="fx-thumb"><span>${ico}</span>${img}</div>
@@ -2398,7 +2532,7 @@ function modCardHtml(i, kind){
       <div class="fx-title">${title}</div>
       ${sub}
       <div class="fx-detalle">${i.Detalle ? i.Detalle : '<i>Sin detalle</i>'}</div>
-      <div class="fx-l3"><span class="fx-est" style="--ec:${ec}">${est}</span>${stale}${atr}${seg}${area}</div>
+      <div class="fx-l3"><span class="fx-est" style="--ec:${ec}">${est}</span>${stale}${atr}${seg}${area}${por}</div>
     </div>
     <div class="fx-days"><b>${dd===null?'—':dd}</b><span>días</span></div>
   </div>`;
@@ -2953,7 +3087,7 @@ function itemDetailHtml(item){
     <div class="kv"><div class="k">Detectado</div><div>${item.Fecha_Deteccion || '—'} ${diasDetTxt && est!=='Resuelto' ? '('+diasEntre(item.Fecha_Deteccion)+'d)' : ''}</div></div>
     ${diasResTxt ? `<div class="kv"><div class="k">Resolución</div><div>${diasResTxt}</div></div>` : ''}
     <div class="kv"><div class="k">Última actualización</div><div>${item.Fecha_Ultima_Actualizacion || '—'} · ${item.Actualizado_Por||'—'}</div></div>
-    ${item.Reportado_Por ? `<div class="kv"><div class="k">Reportado por</div><div>🧹 ${String(item.Reportado_Por).replace(/^Aseo /,'Limpieza ')}</div></div>` : ''}
+    ${item.Reportado_Por ? `<div class="kv"><div class="k">Reportado por</div><div>${/^Mantenci/.test(item.Reportado_Por) ? '🛠️' : '🧹'} ${String(item.Reportado_Por).replace(/^Aseo /,'Limpieza ')}</div></div>` : ''}
     ${item.Origen_Id && item.Reportado_At ? `<div class="kv"><div class="k">Reportado originalmente</div><div>${esc(String(item.Reportado_At))} <span style="color:var(--text-dim)">· llegó a Mantención ${esc(String(item.Fecha_Deteccion||'—'))}</span></div></div>` : ''}
 
     ${nivelesBlockHtml(item)}
@@ -3951,6 +4085,11 @@ function renderMantEquipo(){
   var enc=m.encargados.length?m.encargados.map(function(e){return aEsc(e.nombre)+' <span class="mono as-m">'+e.codigo+'</span>';}).join(' · '):'<span style="color:#C1544B">Todavía no hay encargados con código. Asígnalos en “Encargados y códigos”.</span>';
   h+='<div class="as-card"><h3>Encargado de mantención</h3><p class="m" style="margin-bottom:6px">'+enc+'</p>'+
      '<p class="m" style="margin:0"><b>'+vis+'</b> de '+m.fallas.length+' fallas activas le llegan hoy con estas reglas. Las ve en “Mi pauta de hoy”, ordenadas por prioridad.</p></div>';
+  var lk=(window.MantInstall?MantInstall.link():'');
+  h+='<div class="as-card"><h3>📲 Instalar en el celular del encargado</h3><p class="m">Envíale este link. Al abrirlo entra directo a su ingreso por código (no ve nada más) y puede instalarlo como app: queda un ícono en su pantalla de inicio. Cada encargado usa su propio código de 4 dígitos.</p>'+
+     '<div class="as-link" id="mantLink">'+aEsc(lk)+'</div>'+
+     '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" style="margin-top:0" onclick="mantCopyLink()">📋 Copiar link</button><button class="btn btn-ghost btn-sm" onclick="mantShareWA()">💬 Enviar por WhatsApp</button><button class="btn btn-ghost btn-sm" onclick="window.open(MantInstall.link(),\'_blank\')">🔎 Probar</button></div>'+
+     '<details class="as-det"><summary>¿Cómo se instala?</summary><p class="m" style="margin:8px 0 4px"><b>iPhone:</b> abrir el link en <b>Safari</b> → botón Compartir → “Añadir a pantalla de inicio”.</p><p class="m" style="margin:0 0 4px"><b>Android:</b> abrir el link en <b>Chrome</b> → menú ⋮ → “Instalar aplicación” (o “Añadir a pantalla de inicio”).</p><p class="m" style="margin:0">Si lo abre desde WhatsApp, que toque ⋮ y “Abrir en el navegador” antes de instalar.</p></details></div>';
   var nom=(MEQ.personal||[]).filter(function(p){return p.nombre;}).length;
   h+='<div class="as-card"><h3>Encargados y códigos</h3><p class="m">'+nom+' de 60 códigos tienen nombre. Un código sin nombre no puede entrar. Cada persona entra con su código de 4 dígitos (perfil “Encargado de mantención”).</p><button class="btn btn-primary" style="margin-top:0" onclick="mantOpenPersonal()">Asignar nombres y códigos</button></div>';
   h+='<div class="as-card"><h3>Regla automática</h3><p class="m">Le llegan las fallas derivadas a estas áreas. Las derivadas a <b>“Encargado de mantención”</b> le llegan siempre, sin importar el área. Una falla sin área derivada no le llega hasta que la derives o se la asignes a mano.</p><div class="chip-row">'+
@@ -3965,6 +4104,14 @@ function renderMantEquipo(){
   });
   h+='</div><div class="btn-row"><button class="btn btn-primary" style="margin-top:0" id="mantSave" onclick="mantSave()"'+(mantDirty()&&!MEQ.saving?'':' disabled')+'>'+(MEQ.saving?'Guardando…':'Guardar cambios')+'</button></div>';
   host.innerHTML=h;
+}
+function mantCopyLink(){
+  var lk=MantInstall.link();
+  try{ navigator.clipboard.writeText(lk).then(function(){ showToast('Link copiado'); },function(){ showToast(lk); }); }catch(e){ showToast(lk); }
+}
+function mantShareWA(){
+  var t='Hola, este es tu acceso a la app de Mantención de Jardines de Vicuña Mackenna: '+MantInstall.link()+'\nÁbrelo en tu celular, escribe tu código de 4 dígitos y, si quieres, instálala en tu pantalla de inicio.';
+  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
 }
 function mantToggleArea(i){ var a=MEQ.mant.areas[i], r=MEQ.mdraft.reglas, j=r.indexOf(a); if(j>-1) r.splice(j,1); else r.push(a); renderMantEquipo(); }
 function mantSetAsig(i,v){
@@ -4048,18 +4195,126 @@ function mantSavePersonal(){
     if(f.origen) l.push(f.origen);
     return l.join(' · ');
   }
+  var MES3=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  function fdt(h){
+    var m=/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/.exec(String(h||'')); if(!m) return '';
+    return (+m[3])+' '+MES3[+m[2]-1]+' '+m[1]+(m[4]?', '+m[4]+':'+m[5]:'');
+  }
+  function bigFoto(u){ return String(u||'').replace(/([?&]sz=)w\d+/,'$1w1600'); }
+  function findAny(folio){
+    var d=S.data; if(!d) return null;
+    var L=[d.pendientes||[], d.hechas||[], d.mis||[]];
+    for(var i=0;i<L.length;i++) for(var j=0;j<L[i].length;j++) if(L[i][j].folio===folio) return L[i][j];
+    return null;
+  }
+  function fotosOf(sh){
+    if(sh.det && sh.det.fotos && sh.det.fotos.length) return sh.det.fotos;
+    var f=findAny(sh.folio), l=[]; if(!f) return l;
+    if(f.foto) l.push({url:f.foto, grande:bigFoto(f.foto), etiqueta:'Foto del reporte'});
+    if(f.fotoRes && f.fotoRes!==f.foto) l.push({url:f.fotoRes, grande:bigFoto(f.fotoRes), etiqueta:'Foto de resolución'});
+    return l;
+  }
   function torreOf(f){ var t=/^Torre ([A-D])$/.exec(f.torre||''); return t?t[1]:''; }
 
   /* ---------- estado ---------- */
-  var S = { screen:'login', code:'', user:'', err:'', busy:false, online:true, tab:'pend', data:null, loading:false, sheet:null, toast:'', keep:false, last:0 };
-  var toastT=null;
+  var S = { screen:'login', code:'', user:'', err:'', busy:false, online:true, tab:'pend', data:null, loading:false, sheet:null, toast:'', keep:false, last:0, rep:null, focus:'', light:null };
+  var toastT=null, flushing=false;
+  var DED = !!(window.MantInstall && MantInstall.dedicated);
+
+  /* ---------- reportar una falla (v5.6) ---------- */
+  var ZONAS_TORRE=['Pasillo','Shaft','Escalera de emergencia','Subterráneo','Bodega'];
+  var ZONAS_NIVEL=['Subterráneo','Bodega'];
+  var ZONAS_EXTRA=['Estacionamiento','Jardines','Juegos infantiles','Quinchos','Basureros','Conserjería'];
+  var ZONAS_DEF=['Salón de adultos','Salón de juegos','Salón de niños','Baños','Gimnasio','Lavandería','Piscina','Quincho','Conserjería'];
+  var CATS_DEF=['FILTRACIONES','LUCES','PUERTAS','ELÉCTRICA','PINTURA','ASCENSOR','OTROS'];
+  var CAT_ICONS=[[/filtr|fuga|gotera/i,'💧'],[/monitor/i,'🖥️'],[/jard|pasto/i,'🌳'],[/juego/i,'🛝'],[/quincho/i,'🔥'],[/basurero/i,'🗑️'],[/bodega/i,'🧰'],[/luz|luces|ilumin/i,'💡'],[/el[eé]ctric|enchuf/i,'⚡'],[/puert/i,'🚪'],[/pintur/i,'🎨'],[/sucied|limpi|aseo/i,'🧹'],[/plaga|olor/i,'🐀'],[/manilla|cerradura/i,'🔧'],[/emerg|cartel/i,'🪧'],[/c[aá]mar/i,'📷'],[/ascens/i,'🛗'],[/piso|suelo|baldos/i,'🧱'],[/cielo|techo/i,'🏚️'],[/ventan|vidrio/i,'🪟'],[/timbre|citof/i,'🔔']];
+  var UBICS=[{k:'depto',ico:'🏠',t:'Departamento'},{k:'ascensor',ico:'🛗',t:'Ascensor'},{k:'acceso',ico:'🚪',t:'Acceso torre'},{k:'comun',ico:'🏊',t:'Área común'}];
+  var ESTADO_LBL={'Nuevo':'Enviado · Administración la revisa','Pendiente':'Recibido','Derivado':'Derivado','En proceso':'En arreglo','Resuelto':'Resuelto ✓','Descartado':'Descartado','OK':'Cerrada'};
+  function catIcon(c){ for(var i=0;i<CAT_ICONS.length;i++){ if(CAT_ICONS[i][0].test(c)) return CAT_ICONS[i][1]; } return '🔧'; }
+  function catalogo(){ return (S.data && S.data.catalogo) || {}; }
+  function catList(all){ var c=catalogo(); var l=(c.categorias&&c.categorias.length)?c.categorias:CATS_DEF; if(all) return l; var t=(c.top&&c.top.length)?c.top:l.slice(0,6); return t; }
+  function zonaIcon(z){
+    var t=String(z).toLowerCase();
+    if(/subterr/.test(t)) return '⬇️'; if(/bodega/.test(t)) return '🧰'; if(/jard/.test(t)) return '🌳'; if(/juego/.test(t)&&!/sal/.test(t)) return '🛝'; if(/basurero/.test(t)) return '🗑️';
+    if(/pasillo/.test(t)) return '🚶'; if(/shaft/.test(t)) return '🕳️'; if(/escalera/.test(t)) return '🪜'; if(/gimnas/.test(t)) return '🏋️'; if(/lavand/.test(t)) return '🧺';
+    if(/piscin/.test(t)) return '🏊'; if(/quincho/.test(t)) return '🔥'; if(/conserj/.test(t)) return '🛎️'; if(/ba[ñn]o/.test(t)) return '🚻'; if(/sal[oó]n|sala/.test(t)) return '🛋️'; if(/estacion/.test(t)) return '🅿️';
+    return '📍';
+  }
+  function zonas(){
+    var z=(catalogo().zonas||[]).filter(function(u){ return u && !/^Ascensor/.test(u) && !/^Acceso Principal/.test(u); });
+    var base=z.length?z:ZONAS_DEF;
+    var norm=function(t){ return String(t).toLowerCase().replace(/s$/,''); };
+    var nn=function(t){ return norm(String(t).normalize('NFD').replace(/[̀-ͯ]/g,'')); };
+    var resto=base.filter(function(u){ return !ZONAS_TORRE.some(function(zt){ return norm(zt)===norm(u) || norm(u).indexOf('escalera')===0; }); });
+    var have={}; resto.forEach(function(u){ have[nn(u)]=1; });
+    return ZONAS_TORRE.concat(resto, ZONAS_EXTRA.filter(function(x){ return !have[nn(x)]; }));
+  }
+  function esZonaTorre(z){ return ZONAS_TORRE.indexOf(z)>-1; }
+  function newRep(){ return {step:0, ubic:'', torre:'', depto:'', piso:'', pisoTouched:false, zona:'', zonaOtra:false, zonaTxt:'', bodega:'', cat:'', catOtra:false, catTxt:'', catAll:false, detalle:'', urgente:false, photo:'', err:'', sending:false, done:null, cid:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}; }
+  function resolve(r){
+    var torre, piso, origen;
+    if(r.ubic==='depto'){ torre=r.torre; piso=parseInt(r.piso,10); origen='Depto '+r.depto; }
+    else if(r.ubic==='ascensor'){ torre=r.torre; piso=0; origen='Ascensor'; }
+    else if(r.ubic==='acceso'){ torre=r.torre; piso=0; origen='Acceso Principal'; }
+    else if(!r.zonaOtra && esZonaTorre(r.zona)){ torre=r.torre; piso=parseInt(r.piso,10); if(isNaN(piso)) piso=0; origen=(r.zona==='Bodega'&&r.bodega)?('Bodega '+r.bodega):r.zona; }
+    else { torre='Común'; piso=0; origen=r.zonaOtra?r.zonaTxt:r.zona; if(!r.zonaOtra && r.zona==='Estacionamiento' && r.piso!=='' && !isNaN(parseInt(r.piso,10))) piso=parseInt(r.piso,10); }
+    return {torre:torre, piso:piso, origen:origen, cat:(r.catOtra?r.catTxt:r.cat)};
+  }
+  function repLabel(r){
+    var x=resolve(r);
+    if(r.ubic==='depto') return x.torre+' · '+x.origen+' (piso '+x.piso+')';
+    if(r.ubic==='comun' && x.torre!=='Común') return x.torre+' · '+x.origen+(x.piso?(x.piso<0?' · nivel '+x.piso:' · piso '+x.piso):'');
+    if(r.ubic==='comun' && x.piso) return 'Común · '+x.origen+' · nivel '+x.piso;
+    if(r.ubic==='comun') return 'Común · '+x.origen;
+    return x.torre+' · '+x.origen;
+  }
+  function repValid(r, step){
+    if(step==='ubic'){
+      if(!r.ubic) return 'Elige dónde está la falla.';
+      if(['depto','ascensor','acceso'].indexOf(r.ubic)>-1 && !r.torre) return 'Elige la torre.';
+      if(r.ubic==='depto'){ if(!r.depto) return 'Escribe el número de depto.'; if(isNaN(parseInt(r.piso,10))) return 'Escribe el piso.'; }
+      if(r.ubic==='comun'){
+        if(!(r.zonaOtra?r.zonaTxt.trim():r.zona)) return 'Elige la zona.';
+        if(!r.zonaOtra && esZonaTorre(r.zona) && !r.torre) return 'Elige la torre.';
+        if(!r.zonaOtra && ZONAS_NIVEL.indexOf(r.zona)>-1 && ['-1','-2','-3'].indexOf(String(r.piso))<0) return 'Elige el nivel (-1, -2 o -3).';
+      }
+    }
+    if(step==='cat' && !(r.catOtra?r.catTxt.trim():r.cat)) return 'Elige el tipo de falla.';
+    if(step==='foto' && !r.detalle.trim() && !r.photo) return 'Agrega una foto o escribe un detalle.';
+    return '';
+  }
+
+  /* ---------- cola sin internet ---------- */
+  function obKey(){ return 'mant_staff_outbox_'+S.code; }
+  function obGet(){ var q=lsGet(obKey(), []); return Array.isArray(q)?q:[]; }
+  function obSet(q){ try{ localStorage.setItem(obKey(), JSON.stringify(q)); return true; }catch(e){ return false; } }
+  function obAdd(it){ var q=obGet(); if(q.some(function(x){ return x.cid===it.cid; })) return true; q.push(it); return obSet(q); }
+  function obDrop(cid){ obSet(obGet().filter(function(x){ return x.cid!==cid; })); }
+  function postReport(it){
+    return post({action:'mantReportar', codigo:S.code, userAgent:navigator.userAgent, cid:it.cid, torre:it.torre, piso:it.piso, categoria:it.categoria, origen:it.origen, detalle:it.detalle, urgente:!!it.urgente, foto_base64:it.foto_base64||'', foto_mime:it.foto_mime||'image/jpeg'}, 60000);
+  }
+  function flush(){
+    if(flushing || !S.code || !obGet().length) return;
+    flushing=true;
+    (function next(){
+      var it=obGet()[0];
+      if(!it){ flushing=false; S.keep=true; load(true); return; }
+      postReport(it).then(function(res){
+        if(failAuth(res)){ flushing=false; return; }
+        obDrop(it.cid);
+        if(res.success){ say((res.folio||'Reporte')+' enviado'); } else { say('Un reporte guardado no se pudo enviar: '+(res.error||'error')); }
+        next();
+      }).catch(function(){ flushing=false; S.online=false; S.keep=true; render(); });
+    })();
+  }
   function save(){ if(S.code) lsSet(KEY_SESSION, {codigo:S.code, nombre:S.user}); else lsDel(KEY_SESSION); }
   function cacheKey(){ return 'mant_staff_pauta_'+S.code; }
   function say(t){ S.toast=t; clearTimeout(toastT); toastT=setTimeout(function(){ S.toast=''; S.keep=true; render(); }, 2600); S.keep=true; render(); }
 
   /* ---------- salida / ingreso ---------- */
   function toChooser(msg){
-    S.code=''; S.user=''; S.data=null; S.sheet=null; S.err=msg||''; S.screen='login'; save();
+    S.code=''; S.user=''; S.data=null; S.sheet=null; S.rep=null; S.err=msg||''; S.screen='login'; save();
+    if(DED && !msg){ S.keep=false; render(); return; }
     root.classList.add('hidden');
     if(msg){ /* sesión inválida: vuelve a pedir el código */ open({want:true, err:msg}); return; }
     if(window.showRoleScreen) window.showRoleScreen();
@@ -4072,7 +4327,7 @@ function mantSavePersonal(){
     post({action:'mantHome', codigo:S.code, userAgent:navigator.userAgent}).then(function(res){
       S.loading=false; S.online=true;
       if(failAuth(res)) return;
-      if(res.success){ S.data=res; lsSet(cacheKey(), res); }
+      if(res.success){ S.data=res; lsSet(cacheKey(), res); if(obGet().length) setTimeout(flush, 300); }
       else if(!silent) say(res.error||'No se pudo cargar');
       S.keep=true; render();
     }).catch(function(){
@@ -4099,51 +4354,91 @@ function mantSavePersonal(){
 
   /* ---------- vistas ---------- */
   function vLogin(){
-    return '<div class="login"><button class="linkbtn" data-a="roles" style="margin:0 0 6px -2px">‹ Cambiar perfil</button><div class="mark">🛠️</div><p class="ahint" style="margin:0;text-align:center;text-transform:uppercase;letter-spacing:.1em;font-size:.7rem">Entras como</p><h2 style="margin-top:2px">Encargado de mantención</h2><p class="al">Escribe tu código de 4 dígitos para entrar.</p>'+
+    return '<div class="login">'+(DED?'':'<button class="linkbtn" data-a="roles" style="margin:0 0 6px -2px">‹ Cambiar perfil</button>')+'<div class="mark">🛠️</div><p class="ahint" style="margin:0;text-align:center;text-transform:uppercase;letter-spacing:.1em;font-size:.7rem">Entras como</p><h2 style="margin-top:2px">Encargado de mantención</h2><p class="al">Escribe tu código de 4 dígitos para entrar.</p>'+
       '<div class="afield"><label for="uCode">Tu código</label><input class="inp" id="uCode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" value="'+esc(S.code)+'" style="font-family:var(--mono); letter-spacing:.3em; text-align:center; font-size:1.6rem"></div>'+
       (S.err?'<div class="err" role="alert">'+esc(S.err)+'</div>':'')+
       '<button class="abtn primary big" data-a="login" style="margin-top:2px"'+(S.busy?' disabled':'')+'>'+(S.busy?'Entrando…':'Entrar')+'</button>'+
       '<p class="ahint" style="text-align:center">Cada persona tiene su propio código. Si no tienes uno, pídeselo a Administración.</p>'+
-      '<div class="can"><h4>Aquí puedes</h4><ul><li class="y">Ver tus trabajos de hoy, por prioridad</li><li class="y">Empezar una falla y marcarla en proceso</li><li class="y">Cerrarla con una foto de respaldo</li></ul></div></div>';
+      '<div class="can"><h4>Aquí puedes</h4><ul><li class="y">Ver tus trabajos de hoy, por prioridad</li><li class="y">Empezar una falla y marcarla en proceso</li><li class="y">Cerrarla con una foto de respaldo</li><li class="y">Reportar una falla que encuentres</li></ul></div>'+installLink()+'</div>';
   }
   function top(titulo, sub, salir){
     return '<div class="top"><div class="top-row"><h1>'+esc(titulo)+'<small>'+esc(sub)+'</small></h1>'+(salir?'<button class="ghost-btn" data-a="refresh" aria-label="Actualizar">↻</button><button class="ghost-btn" data-a="salir">Salir</button>':'')+'</div></div>';
   }
+  function camTag(f){ return (f.foto||f.fotoRes)?'<span class="pd-cam" title="Tiene foto">📷</span>':''; }
   function fCard(f){
     var pr=PRI[f.prioridad]||PRI.media;
     return '<button class="pf-fc" style="--pc:'+pr[1]+'" data-a="fopen" data-v="'+esc(f.folio)+'"><div class="pf-fc-top"><span class="pr">'+pr[0]+'</span><span class="pf-mono">'+esc(f.folio)+'</span>'+(f.urgente?'<span class="pf-pill err">Urgente</span>':'')+'<span class="ago">'+ago(f.dias)+'</span></div>'+
-      '<div class="pf-fc-t">'+esc(f.categoria)+(f.detalle?' · '+esc(f.detalle):'')+'</div><div class="pf-fc-m">'+tch(torreOf(f))+'<span>'+esc(ubic(f))+'</span>'+(f.area?'<span>· '+esc(f.area)+'</span>':'')+'<span class="pf-pill '+(f.estado==='En proceso'?'warn':'')+'" style="margin-left:auto">'+esc(f.estado)+'</span></div></button>';
+      '<div class="pf-fc-t">'+esc(f.categoria)+(f.detalle?' · '+esc(f.detalle):'')+'</div><div class="pf-fc-m">'+tch(torreOf(f))+'<span>'+esc(ubic(f))+'</span>'+(f.area?'<span>· '+esc(f.area)+'</span>':'')+camTag(f)+'<span class="pf-pill '+(f.estado==='En proceso'?'warn':'')+'" style="margin-left:auto">'+esc(f.estado)+'</span></div></button>';
   }
   function vPauta(){
     var d=S.data;
     if(!d) return '<div class="pf-h">'+(S.loading?'Cargando…':'Sin datos')+'</div><div class="pf-muted">'+(S.loading?'Un momento.':'Conéctate a internet para ver tu pauta.')+'</div>';
     var Pn=d.pendientes, H=d.hechas;
     var crit=Pn.filter(function(f){return f.prioridad==='critica';}).length, alta=Pn.filter(function(f){return f.prioridad==='alta';}).length, proc=Pn.filter(function(f){return f.estado==='En proceso';}).length;
-    var h='<div class="pf-seg" role="tablist"><button role="tab" data-a="tab" data-v="pend" aria-selected="'+(S.tab==='pend')+'">Pendientes ('+Pn.length+')</button><button role="tab" data-a="tab" data-v="hechas" aria-selected="'+(S.tab==='hechas')+'">Hechas hoy ('+H.length+')</button></div>';
+    var Mi=d.mis||[], Q=obGet();
+    var h='<button class="pf-btn primary wide" data-a="rep" style="margin-bottom:12px">➕ Reportar una falla</button>'+
+      (Q.length?'<div class="pr-queue" role="status"><span>🕓 <b>'+Q.length+'</b> reporte'+(Q.length>1?'s':'')+' guardado'+(Q.length>1?'s':'')+' en este celular. Se envía'+(Q.length>1?'n':'')+' solo'+(Q.length>1?'s':'')+' cuando hay internet.</span><button class="pf-btn sm" data-a="sendbox">Enviar ahora</button></div>':'')+
+      '<div class="pf-seg" role="tablist"><button role="tab" data-a="tab" data-v="pend" aria-selected="'+(S.tab==='pend')+'">Pendientes ('+Pn.length+')</button><button role="tab" data-a="tab" data-v="hechas" aria-selected="'+(S.tab==='hechas')+'">Hechas ('+H.length+')</button><button role="tab" data-a="tab" data-v="mis" aria-selected="'+(S.tab==='mis')+'">Mis reportes ('+(Mi.length+Q.length)+')</button></div>';
     if(S.tab==='pend'){
       h+='<div class="pf-h">Mi pauta de hoy</div><div class="pf-muted" style="margin:-6px 0 10px">'+esc(fechaLbl(d.hoy))+'</div><div class="pf-counts"><div><b style="color:var(--p0)">'+crit+'</b><span>Críticas</span></div><div><b style="color:var(--p1)">'+alta+'</b><span>Altas</span></div><div><b>'+proc+'</b><span>En proceso</span></div></div>';
       if(!Pn.length) h+='<div class="pf-card">No tienes fallas pendientes. Buen trabajo.</div>';
       Pn.forEach(function(f){ h+=fCard(f); });
+    } else if(S.tab==='mis'){
+      h+='<div class="pf-h">Mis reportes</div><div class="pf-muted" style="margin:-6px 0 10px">Las fallas que reportaste en los últimos 45 días y cómo van.</div>';
+      if(!Mi.length && !Q.length) h+='<div class="pf-card pf-muted">Todavía no has reportado ninguna falla. Toca “Reportar una falla” cuando encuentres una.</div>';
+      Q.forEach(function(q){ h+='<div class="pf-fc" style="--pc:var(--warn)"><div class="pf-fc-top"><span class="pr">Sin enviar</span><span class="ago">en este celular</span></div><div class="pf-fc-t">'+esc(q.categoria)+(q.detalle?' · '+esc(q.detalle):'')+'</div><div class="pf-fc-m"><span>'+esc(q.label||'')+'</span><span class="pf-pill warn" style="margin-left:auto">🕓 Se envía al volver el internet</span></div></div>'; });
+      Mi.forEach(function(f){
+        var cerr=(f.estado==='Resuelto');
+        h+='<button class="pf-fc" data-a="fopen" data-v="'+esc(f.folio)+'" style="--pc:'+(cerr?'var(--ok)':'var(--ochre)')+'"><div class="pf-fc-top"><span class="pr">'+(cerr?'Resuelta':'En curso')+'</span><span class="pf-mono">'+esc(f.folio)+'</span>'+(f.urgente?'<span class="pf-pill err">Urgente</span>':'')+'<span class="ago">'+ago(f.dias)+'</span></div><div class="pf-fc-t">'+esc(f.categoria)+(f.detalle?' · '+esc(f.detalle):'')+'</div><div class="pf-fc-m">'+tch(torreOf(f))+'<span>'+esc(ubic(f))+'</span>'+camTag(f)+'<span class="pf-pill '+(cerr?'ok':'')+'" style="margin-left:auto">'+esc(ESTADO_LBL[f.estado]||f.estado)+'</span></div></button>';
+      });
     } else {
       h+='<div class="pf-h">Hechas hoy</div>';
       if(!H.length) h+='<div class="pf-card pf-muted">Aún no has cerrado ninguna falla hoy.</div>';
-      H.forEach(function(f){ h+='<div class="pf-fc" style="--pc:var(--ok)"><div class="pf-fc-top"><span class="pr">Resuelta</span><span class="pf-mono">'+esc(f.folio)+'</span><span class="ago">'+esc(f.hora)+'</span></div><div class="pf-fc-t">'+esc(f.categoria)+(f.detalle?' · '+esc(f.detalle):'')+'</div><div class="pf-fc-m">'+tch(torreOf(f))+'<span>'+esc(ubic(f))+'</span><span class="pf-pill ok">'+ic('check')+' Con foto</span></div></div>'; });
+      H.forEach(function(f){ h+='<button class="pf-fc" data-a="fopen" data-v="'+esc(f.folio)+'" style="--pc:var(--ok)"><div class="pf-fc-top"><span class="pr">Resuelta</span><span class="pf-mono">'+esc(f.folio)+'</span><span class="ago">'+esc(f.hora)+'</span></div><div class="pf-fc-t">'+esc(f.categoria)+(f.detalle?' · '+esc(f.detalle):'')+'</div><div class="pf-fc-m">'+tch(torreOf(f))+'<span>'+esc(ubic(f))+'</span><span class="pf-pill ok" style="margin-left:auto">'+ic('check')+' Con foto</span></div></button>'; });
     }
-    return h;
+    return h+installLink();
+  }
+  function installLink(){
+    if(!window.MantInstall || MantInstall.standalone()) return '';
+    return '<div style="text-align:center;margin-top:14px"><button class="linkbtn" data-a="instalar">📲 Instalar esta app en el celular</button></div>';
   }
   function findF(folio){ return S.data && (S.data.pendientes.filter(function(f){return f.folio===folio;})[0]); }
+  function kv(k,v){ return v?'<dt>'+k+'</dt><dd>'+v+'</dd>':''; }
+  function galeria(fotos){
+    if(!fotos.length) return '';
+    return '<div class="pf-lab">Fotos ('+fotos.length+')</div><div class="pd-gal">'+fotos.map(function(x,i){
+      return '<button class="pd-th" data-a="lb" data-v="'+i+'" aria-label="Ver foto: '+esc(x.etiqueta)+'"><img src="'+esc(x.url)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'"><span>'+esc(x.etiqueta)+'</span></button>';
+    }).join('')+'</div>';
+  }
+  function historial(hs){
+    if(!hs || !hs.length) return '';
+    return '<div class="pf-lab">Historial</div><ol class="pd-tl">'+hs.map(function(b){
+      var tr=b.de&&b.de!==b.a?esc(b.de)+' → '+esc(b.a):esc(b.a||b.de);
+      return '<li><div class="pd-tl-h"><b>'+tr+'</b>'+(b.foto?' <span class="pd-cam">📷</span>':'')+'</div><div class="pd-tl-m">'+esc(fdt(b.fecha))+(b.autor?' · '+esc(b.autor):'')+(b.area?' · → '+esc(b.area):'')+'</div>'+(b.motivo?'<div class="pd-tl-t">'+esc(b.motivo)+'</div>':'')+(b.nota?'<div class="pd-tl-n">“'+esc(b.nota)+'”</div>':'')+'</li>';
+    }).join('')+'</ol>';
+  }
   function sheetF(){
-    var sh=S.sheet, f=findF(sh.folio);
+    var sh=S.sheet, base=findAny(sh.folio), det=sh.det, f=det&&det.item?Object.assign({}, base||{}, det.item):base;
     if(!f) return '<div class="pf-grab"></div><h2>Esa falla ya no está en tu pauta</h2><div class="pf-acts"><button class="pf-btn" data-a="close">Cerrar</button></div>';
-    var pr=PRI[f.prioridad]||PRI.media;
-    var h='<div class="pf-grab"></div><div class="pf-fc-top" style="display:flex;gap:8px;align-items:center"><span class="pf-pill" style="background:'+pr[1]+';color:#fff">'+pr[0]+'</span><span class="pf-mono pf-muted">'+esc(f.folio)+'</span><span class="pf-muted" style="margin-left:auto">'+ago(f.dias)+'</span></div>'+
-      '<h2 style="margin-top:8px">'+esc(f.categoria)+'</h2>'+(f.detalle?'<p class="pf-detalle">'+esc(f.detalle)+'</p>':'')+
-      '<dl class="pf-kv"><dt>Ubicación</dt><dd>'+tch(torreOf(f))+' '+esc(ubic(f))+'</dd>'+(f.area?'<dt>Área</dt><dd>'+esc(f.area)+'</dd>':'')+'<dt>Estado</dt><dd>'+esc(f.estado)+'</dd></dl>';
+    var pend=!!findF(sh.folio), pr=PRI[f.prioridad]||PRI.media;
+    var chip=pend?'<span class="pf-pill" style="background:'+pr[1]+';color:#fff">'+pr[0]+'</span>':'<span class="pf-pill'+(f.estado==='Resuelto'?' ok':'')+'">'+esc(ESTADO_LBL[f.estado]||f.estado)+'</span>';
+    var h='<div class="pf-grab"></div><div class="pf-fc-top" style="display:flex;gap:8px;align-items:center">'+chip+(f.urgente?'<span class="pf-pill err">🚨 Urgente</span>':'')+'<span class="pf-mono pf-muted">'+esc(f.folio)+'</span><span class="pf-muted" style="margin-left:auto">'+ago(f.dias)+'</span></div>'+
+      '<h2 style="margin-top:8px">'+esc(f.categoria)+'</h2>'+(f.detalle?'<p class="pf-detalle">'+esc(f.detalle)+'</p>':'<p class="pf-detalle pf-muted">Sin descripción escrita.</p>');
     if(sh.mode==='view'){
-      h+=(f.foto?'<img class="pf-img" src="'+esc(f.foto)+'" alt="Foto del reporte" loading="lazy" onerror="this.style.display=\'none\'">':'')+
-        '<div class="pf-acts">'+(f.estado!=='En proceso'?'<button class="pf-btn" data-a="empezar"'+(S.busy?' disabled':'')+'>Empezar</button>':'')+'<button class="pf-btn ok" data-a="resolver">Marcar resuelta</button></div><div class="pf-acts"><button class="pf-btn" data-a="close">Cerrar</button></div>';
+      var por=f.por||'';
+      h+='<dl class="pf-kv">'+kv('Ubicación',tch(torreOf(f))+' '+esc(ubic(f)))+kv('Estado',esc(f.estado))+kv('Área',esc(f.area||''))+
+        kv('Detectada',esc(fdt(f.fecha)))+kv('Reportó',esc(por.replace(/^Aseo /,'Limpieza ')))+
+        (f.estado==='Resuelto'?kv('Resuelta',esc(fdt(f.fecha_res))):kv('Últ. cambio',esc(fdt(f.fecha_act))))+'</dl>';
+      if(f.notas) h+='<div class="pd-nota"><b>Nota de Administración</b><br>'+esc(f.notas)+'</div>';
+      var fotos=fotosOf(sh);
+      h+=galeria(fotos);
+      if(sh.load) h+='<div class="pf-muted pd-load">Cargando ficha completa…</div>';
+      else if(!det) h+='<div class="pd-warn">'+(sh.deterr?esc(sh.deterr):'No pude cargar el historial.')+' Muestro lo que hay guardado.</div>';
+      else h+=historial(det.historial);
+      h+='<div class="pf-acts">'+(pend?(f.estado!=='En proceso'?'<button class="pf-btn" data-a="empezar"'+(S.busy?' disabled':'')+'>Empezar</button>':'')+'<button class="pf-btn ok" data-a="resolver">Marcar resuelta</button>':'')+'</div><div class="pf-acts"><button class="pf-btn" data-a="close">Cerrar</button></div>';
     } else {
-      h+='<div class="pf-lab">Foto de respaldo (obligatoria)</div>'+
+      h+='<dl class="pf-kv">'+kv('Ubicación',tch(torreOf(f))+' '+esc(ubic(f)))+kv('Estado',esc(f.estado))+'</dl>'+
+        '<div class="pf-lab">Foto de respaldo (obligatoria)</div>'+
         (sh.photo?'<img class="pf-img got" src="'+sh.photo+'" alt="Foto de respaldo"><button class="pf-btn sm" data-a="foto" style="margin-top:8px">'+ic('cam')+' Cambiar foto</button>':'<button class="pf-btn wide" data-a="foto">'+ic('cam')+' Tomar foto</button>')+
         '<input type="file" id="pfFile" accept="image/*" capture="environment" hidden>'+
         '<label class="pf-field" style="margin-top:12px"><span>Nota (opcional)</span><textarea id="pfNota" maxlength="300" placeholder="Ej: Se cambió la luminaria y se probó">'+esc(sh.nota)+'</textarea></label>'+
@@ -4151,19 +4446,165 @@ function mantSavePersonal(){
     }
     return h;
   }
+  function lightbox(){
+    var L=S.light, fotos=S.sheet?fotosOf(S.sheet):[]; if(!L||!fotos.length) return '';
+    var i=Math.max(0,Math.min(L.i,fotos.length-1)), x=fotos[i], n=fotos.length;
+    return '<div class="pd-lb" data-a="lbbg" role="dialog" aria-modal="true" aria-label="Foto ampliada"><div class="pd-lb-top"><span>'+esc(x.etiqueta)+(x.fecha?' · '+esc(fdt(x.fecha)):'')+(n>1?' · '+(i+1)+'/'+n:'')+'</span><button class="pd-lb-x" data-a="lbx" aria-label="Cerrar foto">✕</button></div>'+
+      '<div class="pd-lb-img"><img src="'+esc(x.grande||x.url)+'" alt="'+esc(x.etiqueta)+'" onerror="this.onerror=null;this.src=\''+esc(x.url)+'\'"></div>'+
+      '<div class="pd-lb-bot">'+(n>1?'<button class="pf-btn" data-a="lbp" aria-label="Foto anterior">‹</button>':'')+'<a class="pf-btn" href="'+esc(x.grande||x.url)+'" target="_blank" rel="noopener">Abrir original</a>'+(n>1?'<button class="pf-btn" data-a="lbn" aria-label="Foto siguiente">›</button>':'')+'</div></div>';
+  }
+  /* --- instalar en el celular --- */
+  function sheetInstall(){
+    var pl=MantInstall.platform(), l=MantInstall.link();
+    var pasos = pl==='ios'
+      ? ['Abre este link en <b>Safari</b> (si estás en WhatsApp u otra app, toca ⋯ y “Abrir en Safari”).','Toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).','Elige <b>“Añadir a pantalla de inicio”</b> y toca <b>Añadir</b>.']
+      : pl==='android'
+      ? ['Abre este link en <b>Chrome</b> (si estás en WhatsApp u otra app, toca ⋮ y “Abrir en Chrome”).','Toca el menú <b>⋮</b> (arriba a la derecha).','Elige <b>“Instalar aplicación”</b> o <b>“Añadir a pantalla de inicio”</b> y confirma.']
+      : ['Abre este link en <b>Chrome</b> o <b>Edge</b>.','Toca el ícono de instalar en la barra de direcciones, o el menú ⋮ → <b>“Instalar Mantención…”</b>.','Confirma.'];
+    return '<div class="pf-grab"></div><h2>📲 Instalar en tu celular</h2><p class="pf-muted" style="margin:2px 0 10px">Queda un ícono en tu pantalla de inicio y se abre directo en tu pauta, como una app.</p>'+
+      (MantInstall.inApp()?'<div class="pr-warn">Estás dentro de otra app (WhatsApp, Instagram…). Para instalar, abre el link en '+(pl==='ios'?'Safari':'Chrome')+'.</div>':'')+
+      '<ol class="pr-steps">'+pasos.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ol>'+
+      '<div class="pf-lab">Link de instalación</div><div class="pr-link">'+esc(l)+'</div>'+
+      '<div class="pf-acts"><button class="pf-btn" data-a="copiar">Copiar link</button><button class="pf-btn" data-a="close">Cerrar</button></div>';
+  }
+  /* --- reportar una falla --- */
+  function ropt(k, v, ico, txt, sel, sm){ return '<button class="pr-opt'+(sm?' sm':'')+'" aria-pressed="'+(sel?'true':'false')+'" data-a="rp" data-v="'+esc(k+':'+v)+'"><span class="ico">'+ico+'</span>'+esc(txt)+'</button>'; }
+  function torresHtml(r){ return '<div class="pr-q2">Torre</div><div class="pr-grid four">'+['Torre A','Torre B','Torre C','Torre D'].map(function(t){ return ropt('torre',t,'',t.replace('Torre ',''),r.torre===t); }).join('')+'</div>'; }
+  function nivelHtml(r, opc){ return '<div class="pr-q2">Nivel'+(opc?' (opcional)':'')+'</div><div class="pr-grid three">'+[-1,-2,-3].map(function(v){ return ropt('niv',v,'',String(v),String(r.piso)===String(v)); }).join('')+'</div>'; }
+  function repUbic(r){
+    var h='<div class="pr-q">¿Dónde está la falla?</div><div class="pr-grid">'+UBICS.map(function(u){ return ropt('ubic',u.k,u.ico,u.t,r.ubic===u.k); }).join('')+'</div>';
+    if(r.ubic==='depto'){
+      h+=torresHtml(r)+'<div class="pr-two"><label class="pf-field"><span>N° depto</span><input class="pr-in" id="rpDepto" inputmode="numeric" placeholder="Ej: 1204" value="'+esc(r.depto)+'"></label><label class="pf-field"><span>Piso</span><input class="pr-in" id="rpPiso" type="number" inputmode="numeric" placeholder="Ej: 12" value="'+esc(r.piso)+'"></label></div>';
+    } else if(r.ubic==='ascensor' || r.ubic==='acceso'){ h+=torresHtml(r);
+    } else if(r.ubic==='comun'){
+      var zs=zonas();
+      h+='<div class="pr-q2">Zona</div><div class="pr-grid">'+zs.map(function(z,i){ return ropt('zona',i,zonaIcon(z),z,!r.zonaOtra&&r.zona===z,true); }).join('')+ropt('zonaOtra','',' ✏️','Otra…',r.zonaOtra,true)+'</div>';
+      if(r.zonaOtra) h+='<label class="pf-field" style="margin-top:10px"><span>Nombre de la zona</span><input class="pr-in" id="rpZonaTxt" placeholder="Ej: Sala de bicicletas" value="'+esc(r.zonaTxt)+'"></label>';
+      if(!r.zonaOtra && esZonaTorre(r.zona)){
+        h+=torresHtml(r);
+        if(ZONAS_NIVEL.indexOf(r.zona)>-1) h+=nivelHtml(r,false)+(r.zona==='Bodega'?'<label class="pf-field" style="margin-top:10px"><span>N° de bodega (opcional)</span><input class="pr-in" id="rpBodega" placeholder="Ej: 45" value="'+esc(r.bodega)+'"></label>':'');
+      }
+      if(!r.zonaOtra && r.zona==='Estacionamiento') h+=nivelHtml(r,true);
+    }
+    return h;
+  }
+  function repCat(r){
+    var l=catList(r.catAll);
+    return '<div class="pr-q">¿Qué tipo de falla es?</div><div class="pf-muted" style="margin:-4px 0 10px">'+(r.catAll?'Todos los tipos':'Las más usadas')+'</div><div class="pr-grid">'+
+      l.map(function(c,i){ return ropt('cat',i,catIcon(c),c,!r.catOtra&&r.cat===c,true); }).join('')+ropt('catOtra','','✏️','Otra…',r.catOtra,true)+'</div>'+
+      (r.catOtra?'<label class="pf-field" style="margin-top:10px"><span>¿Qué tipo de falla?</span><input class="pr-in" id="rpCatTxt" placeholder="Ej: Cortina rota" value="'+esc(r.catTxt)+'"></label>':'')+
+      '<button class="linkbtn" data-a="rp" data-v="catAll:" style="margin-top:8px">'+(r.catAll?'Ver menos ▴':'Ver todas ▾')+'</button>';
+  }
+  function repFoto(r){
+    var x=resolve(r);
+    return '<div class="pr-q">Foto y detalle</div><div class="pf-muted" style="margin:-4px 0 10px">La foto ayuda a que llegue directo al problema. Basta con foto o detalle.</div>'+
+      (r.photo?'<img class="pf-img got" src="'+r.photo+'" alt="Foto de la falla"><div class="pr-grid" style="margin-top:8px"><button class="pf-btn sm" data-a="rpfoto">'+ic('cam')+' Cambiar foto</button><button class="pf-btn sm" data-a="rpquitar">Quitar</button></div>'
+        :'<div class="pr-grid"><button class="pr-opt" data-a="rpfoto"><span class="ico">📷</span>Tomar foto</button><button class="pr-opt" data-a="rpgaleria"><span class="ico">🖼️</span>Elegir de galería</button></div>')+
+      '<input type="file" id="rpFile" accept="image/*" capture="environment" hidden><input type="file" id="rpFile2" accept="image/*" hidden>'+
+      '<label class="pf-field" style="margin-top:12px"><span>Detalle</span><textarea id="rpDetalle" maxlength="500" placeholder="Ej: Gotea sobre la escalera, el piso queda mojado">'+esc(r.detalle)+'</textarea></label>'+
+      '<label class="pr-urg"><input type="checkbox" id="rpUrg"'+(r.urgente?' checked':'')+'><span>🚨 Es urgente <small>(no puede esperar)</small></span></label>'+
+      '<div class="pr-sum"><div><b>Lugar:</b> '+esc(repLabel(r))+'</div><div><b>Tipo:</b> '+catIcon(x.cat)+' '+esc(x.cat)+'</div><div><b>Foto:</b> '+(r.photo?'sí ✓':'sin foto')+'</div></div>';
+  }
+  var REP_STEPS=['ubic','cat','foto'];
+  function sheetRep(){
+    var r=S.rep;
+    if(r.done){
+      var d=r.done;
+      return '<div class="pf-grab"></div><div class="pr-done"><div class="pr-check">'+(d.queued?'🕓':'✓')+'</div><h2>'+(d.queued?'Guardada en este celular':'Falla reportada')+'</h2>'+(d.folio?'<div class="pr-folio">'+esc(d.folio)+'</div>':'')+
+        '<p class="pf-muted" style="margin:6px 0 0">'+(d.urgente?'🚨 ':'')+esc(d.cat)+' · '+esc(d.label)+'</p>'+
+        '<p class="pf-muted" style="margin:6px 0 0">'+(d.queued?'No hay internet o no respondió el servidor: se enviará sola al volver la señal.':'Quedó en estado <b>Nuevo</b>. Administración la revisa y la deriva. La ves en “Mis reportes”.')+'</p></div>'+
+        '<div class="pf-acts" style="flex-direction:column"><button class="pf-btn primary" data-a="rpotra">➕ Otra falla en el mismo lugar</button><button class="pf-btn" data-a="rpnuevo">📍 Reportar en otro lugar</button><button class="pf-btn" data-a="close">Cerrar</button></div>';
+    }
+    var step=REP_STEPS[r.step], n=REP_STEPS.length;
+    var body = step==='ubic'?repUbic(r) : step==='cat'?repCat(r) : repFoto(r);
+    var last=r.step===n-1;
+    return '<div class="pf-grab"></div><h2>➕ Reportar una falla</h2><div class="pf-muted">Paso '+(r.step+1)+' de '+n+'</div><div class="pr-prog">'+REP_STEPS.map(function(_,i){ return '<i class="'+(i<=r.step?'on':'')+'"></i>'; }).join('')+'</div>'+body+
+      (r.err?'<div class="err" role="alert" style="margin-top:10px">'+esc(r.err)+'</div>':'')+
+      '<div class="pf-acts">'+(r.step===0?'<button class="pf-btn" data-a="close"'+(r.sending?' disabled':'')+'>Cancelar</button>':'<button class="pf-btn" data-a="rpback"'+(r.sending?' disabled':'')+'>‹ Atrás</button>')+
+      '<button class="pf-btn '+(last?'ok':'primary')+'" data-a="rpnext"'+(r.sending?' disabled':'')+'>'+(r.sending?'Enviando…':(last?'✅ Enviar reporte':'Siguiente ›'))+'</button></div>';
+  }
+  function veil(){
+    if(S.rep) return '<div class="pf-veil" data-a="veil"><div class="pf-sheet" role="dialog" aria-modal="true">'+sheetRep()+'</div></div>';
+    if(S.sheet && S.sheet.mode==='install') return '<div class="pf-veil" data-a="veil"><div class="pf-sheet" role="dialog" aria-modal="true">'+sheetInstall()+'</div></div>';
+    if(S.sheet) return '<div class="pf-veil" data-a="veil"><div class="pf-sheet" role="dialog" aria-modal="true">'+sheetF()+'</div></div>'+lightbox();
+    return '';
+  }
   function render(){
     var app=$('staffApp'); if(!app) return;
+    var oldSheet=app.querySelector('.pf-sheet'); var ssc=oldSheet?oldSheet.scrollTop:0;
     if(S.screen==='login'){
-      app.innerHTML=top('Ingreso del personal','Jardines de Vicuña Mackenna',false)+'<div class="body" id="staffBody">'+vLogin()+'</div>'+(S.toast?'<div class="atoast" role="status">'+esc(S.toast)+'</div>':'');
+      app.innerHTML=top('Ingreso del personal','Jardines de Vicuña Mackenna',false)+'<div class="body" id="staffBody">'+vLogin()+'</div>'+veil()+(S.toast?'<div class="atoast" role="status">'+esc(S.toast)+'</div>':'');
       return;
     }
     var b=app.querySelector('.body'); var sc=b?b.scrollTop:0;
     var h=(S.online?'':'<div class="offline">Sin internet · mostrando lo último guardado</div>')+
       top('Mi pauta de hoy','Mantención · '+S.user+' · '+S.code,true)+'<div class="body" id="staffBody">'+vPauta()+'</div>';
-    if(S.sheet) h+='<div class="pf-veil" data-a="veil"><div class="pf-sheet" role="dialog" aria-modal="true">'+sheetF()+'</div></div>';
+    h+=veil();
     if(S.toast) h+='<div class="atoast" role="status">'+esc(S.toast)+'</div>';
     app.innerHTML=h;
     var nb=$('staffBody'); if(nb) nb.scrollTop=(S.keep?sc:0); S.keep=false;
+    var ns=app.querySelector('.pf-sheet'); if(ns && oldSheet) ns.scrollTop=ssc;
+    if(S.focus){ var fe=$(S.focus); S.focus=''; if(fe) try{ fe.focus(); }catch(e){} }
+  }
+
+  /* ---------- asistente de reporte ---------- */
+  function repSync(){
+    var r=S.rep; if(!r) return;
+    var g=function(id){ var e=$(id); return e?e.value:null; };
+    var v;
+    if((v=g('rpDepto'))!==null) r.depto=v.trim();
+    if((v=g('rpPiso'))!==null) r.piso=v;
+    if((v=g('rpBodega'))!==null) r.bodega=v.trim();
+    if((v=g('rpZonaTxt'))!==null) r.zonaTxt=v;
+    if((v=g('rpCatTxt'))!==null) r.catTxt=v;
+    if((v=g('rpDetalle'))!==null) r.detalle=v;
+    var u=$('rpUrg'); if(u) r.urgente=u.checked;
+  }
+  function repPick(r, v){
+    var i=v.indexOf(':'), k=v.slice(0,i), val=v.slice(i+1);
+    if(k==='ubic') r.ubic=val;
+    else if(k==='torre') r.torre=val;
+    else if(k==='zona'){ r.zona=zonas()[parseInt(val,10)]||''; r.zonaOtra=false; r.piso=''; r.pisoTouched=false; }
+    else if(k==='zonaOtra'){ r.zonaOtra=!r.zonaOtra; if(r.zonaOtra){ r.zona=''; S.focus='rpZonaTxt'; } }
+    else if(k==='niv') r.piso=(String(r.piso)===val && r.zona==='Estacionamiento')?'':val;
+    else if(k==='cat'){ r.cat=catList(r.catAll)[parseInt(val,10)]||''; r.catOtra=false; }
+    else if(k==='catOtra'){ r.catOtra=!r.catOtra; if(r.catOtra){ r.cat=''; S.focus='rpCatTxt'; } }
+    else if(k==='catAll') r.catAll=!r.catAll;
+  }
+  function repAct(a, v){
+    var r=S.rep; repSync(); r.err='';
+    if(a==='rp'){ repPick(r, v); S.keep=true; render(); return; }
+    if(a==='rpfoto'){ var f=$('rpFile'); if(f) f.click(); return; }
+    if(a==='rpgaleria'){ var f2=$('rpFile2'); if(f2) f2.click(); return; }
+    if(a==='rpquitar'){ r.photo=''; render(); return; }
+    if(a==='rpback'){ if(r.step>0){ r.step--; } render(); return; }
+    if(a==='rpotra'){ var keep=r, n=newRep(); ['ubic','torre','depto','piso','pisoTouched','zona','zonaOtra','zonaTxt','bodega'].forEach(function(k){ n[k]=keep[k]; }); n.step=1; S.rep=n; render(); return; }
+    if(a==='rpnuevo'){ S.rep=newRep(); render(); return; }
+    if(a==='rpnext'){
+      var step=REP_STEPS[r.step], err=repValid(r, step);
+      if(err){ r.err=err; S.keep=true; render(); return; }
+      if(r.step<REP_STEPS.length-1){ r.step++; render(); return; }
+      repSend(); return;
+    }
+  }
+  function repSend(){
+    var r=S.rep; if(r.sending) return;
+    var x=resolve(r);
+    var it={cid:r.cid, torre:x.torre, piso:x.piso, categoria:x.cat.trim(), origen:String(x.origen).trim(), detalle:r.detalle.trim(), urgente:!!r.urgente, foto_base64:r.photo?r.photo.split(',')[1]:'', foto_mime:'image/jpeg', label:repLabel(r)};
+    var done={label:it.label, cat:it.categoria, urgente:it.urgente};
+    r.sending=true; S.keep=true; render();
+    postReport(it).then(function(res){
+      S.online=true;
+      if(failAuth(res)) return;
+      if(res.success){ r.sending=false; done.folio=res.folio; r.done=done; S.tab='mis'; S.keep=true; render(); load(true); }
+      else { r.sending=false; r.err=res.error||'No se pudo enviar el reporte.'; S.keep=true; render(); }
+    }).catch(function(){
+      S.online=false; r.sending=false;
+      var rec={cid:it.cid, torre:it.torre, piso:it.piso, categoria:it.categoria, origen:it.origen, detalle:it.detalle, urgente:it.urgente, foto_base64:it.foto_base64, foto_mime:it.foto_mime, label:it.label};
+      if(obAdd(rec)){ done.queued=true; r.done=done; S.tab='mis'; }
+      else { r.err='No hay internet y no pude guardar el reporte en el celular. Prueba con otra foto o con señal.'; }
+      S.keep=true; render();
+    });
   }
 
   /* ---------- acciones ---------- */
@@ -4190,6 +4631,18 @@ function mantSavePersonal(){
       if(res.success) ok(res); else { S.keep=true; say(res.error||'No se pudo completar'); }
     }).catch(function(){ S.busy=false; S.online=false; S.keep=true; say('No hay internet. No se guardó, intenta de nuevo.'); });
   }
+  function loadDet(folio){
+    post({action:'mantDetalle', codigo:S.code, folio:folio, userAgent:navigator.userAgent}, 30000).then(function(res){
+      if(failAuth(res)) return;
+      if(!S.sheet || S.sheet.folio!==folio) return;
+      S.sheet.load=false;
+      if(res.success) S.sheet.det=res; else S.sheet.deterr=res.error||'';
+      S.keep=true; render();
+    }).catch(function(){
+      if(!S.sheet || S.sheet.folio!==folio) return;
+      S.sheet.load=false; S.sheet.deterr='Sin internet.'; S.keep=true; render();
+    });
+  }
   function saveNota(){ var n=$('pfNota'); if(n && S.sheet) S.sheet.nota=n.value; }
   function act(a, v){
     if(a==='roles'){ toChooser(); return; }
@@ -4197,9 +4650,25 @@ function mantSavePersonal(){
     if(a==='salir'){ toChooser(); return; }
     if(a==='refresh'){ load(false); return; }
     if(a==='tab'){ S.tab=v; render(); return; }
-    if(a==='close'){ S.sheet=null; S.keep=true; render(); return; }
+    if(a==='close'){ if(S.rep && S.rep.sending) return; S.sheet=null; S.rep=null; S.light=null; S.keep=true; render(); return; }
     if(a==='veil') return;
-    if(a==='fopen'){ S.sheet={folio:v, mode:'view', photo:'', nota:''}; render(); return; }
+    if(a==='instalar'){
+      if(window.MantInstall && MantInstall.canPrompt()){ MantInstall.prompt().then(function(r){ if(r==='manual'){ S.sheet={mode:'install'}; S.keep=true; render(); } }); return; }
+      if(window.MantInstall) MantInstall.ensure();
+      S.sheet={mode:'install'}; S.keep=true; render(); return;
+    }
+    if(a==='copiar'){
+      var lk=MantInstall.link();
+      try{ navigator.clipboard.writeText(lk).then(function(){ say('Link copiado'); }, function(){ say(lk); }); }catch(e){ say(lk); }
+      return;
+    }
+    if(a==='sendbox'){ if(!obGet().length) return; flush(); say('Enviando lo guardado…'); return; }
+    if(a==='rep'){ S.rep=newRep(); S.sheet=null; S.keep=true; render(); return; }
+    if(S.rep && /^rp/.test(a)){ repAct(a, v); return; }
+    if(a==='fopen'){ S.sheet={folio:v, mode:'view', photo:'', nota:'', det:null, load:true, deterr:''}; S.light=null; render(); loadDet(v); return; }
+    if(a==='lb'){ S.light={i:parseInt(v,10)||0}; S.keep=true; render(); return; }
+    if(a==='lbx'){ S.light=null; S.keep=true; render(); return; }
+    if(a==='lbp'||a==='lbn'){ var n=S.sheet?fotosOf(S.sheet).length:0; if(S.light&&n){ S.light.i=(S.light.i+(a==='lbn'?1:-1)+n)%n; S.keep=true; render(); } return; }
     if(a==='empezar'){ call({action:'mantEmpezar', folio:S.sheet.folio}, function(res){ var f=res.folio; S.sheet=null; say(f+' pasó a En proceso'); load(true); }); return; }
     if(a==='resolver'){ S.sheet.mode='resolve'; render(); return; }
     if(a==='volver'){ saveNota(); S.sheet.mode='view'; S.keep=true; render(); return; }
@@ -4215,17 +4684,43 @@ function mantSavePersonal(){
   root.innerHTML = '<div class="app" id="staffApp"></div>';
   root.addEventListener('click', function(e){
     var t=e.target.closest('[data-a]'); if(!t || !root.contains(t) || t.disabled) return;
-    if(t.getAttribute('data-a')==='veil'){ if(e.target===t) act('close'); return; }
+    if(t.getAttribute('data-a')==='veil'){ if(e.target===t && !S.rep && !S.light) act('close'); return; }
+    if(t.getAttribute('data-a')==='lbbg'){ if(e.target===t || e.target.classList.contains('pd-lb-img')) act('lbx'); return; }
     act(t.getAttribute('data-a'), t.getAttribute('data-v'));
   });
-  root.addEventListener('input', function(e){ if(e.target.id==='pfNota' && S.sheet) S.sheet.nota=e.target.value; });
+  root.addEventListener('input', function(e){
+    var id=e.target.id;
+    if(id==='pfNota' && S.sheet) S.sheet.nota=e.target.value;
+    if(!S.rep) return;
+    var r=S.rep;
+    if(id==='rpDepto'){ r.depto=e.target.value.trim(); if(!r.pisoTouched){ var dg=e.target.value.replace(/\D/g,''); var p=dg.length>=3?dg.slice(0,-2):''; r.piso=p; var pe=$('rpPiso'); if(pe) pe.value=p; } }
+    else if(id==='rpPiso'){ r.piso=e.target.value; r.pisoTouched=true; }
+    else if(id==='rpBodega') r.bodega=e.target.value.trim();
+    else if(id==='rpZonaTxt') r.zonaTxt=e.target.value;
+    else if(id==='rpCatTxt') r.catTxt=e.target.value;
+    else if(id==='rpDetalle') r.detalle=e.target.value;
+  });
   root.addEventListener('keydown', function(e){ if(e.key==='Enter' && e.target.id==='uCode') doLogin(); });
+  document.addEventListener('keydown', function(e){
+    if(!S.light) return;
+    if(e.key==='Escape') act('lbx'); else if(e.key==='ArrowRight') act('lbn'); else if(e.key==='ArrowLeft') act('lbp');
+  });
+  var tx=null;
+  root.addEventListener('touchstart', function(e){ tx=(S.light && e.touches.length===1)?e.touches[0].clientX:null; }, {passive:true});
+  root.addEventListener('touchend', function(e){ if(tx==null||!S.light) return; var dx=e.changedTouches[0].clientX-tx; tx=null; if(Math.abs(dx)>60) act(dx<0?'lbn':'lbp'); }, {passive:true});
   root.addEventListener('change', function(e){
+    if(e.target.id==='rpUrg' && S.rep){ S.rep.urgente=e.target.checked; return; }
+    if((e.target.id==='rpFile' || e.target.id==='rpFile2') && S.rep){
+      var pf=e.target.files && e.target.files[0]; if(!pf) return; repSync();
+      compress(pf, function(url){ if(S.rep){ S.rep.photo=url; S.rep.err=''; S.keep=true; render(); } });
+      return;
+    }
     if(e.target.id!=='pfFile') return;
     var f=e.target.files && e.target.files[0]; if(!f) return; saveNota();
     compress(f, function(url){ S.sheet.photo=url; S.keep=true; render(); });
   });
-  window.addEventListener('online', function(){ if(S.code){ S.online=true; load(true); } });
+  window.addEventListener('online', function(){ if(S.code){ S.online=true; load(true); flush(); } });
+  window.addEventListener('mantinstall', function(){ if(!root.classList.contains('hidden') && !S.rep){ S.keep=true; render(); } });
   window.addEventListener('offline', function(){ if(S.code){ S.online=false; render(); } });
   document.addEventListener('visibilitychange', function(){ if(!document.hidden && S.code && !S.sheet && Date.now()-S.last>30000 && !root.classList.contains('hidden')) load(true); });
 
@@ -4233,6 +4728,7 @@ function mantSavePersonal(){
   function open(opts){
     opts=opts||{};
     var ls=$('loginScreen'), ap=$('app'), rs=$('roleScreen'); if(ls) ls.classList.add('hidden'); if(ap) ap.classList.add('hidden'); if(rs) rs.classList.add('hidden');
+    if(window.MantInstall) MantInstall.ensure();
     document.body.style.paddingBottom='0'; root.classList.remove('hidden');
     S.online = navigator.onLine!==false;
     var sess=lsGet(KEY_SESSION, null);
@@ -4241,6 +4737,7 @@ function mantSavePersonal(){
   }
   function shouldOpen(){
     if(/[?&]main=1/.test(location.search)) return false;
+    if(DED) return true;
     var sess=lsGet(KEY_SESSION,null);
     var mainSess=null; try{ mainSess=sessionStorage.getItem('mant_session_user') || localStorage.getItem('mant_remember'); }catch(e){}
     return !!(sess && sess.codigo && !mainSess);

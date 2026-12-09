@@ -850,23 +850,15 @@
 .as-det{margin-top:10px; font-size:.84rem}
 .as-det summary{cursor:pointer; font-weight:600; color:var(--text-dim)}
 /* v5.7 · ficha completa del encargado: fotos, historial y zoom */
-#staffRoot .pf-fc-t{display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+#staffRoot .pf-fc-t{overflow-wrap:anywhere; white-space:pre-wrap}
 #staffRoot .pd-cam{font-size:.8rem; line-height:1}
 #staffRoot .pf-detalle{white-space:pre-wrap; overflow-wrap:anywhere}
 #staffRoot .pd-gal{display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:8px; margin:4px 0 6px}
 #staffRoot .pd-th{position:relative; display:block; padding:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--sel); aspect-ratio:1/1; cursor:zoom-in; font:inherit; color:inherit}
 #staffRoot .pd-th img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
 #staffRoot .pd-th span{position:absolute; left:0; right:0; bottom:0; padding:14px 7px 5px; font-size:.7rem; font-weight:700; color:#fff; text-align:left; background:linear-gradient(transparent,rgba(8,12,24,.78))}
-#staffRoot .pd-nota{background:color-mix(in srgb,var(--ochre) 13%,var(--card)); border:1px solid color-mix(in srgb,var(--ochre) 40%,transparent); border-radius:12px; padding:10px 12px; font-size:.88rem; margin:6px 0 4px; overflow-wrap:anywhere; white-space:pre-wrap}
 #staffRoot .pd-load,
 #staffRoot .pd-warn{font-size:.84rem; margin:12px 0 4px}
-#staffRoot .pd-tl{list-style:none; margin:4px 0 8px; padding:0 0 0 14px; border-left:2px solid var(--line)}
-#staffRoot .pd-tl li{position:relative; padding:0 0 12px 10px}
-#staffRoot .pd-tl li::before{content:''; position:absolute; left:-20px; top:4px; width:10px; height:10px; border-radius:50%; background:var(--ochre); border:2px solid var(--paper)}
-#staffRoot .pd-tl-h{font-size:.9rem}
-#staffRoot .pd-tl-m{font-size:.76rem; color:var(--soft)}
-#staffRoot .pd-tl-t{font-size:.86rem; margin-top:2px; overflow-wrap:anywhere}
-#staffRoot .pd-tl-n{font-size:.86rem; margin-top:2px; font-style:italic; overflow-wrap:anywhere}
 #staffRoot .pd-lb{position:absolute; inset:0; z-index:40; background:#05080f; display:flex; flex-direction:column; color:#fff}
 #staffRoot .pd-lb-top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px; font-size:.84rem; font-weight:600}
 #staffRoot .pd-lb-x{min-width:44px; min-height:44px; border:0; border-radius:50%; background:rgba(255,255,255,.14); color:#fff; font-size:1.1rem; cursor:pointer}
@@ -4410,13 +4402,6 @@ function mantSavePersonal(){
       return '<button class="pd-th" data-a="lb" data-v="'+i+'" aria-label="Ver foto: '+esc(x.etiqueta)+'"><img src="'+esc(x.url)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'"><span>'+esc(x.etiqueta)+'</span></button>';
     }).join('')+'</div>';
   }
-  function historial(hs){
-    if(!hs || !hs.length) return '';
-    return '<div class="pf-lab">Historial</div><ol class="pd-tl">'+hs.map(function(b){
-      var tr=b.de&&b.de!==b.a?esc(b.de)+' → '+esc(b.a):esc(b.a||b.de);
-      return '<li><div class="pd-tl-h"><b>'+tr+'</b>'+(b.foto?' <span class="pd-cam">📷</span>':'')+'</div><div class="pd-tl-m">'+esc(fdt(b.fecha))+(b.autor?' · '+esc(b.autor):'')+(b.area?' · → '+esc(b.area):'')+'</div>'+(b.motivo?'<div class="pd-tl-t">'+esc(b.motivo)+'</div>':'')+(b.nota?'<div class="pd-tl-n">“'+esc(b.nota)+'”</div>':'')+'</li>';
-    }).join('')+'</ol>';
-  }
   function sheetF(){
     var sh=S.sheet, base=findAny(sh.folio), det=sh.det, f=det&&det.item?Object.assign({}, base||{}, det.item):base;
     if(!f) return '<div class="pf-grab"></div><h2>Esa falla ya no está en tu pauta</h2><div class="pf-acts"><button class="pf-btn" data-a="close">Cerrar</button></div>';
@@ -4428,13 +4413,11 @@ function mantSavePersonal(){
       var por=f.por||'';
       h+='<dl class="pf-kv">'+kv('Ubicación',tch(torreOf(f))+' '+esc(ubic(f)))+kv('Estado',esc(f.estado))+kv('Área',esc(f.area||''))+
         kv('Detectada',esc(fdt(f.fecha)))+kv('Reportó',esc(por.replace(/^Aseo /,'Limpieza ')))+
-        (f.estado==='Resuelto'?kv('Resuelta',esc(fdt(f.fecha_res))):kv('Últ. cambio',esc(fdt(f.fecha_act))))+'</dl>';
-      if(f.notas) h+='<div class="pd-nota"><b>Nota de Administración</b><br>'+esc(f.notas)+'</div>';
+        (f.estado==='Resuelto'?kv('Resuelta',esc(fdt(f.fecha_res))):'')+'</dl>';
       var fotos=fotosOf(sh);
       h+=galeria(fotos);
-      if(sh.load) h+='<div class="pf-muted pd-load">Cargando ficha completa…</div>';
-      else if(!det) h+='<div class="pd-warn">'+(sh.deterr?esc(sh.deterr):'No pude cargar el historial.')+' Muestro lo que hay guardado.</div>';
-      else h+=historial(det.historial);
+      if(sh.load) h+='<div class="pf-muted pd-load">Cargando fotos…</div>';
+      else if(!det) h+='<div class="pd-warn">'+(sh.deterr?esc(sh.deterr):'No pude cargar el detalle.')+' Muestro lo que hay guardado.</div>';
       h+='<div class="pf-acts">'+(pend?(f.estado!=='En proceso'?'<button class="pf-btn" data-a="empezar"'+(S.busy?' disabled':'')+'>Empezar</button>':'')+'<button class="pf-btn ok" data-a="resolver">Marcar resuelta</button>':'')+'</div><div class="pf-acts"><button class="pf-btn" data-a="close">Cerrar</button></div>';
     } else {
       h+='<dl class="pf-kv">'+kv('Ubicación',tch(torreOf(f))+' '+esc(ubic(f)))+kv('Estado',esc(f.estado))+'</dl>'+

@@ -26,9 +26,9 @@
   }
   function inApp(){ return /FBAN|FBAV|Instagram|Line\/|WhatsApp|; wv\)/i.test(navigator.userAgent || ''); }
   /* Ícono: engranaje ocre sobre azul de la marca. maskable = a sangre completa (el sistema lo recorta). */
-  function icon(size, maskable){
+  function icon(size, maskable, alt){
     var c = document.createElement('canvas'); c.width = c.height = size; var x = c.getContext('2d'); if(!x) return '';
-    var navy = '#1F2A44', ochre = '#C98A2C', s = size;
+    var navy = alt ? '#C98A2C' : '#1F2A44', ochre = alt ? '#1F2A44' : '#C98A2C', s = size;   // alt = app de Administración: colores invertidos
     x.fillStyle = navy;
     if(maskable){ x.fillRect(0, 0, s, s); }
     else { var r = s * .22; x.beginPath(); x.moveTo(r, 0); x.arcTo(s, 0, s, s, r); x.arcTo(s, s, 0, s, r); x.arcTo(0, s, 0, 0, r); x.arcTo(0, 0, s, 0, r); x.closePath(); x.fill(); }
@@ -49,6 +49,26 @@
     var el = document.querySelector('meta[name="' + name + '"]');
     if(!el){ el = document.createElement('meta'); el.name = name; document.head.appendChild(el); }
     el.content = content;
+  }
+  /* App principal (Administración y Volante): se instala desde la dirección normal, sin parámetros. */
+  function ensureMain(){
+    try{
+      var m = {
+        id: base(), name: 'Mantención y Fallas · Jardines de Vicuña Mackenna', short_name: 'Fallas JDVM', lang: 'es',
+        description: 'Panel de fallas y mantención de Administración y Volantes',
+        start_url: base(), scope: base(), display: 'standalone', orientation: 'portrait',
+        background_color: '#1F2A44', theme_color: '#1F2A44',
+        icons: [
+          { src: icon(192, false, true), sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: icon(512, false, true), sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: icon(512, true, true), sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+        ]
+      };
+      put('manifest', { href: URL.createObjectURL(new Blob([JSON.stringify(m)], { type: 'application/manifest+json' })) });
+      put('apple-touch-icon', { href: icon(180, true, true) });
+      meta('apple-mobile-web-app-capable', 'yes'); meta('mobile-web-app-capable', 'yes');
+      meta('apple-mobile-web-app-title', 'Fallas JDVM'); meta('apple-mobile-web-app-status-bar-style', 'black-translucent');
+    }catch(e){}
   }
   function ensure(){
     if(ready) return; ready = true;
@@ -78,8 +98,34 @@
     var d = deferred; deferred = null;
     try{ d.prompt(); return d.userChoice.then(function(c){ return c && c.outcome === 'accepted' ? 'ok' : 'no'; }); }catch(e){ return Promise.resolve('manual'); }
   }
-  if(DED) ensure();
-  window.MantInstall = { dedicated: DED, link: link, ensure: ensure, standalone: standalone, platform: platform, inApp: inApp, canPrompt: function(){ return !!deferred; }, prompt: prompt, icon: icon };
+  if(DED) ensure(); else ensureMain();
+  window.MantInstall = { dedicated: DED, link: link, mainLink: base, ensureMain: ensureMain, ensure: ensure, standalone: standalone, platform: platform, inApp: inApp, canPrompt: function(){ return !!deferred; }, prompt: prompt, icon: icon };
+
+  /* Hoja “Instalar la app” para Administración y Volante (usa el modal general de la app). */
+  window.mainInstallOpen = function(){
+    var I = window.MantInstall;
+    if(I.canPrompt()){ I.prompt().then(function(r){ if(r === 'manual') window.mainInstallOpen(); }); return; }
+    var pl = platform(), l = base();
+    var pasos = pl === 'ios'
+      ? ['Abre la app en <b>Safari</b> (si estás en WhatsApp u otra app, toca ⋯ y “Abrir en Safari”).','Toca <b>Compartir</b> (el cuadrado con la flecha hacia arriba).','Elige <b>“Añadir a pantalla de inicio”</b> y toca <b>Añadir</b>.']
+      : pl === 'android'
+      ? ['Abre la app en <b>Chrome</b> (si estás en WhatsApp u otra app, toca ⋮ y “Abrir en Chrome”).','Toca el menú <b>⋮</b> (arriba a la derecha).','Elige <b>“Instalar aplicación”</b> o <b>“Añadir a pantalla de inicio”</b> y confirma.']
+      : ['Abre la app en <b>Chrome</b> o <b>Edge</b>.','Toca el ícono de instalar en la barra de direcciones, o el menú ⋮ → <b>“Instalar Fallas JDVM…”</b>.','Confirma.'];
+    var h = '<h2>📲 Instalar la app</h2><div class="sub">Queda un ícono (ocre) en la pantalla de inicio y se abre a pantalla completa, como una app. Sirve para Administración y Volante: cada uno entra con su nombre y código.</div>' +
+      (inApp() ? '<div class="as-blk" style="border-color:#CF6A1F">Estás dentro de otra app (WhatsApp, Instagram…). Para instalar, abre el link en ' + (pl === 'ios' ? 'Safari' : 'Chrome') + '.</div>' : '') +
+      '<ol style="margin:0 0 10px;padding-left:22px;line-height:1.55;font-size:.95rem">' + pasos.map(function(x){ return '<li style="margin-bottom:6px">' + x + '</li>'; }).join('') + '</ol>' +
+      '<div class="as-m" style="margin-bottom:4px">Link de la app</div><div class="as-link" style="word-break:break-all">' + l.replace(/</g, '&lt;') + '</div>' +
+      '<div class="as-m" style="margin:10px 0 0">El encargado de mantención usa su propio link (📲 en 🛠️ Mantención), con ícono azul.</div>' +
+      '<div class="btn-row"><button class="btn btn-ghost" onclick="mainInstallCopy()">📋 Copiar link</button><button class="btn btn-primary" style="margin-top:0" onclick="closeModal()">Listo</button></div>';
+    if(typeof showModal === 'function') showModal(h);
+  };
+  window.mainInstallCopy = function(){
+    var l = base();
+    try{ navigator.clipboard.writeText(l).then(function(){ if(window.showToast) showToast('Link copiado'); }, function(){ if(window.showToast) showToast(l); }); }catch(e){ if(window.showToast) showToast(l); }
+  };
+  /* Muestra u oculta los botones “Instalar” (data-maininst) según si ya está instalada. */
+  function sync(){ var off = standalone(); [].forEach.call(document.querySelectorAll('[data-maininst]'), function(b){ b.style.display = off ? 'none' : ''; }); }
+  window.addEventListener('DOMContentLoaded', sync); window.addEventListener('load', sync); window.addEventListener('appinstalled', sync);
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -132,6 +178,7 @@
   .h-title{font-size:.98rem; font-weight:700;}
   .h-sub{font-size:.72rem; color:var(--text-dim); margin-top:1px;}
   .h-actions{display:flex; gap:6px;}
+  @media (max-width:420px){ .h-actions{gap:4px;} .h-actions .icon-btn{width:32px; height:32px; font-size:.92rem; border-radius:8px;} .h-top .h-title{font-size:1rem;} .h-top .h-sub{font-size:.74rem;} }
   .icon-btn{background:var(--panel-alt); border:1px solid var(--line); color:var(--text); width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:1rem; cursor:pointer;}
 
   .summary-row{display:flex; gap:6px; margin:10px 0 8px; overflow-x:auto;}
@@ -457,6 +504,7 @@
   /* cabecera */
   header.app-header{background:var(--ink); border-bottom:none; box-shadow:0 2px 12px rgba(31,42,68,.22); padding:12px 14px 0;}
   .h-title{font-size:1.15rem; color:#fff;}
+  @media (max-width:420px){ .h-title{font-size:1.02rem;} }
   .h-sub{color:#AEB5C4;}
   .icon-btn{background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.16); color:#fff;}
   .icon-btn:active{background:rgba(255,255,255,.2);}
@@ -937,6 +985,7 @@
     <div class="rl-lab">Encargado de mantención<small>Solo necesitas tu código personal de 4 dígitos</small></div>
     <button class="rl-card" onclick="chooseRole('Mantención')" style="--tint:#F4E1D6"><span class="rl-ico" aria-hidden="true">🛠️</span><span class="rl-t"><b>Encargado de mantención</b><span>Mi pauta de trabajos, por prioridad</span></span><span class="rl-go" aria-hidden="true">›</span></button>
     <p class="rl-foot">¿No tienes tu código? Pídeselo a Administración. Cada persona tiene el suyo.</p>
+    <p class="rl-foot" style="text-align:center" data-maininst><button class="linkbtn" onclick="mainInstallOpen()" style="font:inherit;color:inherit;text-decoration:underline;background:none;border:0;padding:6px;min-height:44px">📲 Instalar esta app en el celular</button></p>
   </div>
 </div>
 
@@ -962,6 +1011,7 @@
       <div><div class="h-title">Checklist de Mantención</div><div class="h-sub">Jardines de Vicuña Mackenna</div></div>
       <div class="h-actions">
         <button class="icon-btn" id="btnAyuda" onclick="openGuia()" title="Cómo usar la app">❓</button>
+        <button class="icon-btn" id="btnInstalar" data-maininst onclick="mainInstallOpen()" title="Instalar la app en el celular">📲</button>
         <button class="icon-btn" id="btnImportar" onclick="openImportar()" title="Importar reportes de Limpieza" style="display:none">📥</button>
         <button class="icon-btn" id="btnImprimir" onclick="selectInformes()" title="Informes">🖨️</button>
         <button class="icon-btn" onclick="manualSync()" title="Sincronizar"><span id="syncIcon">⟳</span></button>

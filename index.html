@@ -820,6 +820,10 @@
 #staffRoot .pf-acts .pf-btn{flex:1}
 #staffRoot .pr-queue{display:flex; gap:10px; align-items:center; justify-content:space-between; background:color-mix(in srgb,var(--warn) 14%,var(--card)); border:1px solid color-mix(in srgb,var(--warn) 45%,transparent); border-radius:12px; padding:10px 12px; margin-bottom:12px; font-size:.84rem}
 #staffRoot .pr-queue .pf-btn{flex:none}
+#staffRoot .pr-quick{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px}
+#staffRoot .pr-quick .pr-opt{padding:9px 4px; min-height:62px; font-size:.74rem}
+#staffRoot .pr-quick .pr-opt .ico{font-size:1.2rem}
+#staffRoot .pr-opt[disabled]{opacity:.5}
 #staffRoot .pr-prog{display:flex; gap:6px; margin:8px 0 14px}
 #staffRoot .pr-prog i{flex:1; height:4px; border-radius:2px; background:var(--line)}
 #staffRoot .pr-prog i.on{background:var(--ochre)}
@@ -4082,6 +4086,15 @@ function renderMantEquipo(){
      '<div class="as-link" id="mantLink">'+aEsc(lk)+'</div>'+
      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" style="margin-top:0" onclick="mantCopyLink()">📋 Copiar link</button><button class="btn btn-ghost btn-sm" onclick="mantShareWA()">💬 Enviar por WhatsApp</button><button class="btn btn-ghost btn-sm" onclick="window.open(MantInstall.link(),\'_blank\')">🔎 Probar</button></div>'+
      '<details class="as-det"><summary>¿Cómo se instala?</summary><p class="m" style="margin:8px 0 4px"><b>iPhone:</b> abrir el link en <b>Safari</b> → botón Compartir → “Añadir a pantalla de inicio”.</p><p class="m" style="margin:0 0 4px"><b>Android:</b> abrir el link en <b>Chrome</b> → menú ⋮ → “Instalar aplicación” (o “Añadir a pantalla de inicio”).</p><p class="m" style="margin:0">Si lo abre desde WhatsApp, que toque ⋮ y “Abrir en el navegador” antes de instalar.</p></details></div>';
+  var NV=m.novedades||[];
+  h+='<div class="as-card"><h3>📝 Avisos del encargado</h3><p class="m">Comentarios, rondas sin novedades y fallas cerradas “sin falla”. Los últimos '+NV.length+'.</p>';
+  if(!NV.length) h+='<p class="as-m">Todavía no hay avisos.</p>';
+  NV.slice(0,30).forEach(function(n){
+    h+='<div class="as-row" style="display:block"><div style="display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap"><span class="as-pill">'+aEsc(n.tipo)+'</span>'+(n.folio?'<span class="as-m mono">'+aEsc(n.folio)+'</span>':'')+'<span class="as-m" style="margin-left:auto">'+aEsc(String(n.fecha||'').slice(5,16).replace('-','/'))+'</span></div>'+
+      '<div style="font-size:.86rem;margin-top:4px;overflow-wrap:anywhere">'+(n.motivo?'<b>'+aEsc(n.motivo)+'</b>'+(n.texto?' · ':''):'')+aEsc(n.texto||'')+'</div>'+
+      '<div class="as-m" style="margin-top:2px">'+aEsc(n.encargado||'')+(n.lugar?' · '+aEsc(n.lugar):'')+(n.foto?' · <a href="'+aEsc(n.foto)+'" target="_blank" rel="noopener">📷 ver foto</a>':'')+'</div></div>';
+  });
+  h+='</div>';
   var nom=(MEQ.personal||[]).filter(function(p){return p.nombre;}).length;
   h+='<div class="as-card"><h3>Encargados y códigos</h3><p class="m">'+nom+' de 60 códigos tienen nombre. Un código sin nombre no puede entrar. Cada persona entra con su código de 4 dígitos (perfil “Encargado de mantención”).</p><button class="btn btn-primary" style="margin-top:0" onclick="mantOpenPersonal()">Asignar nombres y códigos</button></div>';
   h+='<div class="as-card"><h3>Regla automática</h3><p class="m">Le llegan las fallas derivadas a estas áreas. Las derivadas a <b>“Encargado de mantención”</b> le llegan siempre, sin importar el área. Una falla sin área derivada no le llega hasta que la derives o se la asignes a mano.</p><div class="chip-row">'+
@@ -4209,7 +4222,7 @@ function mantSavePersonal(){
   function torreOf(f){ var t=/^Torre ([A-D])$/.exec(f.torre||''); return t?t[1]:''; }
 
   /* ---------- estado ---------- */
-  var S = { screen:'login', code:'', user:'', err:'', busy:false, online:true, tab:'pend', data:null, loading:false, sheet:null, toast:'', keep:false, last:0, rep:null, focus:'', light:null };
+  var S = { screen:'login', code:'', user:'', err:'', busy:false, online:true, tab:'pend', data:null, loading:false, sheet:null, toast:'', keep:false, last:0, rep:null, nov:null, focus:'', light:null };
   var toastT=null, flushing=false;
   var DED = !!(window.MantInstall && MantInstall.dedicated);
 
@@ -4219,12 +4232,12 @@ function mantSavePersonal(){
   var ZONAS_EXTRA=['Estacionamiento','Jardines','Juegos infantiles','Quinchos','Basureros','Conserjería'];
   var ZONAS_DEF=['Salón de adultos','Salón de juegos','Salón de niños','Baños','Gimnasio','Lavandería','Piscina','Quincho','Conserjería'];
   var CATS_DEF=['FILTRACIONES','LUCES','PUERTAS','ELÉCTRICA','PINTURA','ASCENSOR','OTROS'];
-  var CAT_ICONS=[[/filtr|fuga|gotera/i,'💧'],[/monitor/i,'🖥️'],[/jard|pasto/i,'🌳'],[/juego/i,'🛝'],[/quincho/i,'🔥'],[/basurero/i,'🗑️'],[/bodega/i,'🧰'],[/luz|luces|ilumin/i,'💡'],[/el[eé]ctric|enchuf/i,'⚡'],[/puert/i,'🚪'],[/pintur/i,'🎨'],[/sucied|limpi|aseo/i,'🧹'],[/plaga|olor/i,'🐀'],[/manilla|cerradura/i,'🔧'],[/emerg|cartel/i,'🪧'],[/c[aá]mar/i,'📷'],[/ascens/i,'🛗'],[/piso|suelo|baldos/i,'🧱'],[/cielo|techo/i,'🏚️'],[/ventan|vidrio/i,'🪟'],[/timbre|citof/i,'🔔']];
+  var CAT_ICONS=[[/corte de luz|tablero/i,'🔌'],[/^gas$/i,'⚠️'],[/extintor|incendio|alarma|detector/i,'🧯'],[/bomba|desag|alcantar|canaleta|bajada/i,'🚰'],[/caldera|generador/i,'♨️'],[/port[oó]n|barrera/i,'🚧'],[/control de acceso|tag/i,'🪪'],[/ventilaci|extracci|shaft|ducto/i,'🌀'],[/piscin/i,'🏊'],[/gimnas|m[aá]quina/i,'🏋️'],[/riego/i,'🚿'],[/se[ñn]al[eé]tica/i,'🪧'],[/mobiliario/i,'🪑'],[/reja|cierre|grieta|fisura/i,'🧱'],[/baranda|pasamano/i,'🛟'],[/medidor/i,'⏱️'],[/filtr|fuga|gotera/i,'💧'],[/monitor/i,'🖥️'],[/jard|pasto/i,'🌳'],[/juego/i,'🛝'],[/quincho/i,'🔥'],[/basurero/i,'🗑️'],[/bodega/i,'🧰'],[/luz|luces|ilumin/i,'💡'],[/el[eé]ctric|enchuf/i,'⚡'],[/puert/i,'🚪'],[/pintur/i,'🎨'],[/sucied|limpi|aseo/i,'🧹'],[/plaga|olor/i,'🐀'],[/manilla|cerradura/i,'🔧'],[/emerg|cartel/i,'🪧'],[/c[aá]mar/i,'📷'],[/ascens/i,'🛗'],[/piso|suelo|baldos/i,'🧱'],[/cielo|techo/i,'🏚️'],[/ventan|vidrio/i,'🪟'],[/timbre|citof/i,'🔔']];
   var UBICS=[{k:'depto',ico:'🏠',t:'Departamento'},{k:'ascensor',ico:'🛗',t:'Ascensor'},{k:'acceso',ico:'🚪',t:'Acceso torre'},{k:'comun',ico:'🏊',t:'Área común'}];
   var ESTADO_LBL={'Nuevo':'Enviado · Administración la revisa','Pendiente':'Recibido','Derivado':'Derivado','En proceso':'En arreglo','Resuelto':'Resuelto ✓','Descartado':'Descartado','OK':'Cerrada'};
   function catIcon(c){ for(var i=0;i<CAT_ICONS.length;i++){ if(CAT_ICONS[i][0].test(c)) return CAT_ICONS[i][1]; } return '🔧'; }
   function catalogo(){ return (S.data && S.data.catalogo) || {}; }
-  function catList(all){ var c=catalogo(); var l=(c.categorias&&c.categorias.length)?c.categorias:CATS_DEF; if(all) return l; var t=(c.top&&c.top.length)?c.top:l.slice(0,6); return t; }
+  function catList(all){ var c=catalogo(); var l=(c.categorias&&c.categorias.length)?c.categorias:CATS_DEF; if(all) return l.slice().sort(function(a,b){ if(a==='OTROS') return 1; if(b==='OTROS') return -1; return a.localeCompare(b,'es'); }); var t=(c.top&&c.top.length)?c.top:l.slice(0,6); return t; }
   function zonaIcon(z){
     var t=String(z).toLowerCase();
     if(/subterr/.test(t)) return '⬇️'; if(/bodega/.test(t)) return '🧰'; if(/jard/.test(t)) return '🌳'; if(/juego/.test(t)&&!/sal/.test(t)) return '🛝'; if(/basurero/.test(t)) return '🗑️';
@@ -4242,7 +4255,7 @@ function mantSavePersonal(){
     return ZONAS_TORRE.concat(resto, ZONAS_EXTRA.filter(function(x){ return !have[nn(x)]; }));
   }
   function esZonaTorre(z){ return ZONAS_TORRE.indexOf(z)>-1; }
-  function newRep(){ return {step:0, ubic:'', torre:'', depto:'', piso:'', pisoTouched:false, zona:'', zonaOtra:false, zonaTxt:'', bodega:'', cat:'', catOtra:false, catTxt:'', catAll:false, detalle:'', urgente:false, photo:'', err:'', sending:false, done:null, cid:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}; }
+  function newRep(){ return {step:0, hecha:false, ubic:'', torre:'', depto:'', piso:'', pisoTouched:false, zona:'', zonaOtra:false, zonaTxt:'', bodega:'', cat:'', catOtra:false, catTxt:'', catAll:false, detalle:'', urgente:false, photo:'', err:'', sending:false, done:null, cid:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}; }
   function resolve(r){
     var torre, piso, origen;
     if(r.ubic==='depto'){ torre=r.torre; piso=parseInt(r.piso,10); origen='Depto '+r.depto; }
@@ -4272,7 +4285,10 @@ function mantSavePersonal(){
       }
     }
     if(step==='cat' && !(r.catOtra?r.catTxt.trim():r.cat)) return 'Elige el tipo de falla.';
-    if(step==='foto' && !r.detalle.trim() && !r.photo) return 'Agrega una foto o escribe un detalle.';
+    if(step==='foto'){
+      if(r.hecha){ if(r.detalle.trim().length<3) return 'Cuenta qué arreglaste.'; if(!r.photo) return 'La foto del trabajo terminado es obligatoria.'; }
+      else if(!r.detalle.trim() && !r.photo) return 'Agrega una foto o escribe un detalle.';
+    }
     return '';
   }
 
@@ -4283,18 +4299,22 @@ function mantSavePersonal(){
   function obAdd(it){ var q=obGet(); if(q.some(function(x){ return x.cid===it.cid; })) return true; q.push(it); return obSet(q); }
   function obDrop(cid){ obSet(obGet().filter(function(x){ return x.cid!==cid; })); }
   function postReport(it){
-    return post({action:'mantReportar', codigo:S.code, userAgent:navigator.userAgent, cid:it.cid, torre:it.torre, piso:it.piso, categoria:it.categoria, origen:it.origen, detalle:it.detalle, urgente:!!it.urgente, foto_base64:it.foto_base64||'', foto_mime:it.foto_mime||'image/jpeg'}, 60000);
+    return post({action:'mantReportar', codigo:S.code, userAgent:navigator.userAgent, cid:it.cid, torre:it.torre, piso:it.piso, categoria:it.categoria, origen:it.origen, detalle:it.detalle, urgente:!!it.urgente, hecha:!!it.hecha, foto_base64:it.foto_base64||'', foto_mime:it.foto_mime||'image/jpeg'}, 60000);
   }
+  function postNov(it){
+    return post({action:'mantNovedad', codigo:S.code, userAgent:navigator.userAgent, cid:it.cid, tipo:it.tipo, torre:it.torre||'', lugar:it.lugar||'', texto:it.texto||'', foto_base64:it.foto_base64||'', foto_mime:'image/jpeg'}, 60000);
+  }
+  function postOb(it){ return it.act==='mantNovedad' ? postNov(it) : postReport(it); }
   function flush(){
     if(flushing || !S.code || !obGet().length) return;
     flushing=true;
     (function next(){
       var it=obGet()[0];
       if(!it){ flushing=false; S.keep=true; load(true); return; }
-      postReport(it).then(function(res){
+      postOb(it).then(function(res){
         if(failAuth(res)){ flushing=false; return; }
         obDrop(it.cid);
-        if(res.success){ say((res.folio||'Reporte')+' enviado'); } else { say('Un reporte guardado no se pudo enviar: '+(res.error||'error')); }
+        if(res.success){ say(it.act==='mantNovedad'?'Aviso enviado':((res.folio||'Reporte')+' enviado')); } else { say('Un reporte guardado no se pudo enviar: '+(res.error||'error')); }
         next();
       }).catch(function(){ flushing=false; S.online=false; S.keep=true; render(); });
     })();
@@ -4368,8 +4388,9 @@ function mantSavePersonal(){
     var Pn=d.pendientes, H=d.hechas;
     var crit=Pn.filter(function(f){return f.prioridad==='critica';}).length, alta=Pn.filter(function(f){return f.prioridad==='alta';}).length, proc=Pn.filter(function(f){return f.estado==='En proceso';}).length;
     var Mi=d.mis||[], Q=obGet();
-    var h='<button class="pf-btn primary wide" data-a="rep" style="margin-bottom:12px">➕ Reportar una falla</button>'+
-      (Q.length?'<div class="pr-queue" role="status"><span>🕓 <b>'+Q.length+'</b> reporte'+(Q.length>1?'s':'')+' guardado'+(Q.length>1?'s':'')+' en este celular. Se envía'+(Q.length>1?'n':'')+' solo'+(Q.length>1?'s':'')+' cuando hay internet.</span><button class="pf-btn sm" data-a="sendbox">Enviar ahora</button></div>':'')+
+    var h='<button class="pf-btn primary wide" data-a="rep" style="margin-bottom:8px">➕ Reportar una falla</button>'+
+      '<div class="pr-quick"><button class="pr-opt sm" data-a="repHecha"><span class="ico">🔧</span>Ya lo arreglé</button><button class="pr-opt sm" data-a="nov" data-v="ronda"><span class="ico">✅</span>Ronda sin novedades</button><button class="pr-opt sm" data-a="nov" data-v="novedad"><span class="ico">📝</span>Novedad</button></div>'+
+      (Q.length?'<div class="pr-queue" role="status"><span>🕓 <b>'+Q.length+'</b> envío'+(Q.length>1?'s':'')+' guardado'+(Q.length>1?'s':'')+' en este celular. Se envía'+(Q.length>1?'n':'')+' solo'+(Q.length>1?'s':'')+' cuando hay internet.</span><button class="pf-btn sm" data-a="sendbox">Enviar ahora</button></div>':'')+
       '<div class="pf-seg" role="tablist"><button role="tab" data-a="tab" data-v="pend" aria-selected="'+(S.tab==='pend')+'">Pendientes ('+Pn.length+')</button><button role="tab" data-a="tab" data-v="hechas" aria-selected="'+(S.tab==='hechas')+'">Hechas ('+H.length+')</button><button role="tab" data-a="tab" data-v="mis" aria-selected="'+(S.tab==='mis')+'">Mis reportes ('+(Mi.length+Q.length)+')</button></div>';
     if(S.tab==='pend'){
       h+='<div class="pf-h">Mi pauta de hoy</div><div class="pf-muted" style="margin:-6px 0 10px">'+esc(fechaLbl(d.hoy))+'</div><div class="pf-counts"><div><b style="color:var(--p0)">'+crit+'</b><span>Críticas</span></div><div><b style="color:var(--p1)">'+alta+'</b><span>Altas</span></div><div><b>'+proc+'</b><span>En proceso</span></div></div>';
@@ -4377,18 +4398,26 @@ function mantSavePersonal(){
       Pn.forEach(function(f){ h+=fCard(f); });
     } else if(S.tab==='mis'){
       h+='<div class="pf-h">Mis reportes</div><div class="pf-muted" style="margin:-6px 0 10px">Las fallas que reportaste en los últimos 45 días y cómo van.</div>';
-      if(!Mi.length && !Q.length) h+='<div class="pf-card pf-muted">Todavía no has reportado ninguna falla. Toca “Reportar una falla” cuando encuentres una.</div>';
-      Q.forEach(function(q){ h+='<div class="pf-fc" style="--pc:var(--warn)"><div class="pf-fc-top"><span class="pr">Sin enviar</span><span class="ago">en este celular</span></div><div class="pf-fc-t">'+esc(q.categoria)+(q.detalle?' · '+esc(q.detalle):'')+'</div><div class="pf-fc-m"><span>'+esc(q.label||'')+'</span><span class="pf-pill warn" style="margin-left:auto">🕓 Se envía al volver el internet</span></div></div>'; });
+      var N=d.nov||[];
+      if(!Mi.length && !Q.length && !N.length) h+='<div class="pf-card pf-muted">Todavía no has reportado ninguna falla. Toca “Reportar una falla” cuando encuentres una.</div>';
+      Q.forEach(function(q){ h+='<div class="pf-fc" style="--pc:var(--warn)"><div class="pf-fc-top"><span class="pr">Sin enviar</span><span class="ago">en este celular</span></div><div class="pf-fc-t">'+(q.act==='mantNovedad'?esc(q.tipo)+(q.texto?' · '+esc(q.texto):''):esc(q.categoria)+(q.detalle?' · '+esc(q.detalle):''))+'</div><div class="pf-fc-m"><span>'+esc(q.label||'')+'</span><span class="pf-pill warn" style="margin-left:auto">🕓 Se envía al volver el internet</span></div></div>'; });
       Mi.forEach(function(f){
         var cerr=(f.estado==='Resuelto');
         h+='<button class="pf-fc" data-a="fopen" data-v="'+esc(f.folio)+'" style="--pc:'+(cerr?'var(--ok)':'var(--ochre)')+'"><div class="pf-fc-top"><span class="pr">'+(cerr?'Resuelta':'En curso')+'</span><span class="pf-mono">'+esc(f.folio)+'</span>'+(f.urgente?'<span class="pf-pill err">Urgente</span>':'')+'<span class="ago">'+ago(f.dias)+'</span></div><div class="pf-fc-t">'+esc(f.categoria)+(f.detalle?' · '+esc(f.detalle):'')+'</div><div class="pf-fc-m">'+tch(torreOf(f))+'<span>'+esc(ubic(f))+'</span>'+camTag(f)+'<span class="pf-pill '+(cerr?'ok':'')+'" style="margin-left:auto">'+esc(ESTADO_LBL[f.estado]||f.estado)+'</span></div></button>';
       });
+      if(N.length){ h+='<div class="pf-lab" style="margin-top:14px">Avisos de hoy</div>'; N.forEach(function(n){ h+=novCard(n); }); }
     } else {
       h+='<div class="pf-h">Hechas hoy</div>';
       if(!H.length) h+='<div class="pf-card pf-muted">Aún no has cerrado ninguna falla hoy.</div>';
       H.forEach(function(f){ h+='<button class="pf-fc" data-a="fopen" data-v="'+esc(f.folio)+'" style="--pc:var(--ok)"><div class="pf-fc-top"><span class="pr">Resuelta</span><span class="pf-mono">'+esc(f.folio)+'</span><span class="ago">'+esc(f.hora)+'</span></div><div class="pf-fc-t">'+esc(f.categoria)+(f.detalle?' · '+esc(f.detalle):'')+'</div><div class="pf-fc-m">'+tch(torreOf(f))+'<span>'+esc(ubic(f))+'</span><span class="pf-pill ok" style="margin-left:auto">'+ic('check')+' Con foto</span></div></button>'; });
     }
     return h+installLink();
+  }
+  function novCard(n){
+    var hr=String(n.fecha||'').slice(11,16);
+    return '<div class="pf-fc" style="--pc:var(--ochre)"><div class="pf-fc-top"><span class="pr">'+esc(n.tipo)+'</span>'+(n.folio?'<span class="pf-mono">'+esc(n.folio)+'</span>':'')+'<span class="ago">'+esc(hr)+'</span></div>'+
+      ((n.texto||n.motivo)?'<div class="pf-fc-t">'+(n.motivo?'<b>'+esc(n.motivo)+'</b>'+(n.texto?' · ':''):'')+esc(n.texto)+'</div>':'')+
+      '<div class="pf-fc-m">'+(n.lugar?'<span>'+esc(n.lugar)+'</span>':'')+(n.foto?'<span class="pd-cam" title="Con foto">📷</span>':'')+'</div></div>';
   }
   function installLink(){
     if(!window.MantInstall || MantInstall.standalone()) return '';
@@ -4418,7 +4447,14 @@ function mantSavePersonal(){
       h+=galeria(fotos);
       if(sh.load) h+='<div class="pf-muted pd-load">Cargando fotos…</div>';
       else if(!det) h+='<div class="pd-warn">'+(sh.deterr?esc(sh.deterr):'No pude cargar el detalle.')+' Muestro lo que hay guardado.</div>';
-      h+='<div class="pf-acts">'+(pend?(f.estado!=='En proceso'?'<button class="pf-btn" data-a="empezar"'+(S.busy?' disabled':'')+'>Empezar</button>':'')+'<button class="pf-btn ok" data-a="resolver">Marcar resuelta</button>':'')+'</div><div class="pf-acts"><button class="pf-btn" data-a="close">Cerrar</button></div>';
+      var puedeCom=pend || !!(det && det.item && det.item.puedeComentar);
+      h+='<div class="pf-acts">'+(pend?(f.estado!=='En proceso'?'<button class="pf-btn" data-a="empezar"'+(S.busy?' disabled':'')+'>Empezar</button>':'')+'<button class="pf-btn ok" data-a="resolver">Marcar resuelta</button>':'')+'</div>'+
+        (puedeCom?'<div class="pf-acts"><button class="pf-btn" data-a="comentar">💬 Comentar / avisar</button>'+(pend?'<button class="pf-btn" data-a="sinfalla">🔎 Sin falla</button>':'')+'</div>':'')+
+        '<div class="pf-acts"><button class="pf-btn" data-a="close">Cerrar</button></div>';
+    } else if(sh.mode==='com'){
+      h+=comForm(sh);
+    } else if(sh.mode==='sinf'){
+      h+=sinfForm(sh);
     } else {
       h+='<dl class="pf-kv">'+kv('Ubicación',tch(torreOf(f))+' '+esc(ubic(f)))+kv('Estado',esc(f.estado))+'</dl>'+
         '<div class="pf-lab">Foto de respaldo (obligatoria)</div>'+
@@ -4428,6 +4464,27 @@ function mantSavePersonal(){
         '<div class="pf-acts"><button class="pf-btn" data-a="volver">Volver</button><button class="pf-btn ok" data-a="confirmar"'+((sh.photo&&!S.busy)?'':' disabled')+'>'+(S.busy?'Enviando…':'Confirmar resuelta')+'</button></div>';
     }
     return h;
+  }
+  var MOTIVOS=['Falta repuesto o material','Necesita proveedor externo','No pude acceder','Necesito apoyo','Avance o recomendación'];
+  function fotoBox(photo, oblig){
+    return (photo?'<img class="pf-img got" src="'+photo+'" alt="Foto"><div class="pr-grid" style="margin-top:8px"><button class="pf-btn sm" data-a="cmfoto">'+ic('cam')+' Cambiar foto</button>'+(oblig?'':'<button class="pf-btn sm" data-a="cmquitar">Quitar</button>')+'</div>'
+      :'<div class="pr-grid"><button class="pr-opt" data-a="cmfoto"><span class="ico">📷</span>Tomar foto</button>'+(oblig?'':'<button class="pr-opt" data-a="cmgal"><span class="ico">🖼️</span>Elegir de galería</button>')+'</div>')+
+      '<input type="file" id="pfFile" accept="image/*" capture="environment" hidden><input type="file" id="pfFile2" accept="image/*" hidden>';
+  }
+  function comForm(sh){
+    return '<div class="pf-lab">Comentar o avisar a Administración</div><div class="pf-muted" style="margin:-4px 0 10px">Queda anotado en la falla y Administración lo ve. No cambia su estado.</div>'+
+      '<div class="pr-q2">¿Qué pasa? (opcional)</div><div class="pr-grid">'+MOTIVOS.map(function(m,i){ return '<button class="pr-opt sm" data-a="cmm" data-v="'+i+'" aria-pressed="'+(sh.motivo===m)+'">'+esc(m)+'</button>'; }).join('')+'</div>'+
+      '<label class="pf-field" style="margin-top:12px"><span>Comentario'+(sh.motivo?' (opcional)':'')+'</span><textarea id="cmTexto" maxlength="300" placeholder="Ej: Mañana vuelvo con la escalera larga">'+esc(sh.ctexto||'')+'</textarea></label>'+
+      '<div class="pr-q2">Foto (opcional)</div>'+fotoBox(sh.photo,false)+
+      (sh.err?'<div class="err" role="alert" style="margin-top:10px">'+esc(sh.err)+'</div>':'')+
+      '<div class="pf-acts"><button class="pf-btn" data-a="volver">Volver</button><button class="pf-btn primary" data-a="cmsend"'+(S.busy?' disabled':'')+'>'+(S.busy?'Enviando…':'Enviar a Administración')+'</button></div>';
+  }
+  function sinfForm(sh){
+    return '<div class="pf-lab">Sin falla: revisé y no hay problema</div><div class="pf-muted" style="margin:-4px 0 10px">La falla se cierra como “sin falla encontrada”. Cuenta qué revisaste y saca una foto del lugar como respaldo.</div>'+
+      '<label class="pf-field"><span>¿Qué revisaste?</span><textarea id="cmTexto" maxlength="300" placeholder="Ej: Revisé el cielo y el muro: seco, sin manchas">'+esc(sh.ctexto||'')+'</textarea></label>'+
+      '<div class="pr-q2">Foto del lugar (obligatoria)</div>'+fotoBox(sh.photo,true)+
+      (sh.err?'<div class="err" role="alert" style="margin-top:10px">'+esc(sh.err)+'</div>':'')+
+      '<div class="pf-acts"><button class="pf-btn" data-a="volver">Volver</button><button class="pf-btn ok" data-a="sfsend"'+((sh.photo&&!S.busy)?'':' disabled')+'>'+(S.busy?'Enviando…':'Cerrar sin falla')+'</button></div>';
   }
   function lightbox(){
     var L=S.light, fotos=S.sheet?fotosOf(S.sheet):[]; if(!L||!fotos.length) return '';
@@ -4480,34 +4537,87 @@ function mantSavePersonal(){
   }
   function repFoto(r){
     var x=resolve(r);
-    return '<div class="pr-q">Foto y detalle</div><div class="pf-muted" style="margin:-4px 0 10px">La foto ayuda a que llegue directo al problema. Basta con foto o detalle.</div>'+
-      (r.photo?'<img class="pf-img got" src="'+r.photo+'" alt="Foto de la falla"><div class="pr-grid" style="margin-top:8px"><button class="pf-btn sm" data-a="rpfoto">'+ic('cam')+' Cambiar foto</button><button class="pf-btn sm" data-a="rpquitar">Quitar</button></div>'
-        :'<div class="pr-grid"><button class="pr-opt" data-a="rpfoto"><span class="ico">📷</span>Tomar foto</button><button class="pr-opt" data-a="rpgaleria"><span class="ico">🖼️</span>Elegir de galería</button></div>')+
+    return '<div class="pr-q">'+(r.hecha?'Foto y qué arreglaste':'Foto y detalle')+'</div><div class="pf-muted" style="margin:-4px 0 10px">'+(r.hecha?'Saca la foto del trabajo terminado: queda como respaldo. La foto y la descripción son obligatorias.':'La foto ayuda a que llegue directo al problema. Basta con foto o detalle.')+'</div>'+
+      (r.photo?'<img class="pf-img got" src="'+r.photo+'" alt="Foto de la falla"><div class="pr-grid" style="margin-top:8px"><button class="pf-btn sm" data-a="rpfoto">'+ic('cam')+' Cambiar foto</button>'+(r.hecha?'':'<button class="pf-btn sm" data-a="rpquitar">Quitar</button>')+'</div>'
+        :'<div class="pr-grid"><button class="pr-opt" data-a="rpfoto"><span class="ico">📷</span>Tomar foto</button>'+(r.hecha?'':'<button class="pr-opt" data-a="rpgaleria"><span class="ico">🖼️</span>Elegir de galería</button>')+'</div>')+
       '<input type="file" id="rpFile" accept="image/*" capture="environment" hidden><input type="file" id="rpFile2" accept="image/*" hidden>'+
-      '<label class="pf-field" style="margin-top:12px"><span>Detalle</span><textarea id="rpDetalle" maxlength="500" placeholder="Ej: Gotea sobre la escalera, el piso queda mojado">'+esc(r.detalle)+'</textarea></label>'+
-      '<label class="pr-urg"><input type="checkbox" id="rpUrg"'+(r.urgente?' checked':'')+'><span>🚨 Es urgente <small>(no puede esperar)</small></span></label>'+
+      '<label class="pf-field" style="margin-top:12px"><span>'+(r.hecha?'¿Qué arreglaste?':'Detalle')+'</span><textarea id="rpDetalle" maxlength="500" placeholder="'+(r.hecha?'Ej: Cambié la ampolleta del pasillo del piso 7':'Ej: Gotea sobre la escalera, el piso queda mojado')+'">'+esc(r.detalle)+'</textarea></label>'+
+      (r.hecha?'':'<label class="pr-urg"><input type="checkbox" id="rpUrg"'+(r.urgente?' checked':'')+'><span>🚨 Es urgente <small>(no puede esperar)</small></span></label>')+
       '<div class="pr-sum"><div><b>Lugar:</b> '+esc(repLabel(r))+'</div><div><b>Tipo:</b> '+catIcon(x.cat)+' '+esc(x.cat)+'</div><div><b>Foto:</b> '+(r.photo?'sí ✓':'sin foto')+'</div></div>';
+  }
+  function newNov(tipo){ return {tipo:tipo, torre:'', zona:'', zonaOtra:false, zonaTxt:'', texto:'', photo:'', err:'', sending:false, cid:'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}; }
+  function novLugar(n){ return n.zonaOtra ? n.zonaTxt.trim() : n.zona; }
+  function sheetNov(){
+    var n=S.nov, ronda=n.tipo==='ronda', zs=zonas();
+    return '<div class="pf-grab"></div><h2>'+(ronda?'✅ Ronda sin novedades':'📝 Novedad para Administración')+'</h2><div class="pf-muted">'+(ronda?'Avisa que recorriste un lugar y está todo en orden.':'Un aviso, comentario o duda que no es una falla.')+'</div>'+
+      '<div class="pr-q2">Torre'+(ronda?'':' (opcional)')+'</div><div class="pr-grid three">'+['Torre A','Torre B','Torre C','Torre D','Común'].map(function(t){ return '<button class="pr-opt sm" data-a="nvp" data-v="torre:'+t+'" aria-pressed="'+(n.torre===t)+'">'+t.replace('Torre ','Torre ')+'</button>'; }).join('')+'</div>'+
+      '<div class="pr-q2">Lugar'+(ronda?'':' (opcional)')+'</div><div class="pr-grid">'+zs.map(function(z,i){ return '<button class="pr-opt sm" data-a="nvp" data-v="zona:'+i+'" aria-pressed="'+(!n.zonaOtra&&n.zona===z)+'"><span class="ico">'+zonaIcon(z)+'</span>'+esc(z)+'</button>'; }).join('')+
+        '<button class="pr-opt sm" data-a="nvp" data-v="zonaOtra:" aria-pressed="'+n.zonaOtra+'"><span class="ico">✏️</span>Otra…</button></div>'+
+      (n.zonaOtra?'<label class="pf-field" style="margin-top:10px"><span>¿Qué lugar?</span><input class="pr-in" id="nvZonaTxt" placeholder="Ej: Sala de bombas" value="'+esc(n.zonaTxt)+'"></label>':'')+
+      '<label class="pf-field" style="margin-top:12px"><span>'+(ronda?'Comentario (opcional)':'Novedad')+'</span><textarea id="nvTexto" maxlength="400" placeholder="'+(ronda?'Ej: Todo en orden, luces y puertas funcionando':'Ej: El portón hace ruido al cerrar')+'">'+esc(n.texto)+'</textarea></label>'+
+      '<div class="pr-q2">Foto (opcional)</div>'+
+      (n.photo?'<img class="pf-img got" src="'+n.photo+'" alt="Foto"><div class="pr-grid" style="margin-top:8px"><button class="pf-btn sm" data-a="nvfoto">'+ic('cam')+' Cambiar foto</button><button class="pf-btn sm" data-a="nvquitar">Quitar</button></div>'
+        :'<div class="pr-grid"><button class="pr-opt" data-a="nvfoto"><span class="ico">📷</span>Tomar foto</button><button class="pr-opt" data-a="nvgal"><span class="ico">🖼️</span>Elegir de galería</button></div>')+
+      '<input type="file" id="nvFile" accept="image/*" capture="environment" hidden><input type="file" id="nvFile2" accept="image/*" hidden>'+
+      (n.err?'<div class="err" role="alert" style="margin-top:10px">'+esc(n.err)+'</div>':'')+
+      '<div class="pf-acts"><button class="pf-btn" data-a="close"'+(n.sending?' disabled':'')+'>Cancelar</button><button class="pf-btn ok" data-a="nvsend"'+(n.sending?' disabled':'')+'>'+(n.sending?'Enviando…':(ronda?'✅ Registrar ronda':'Enviar aviso'))+'</button></div>';
+  }
+  function novSync(){ var n=S.nov; if(!n) return; var t=$('nvTexto'); if(t) n.texto=t.value; var z=$('nvZonaTxt'); if(z) n.zonaTxt=z.value; }
+  function novAct(a, v){
+    var n=S.nov; novSync(); n.err='';
+    if(a==='nvp'){
+      var i=v.indexOf(':'), k=v.slice(0,i), val=v.slice(i+1);
+      if(k==='torre') n.torre=(n.torre===val?'':val);
+      else if(k==='zona'){ var z=zonas()[parseInt(val,10)]||''; n.zona=(n.zona===z&&!n.zonaOtra)?'':z; n.zonaOtra=false; }
+      else if(k==='zonaOtra'){ n.zonaOtra=!n.zonaOtra; if(n.zonaOtra){ n.zona=''; S.focus='nvZonaTxt'; } }
+      S.keep=true; render(); return;
+    }
+    if(a==='nvfoto'){ var f=$('nvFile'); if(f) f.click(); return; }
+    if(a==='nvgal'){ var f2=$('nvFile2'); if(f2) f2.click(); return; }
+    if(a==='nvquitar'){ n.photo=''; S.keep=true; render(); return; }
+    if(a==='nvsend'){
+      if(n.sending) return;
+      var ronda=n.tipo==='ronda', lugar=novLugar(n);
+      if(ronda && !lugar){ n.err='Indica dónde hiciste la ronda.'; S.keep=true; render(); return; }
+      if(!ronda && n.texto.trim().length<3){ n.err='Escribe la novedad.'; S.keep=true; render(); return; }
+      var it={act:'mantNovedad', cid:n.cid, tipo:ronda?'Ronda sin novedades':'Novedad', torre:n.torre, lugar:lugar, texto:n.texto.trim(), foto_base64:n.photo?n.photo.split(',')[1]:''};
+      n.sending=true; S.keep=true; render();
+      postNov(it).then(function(res){
+        S.online=true; if(failAuth(res)) return;
+        n.sending=false;
+        if(res.success){ S.nov=null; S.tab='mis'; S.keep=true; say(ronda?'✅ Ronda registrada':'📝 Aviso enviado a Administración'); load(true); }
+        else { n.err=res.error||'No se pudo enviar.'; S.keep=true; render(); }
+      }).catch(function(){
+        S.online=false; n.sending=false;
+        it.label=[n.torre,lugar].filter(Boolean).join(' · ');
+        if(obAdd(it)){ S.nov=null; S.tab='mis'; S.keep=true; say('🕓 Guardado en este celular. Se envía solo cuando haya internet.'); }
+        else n.err='No hay internet y no pude guardarlo en el celular. Prueba sin foto o con señal.';
+        S.keep=true; render();
+      });
+      return;
+    }
   }
   var REP_STEPS=['ubic','cat','foto'];
   function sheetRep(){
     var r=S.rep;
     if(r.done){
       var d=r.done;
-      return '<div class="pf-grab"></div><div class="pr-done"><div class="pr-check">'+(d.queued?'🕓':'✓')+'</div><h2>'+(d.queued?'Guardada en este celular':'Falla reportada')+'</h2>'+(d.folio?'<div class="pr-folio">'+esc(d.folio)+'</div>':'')+
+      return '<div class="pf-grab"></div><div class="pr-done"><div class="pr-check">'+(d.queued?'🕓':'✓')+'</div><h2>'+(d.queued?'Guardada en este celular':(d.hecha?'Trabajo registrado':'Falla reportada'))+'</h2>'+(d.folio?'<div class="pr-folio">'+esc(d.folio)+'</div>':'')+
         '<p class="pf-muted" style="margin:6px 0 0">'+(d.urgente?'🚨 ':'')+esc(d.cat)+' · '+esc(d.label)+'</p>'+
-        '<p class="pf-muted" style="margin:6px 0 0">'+(d.queued?'No hay internet o no respondió el servidor: se enviará sola al volver la señal.':'Quedó en estado <b>Nuevo</b>. Administración la revisa y la deriva. La ves en “Mis reportes”.')+'</p></div>'+
-        '<div class="pf-acts" style="flex-direction:column"><button class="pf-btn primary" data-a="rpotra">➕ Otra falla en el mismo lugar</button><button class="pf-btn" data-a="rpnuevo">📍 Reportar en otro lugar</button><button class="pf-btn" data-a="close">Cerrar</button></div>';
+        '<p class="pf-muted" style="margin:6px 0 0">'+(d.queued?'No hay internet o no respondió el servidor: se enviará sola al volver la señal.':(d.hecha?'Quedó registrado como <b>resuelto</b>, con tu foto de respaldo. Lo ves en “Hechas hoy”.':'Quedó en estado <b>Nuevo</b>. Administración la revisa y la deriva. La ves en “Mis reportes”.'))+'</p></div>'+
+        '<div class="pf-acts" style="flex-direction:column"><button class="pf-btn primary" data-a="rpotra">'+(d.hecha?'🔧 Otro trabajo en el mismo lugar':'➕ Otra falla en el mismo lugar')+'</button><button class="pf-btn" data-a="rpnuevo">'+(d.hecha?'📍 Registrar en otro lugar':'📍 Reportar en otro lugar')+'</button><button class="pf-btn" data-a="close">Cerrar</button></div>';
     }
     var step=REP_STEPS[r.step], n=REP_STEPS.length;
     var body = step==='ubic'?repUbic(r) : step==='cat'?repCat(r) : repFoto(r);
     var last=r.step===n-1;
-    return '<div class="pf-grab"></div><h2>➕ Reportar una falla</h2><div class="pf-muted">Paso '+(r.step+1)+' de '+n+'</div><div class="pr-prog">'+REP_STEPS.map(function(_,i){ return '<i class="'+(i<=r.step?'on':'')+'"></i>'; }).join('')+'</div>'+body+
+    return '<div class="pf-grab"></div><h2>'+(r.hecha?'🔧 Ya lo arreglé':'➕ Reportar una falla')+'</h2><div class="pf-muted">Paso '+(r.step+1)+' de '+n+'</div><div class="pr-prog">'+REP_STEPS.map(function(_,i){ return '<i class="'+(i<=r.step?'on':'')+'"></i>'; }).join('')+'</div>'+body+
       (r.err?'<div class="err" role="alert" style="margin-top:10px">'+esc(r.err)+'</div>':'')+
       '<div class="pf-acts">'+(r.step===0?'<button class="pf-btn" data-a="close"'+(r.sending?' disabled':'')+'>Cancelar</button>':'<button class="pf-btn" data-a="rpback"'+(r.sending?' disabled':'')+'>‹ Atrás</button>')+
-      '<button class="pf-btn '+(last?'ok':'primary')+'" data-a="rpnext"'+(r.sending?' disabled':'')+'>'+(r.sending?'Enviando…':(last?'✅ Enviar reporte':'Siguiente ›'))+'</button></div>';
+      '<button class="pf-btn '+(last?'ok':'primary')+'" data-a="rpnext"'+(r.sending?' disabled':'')+'>'+(r.sending?'Enviando…':(last?(r.hecha?'✅ Registrar trabajo':'✅ Enviar reporte'):'Siguiente ›'))+'</button></div>';
   }
   function veil(){
     if(S.rep) return '<div class="pf-veil" data-a="veil"><div class="pf-sheet" role="dialog" aria-modal="true">'+sheetRep()+'</div></div>';
+    if(S.nov) return '<div class="pf-veil" data-a="veil"><div class="pf-sheet" role="dialog" aria-modal="true">'+sheetNov()+'</div></div>';
     if(S.sheet && S.sheet.mode==='install') return '<div class="pf-veil" data-a="veil"><div class="pf-sheet" role="dialog" aria-modal="true">'+sheetInstall()+'</div></div>';
     if(S.sheet) return '<div class="pf-veil" data-a="veil"><div class="pf-sheet" role="dialog" aria-modal="true">'+sheetF()+'</div></div>'+lightbox();
     return '';
@@ -4573,17 +4683,17 @@ function mantSavePersonal(){
   function repSend(){
     var r=S.rep; if(r.sending) return;
     var x=resolve(r);
-    var it={cid:r.cid, torre:x.torre, piso:x.piso, categoria:x.cat.trim(), origen:String(x.origen).trim(), detalle:r.detalle.trim(), urgente:!!r.urgente, foto_base64:r.photo?r.photo.split(',')[1]:'', foto_mime:'image/jpeg', label:repLabel(r)};
-    var done={label:it.label, cat:it.categoria, urgente:it.urgente};
+    var it={cid:r.cid, torre:x.torre, piso:x.piso, categoria:x.cat.trim(), origen:String(x.origen).trim(), detalle:r.detalle.trim(), urgente:!r.hecha&&!!r.urgente, hecha:!!r.hecha, foto_base64:r.photo?r.photo.split(',')[1]:'', foto_mime:'image/jpeg', label:repLabel(r)};
+    var done={label:it.label, cat:it.categoria, urgente:it.urgente, hecha:!!r.hecha};
     r.sending=true; S.keep=true; render();
     postReport(it).then(function(res){
       S.online=true;
       if(failAuth(res)) return;
-      if(res.success){ r.sending=false; done.folio=res.folio; r.done=done; S.tab='mis'; S.keep=true; render(); load(true); }
+      if(res.success){ r.sending=false; done.folio=res.folio; r.done=done; S.tab=r.hecha?'hechas':'mis'; S.keep=true; render(); load(true); }
       else { r.sending=false; r.err=res.error||'No se pudo enviar el reporte.'; S.keep=true; render(); }
     }).catch(function(){
       S.online=false; r.sending=false;
-      var rec={cid:it.cid, torre:it.torre, piso:it.piso, categoria:it.categoria, origen:it.origen, detalle:it.detalle, urgente:it.urgente, foto_base64:it.foto_base64, foto_mime:it.foto_mime, label:it.label};
+      var rec={cid:it.cid, torre:it.torre, piso:it.piso, categoria:it.categoria, origen:it.origen, detalle:it.detalle, urgente:it.urgente, hecha:it.hecha, foto_base64:it.foto_base64, foto_mime:it.foto_mime, label:it.label};
       if(obAdd(rec)){ done.queued=true; r.done=done; S.tab='mis'; }
       else { r.err='No hay internet y no pude guardar el reporte en el celular. Prueba con otra foto o con señal.'; }
       S.keep=true; render();
@@ -4626,6 +4736,7 @@ function mantSavePersonal(){
       S.sheet.load=false; S.sheet.deterr='Sin internet.'; S.keep=true; render();
     });
   }
+  function cmSync(){ var t=$('cmTexto'); if(t && S.sheet) S.sheet.ctexto=t.value; }
   function saveNota(){ var n=$('pfNota'); if(n && S.sheet) S.sheet.nota=n.value; }
   function act(a, v){
     if(a==='roles'){ toChooser(); return; }
@@ -4633,7 +4744,7 @@ function mantSavePersonal(){
     if(a==='salir'){ toChooser(); return; }
     if(a==='refresh'){ load(false); return; }
     if(a==='tab'){ S.tab=v; render(); return; }
-    if(a==='close'){ if(S.rep && S.rep.sending) return; S.sheet=null; S.rep=null; S.light=null; S.keep=true; render(); return; }
+    if(a==='close'){ if((S.rep && S.rep.sending) || (S.nov && S.nov.sending)) return; S.sheet=null; S.rep=null; S.nov=null; S.light=null; S.keep=true; render(); return; }
     if(a==='veil') return;
     if(a==='instalar'){
       if(window.MantInstall && MantInstall.canPrompt()){ MantInstall.prompt().then(function(r){ if(r==='manual'){ S.sheet={mode:'install'}; S.keep=true; render(); } }); return; }
@@ -4647,6 +4758,9 @@ function mantSavePersonal(){
     }
     if(a==='sendbox'){ if(!obGet().length) return; flush(); say('Enviando lo guardado…'); return; }
     if(a==='rep'){ S.rep=newRep(); S.sheet=null; S.keep=true; render(); return; }
+    if(a==='repHecha'){ S.rep=newRep(); S.rep.hecha=true; S.sheet=null; S.keep=true; render(); return; }
+    if(a==='nov'){ S.nov=newNov(v); S.sheet=null; S.rep=null; S.keep=true; render(); return; }
+    if(S.nov && /^nv/.test(a)){ novAct(a, v); return; }
     if(S.rep && /^rp/.test(a)){ repAct(a, v); return; }
     if(a==='fopen'){ S.sheet={folio:v, mode:'view', photo:'', nota:'', det:null, load:true, deterr:''}; S.light=null; render(); loadDet(v); return; }
     if(a==='lb'){ S.light={i:parseInt(v,10)||0}; S.keep=true; render(); return; }
@@ -4654,6 +4768,26 @@ function mantSavePersonal(){
     if(a==='lbp'||a==='lbn'){ var n=S.sheet?fotosOf(S.sheet).length:0; if(S.light&&n){ S.light.i=(S.light.i+(a==='lbn'?1:-1)+n)%n; S.keep=true; render(); } return; }
     if(a==='empezar'){ call({action:'mantEmpezar', folio:S.sheet.folio}, function(res){ var f=res.folio; S.sheet=null; say(f+' pasó a En proceso'); load(true); }); return; }
     if(a==='resolver'){ S.sheet.mode='resolve'; render(); return; }
+    if(a==='comentar'||a==='sinfalla'){ var sx=S.sheet; sx.mode=(a==='comentar'?'com':'sinf'); sx.ctexto=''; sx.motivo=''; sx.photo=''; sx.err=''; sx.cid='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); S.keep=true; render(); return; }
+    if(a==='cmm'){ cmSync(); S.sheet.motivo=(S.sheet.motivo===MOTIVOS[+v]?'':MOTIVOS[+v]); S.sheet.err=''; S.keep=true; render(); return; }
+    if(a==='cmfoto'){ cmSync(); var cf=$('pfFile'); if(cf) cf.click(); return; }
+    if(a==='cmgal'){ cmSync(); var cg=$('pfFile2'); if(cg) cg.click(); return; }
+    if(a==='cmquitar'){ cmSync(); S.sheet.photo=''; S.keep=true; render(); return; }
+    if(a==='cmsend'){
+      cmSync(); var sc=S.sheet; if(S.busy) return;
+      if(!sc.motivo && sc.ctexto.trim().length<3){ sc.err='Escribe el comentario o elige qué pasa.'; S.keep=true; render(); return; }
+      sc.err='';
+      call({action:'mantComentar', folio:sc.folio, texto:sc.ctexto.trim(), motivo:sc.motivo, cid:sc.cid, foto_base64:sc.photo?sc.photo.split(',')[1]:'', foto_mime:'image/jpeg'}, function(){ S.sheet=null; say('💬 Enviado a Administración'); load(true); });
+      return;
+    }
+    if(a==='sfsend'){
+      cmSync(); var sf=S.sheet; if(S.busy) return;
+      if(sf.ctexto.trim().length<3){ sf.err='Cuenta qué revisaste.'; S.keep=true; render(); return; }
+      if(!sf.photo){ sf.err='La foto del lugar es obligatoria.'; S.keep=true; render(); return; }
+      sf.err='';
+      call({action:'mantSinFalla', folio:sf.folio, texto:sf.ctexto.trim(), foto_base64:sf.photo.split(',')[1], foto_mime:'image/jpeg'}, function(){ S.sheet=null; say(sf.folio+' cerrada: sin falla'); load(true); });
+      return;
+    }
     if(a==='volver'){ saveNota(); S.sheet.mode='view'; S.keep=true; render(); return; }
     if(a==='foto'){ saveNota(); var fi=$('pfFile'); if(!fi){ S.sheet.mode='resolve'; render(); fi=$('pfFile'); } if(fi) fi.click(); return; }
     if(a==='confirmar'){
@@ -4667,13 +4801,15 @@ function mantSavePersonal(){
   root.innerHTML = '<div class="app" id="staffApp"></div>';
   root.addEventListener('click', function(e){
     var t=e.target.closest('[data-a]'); if(!t || !root.contains(t) || t.disabled) return;
-    if(t.getAttribute('data-a')==='veil'){ if(e.target===t && !S.rep && !S.light) act('close'); return; }
+    if(t.getAttribute('data-a')==='veil'){ if(e.target===t && !S.rep && !S.nov && !S.light && !(S.sheet && (S.sheet.mode==='com'||S.sheet.mode==='sinf'||S.sheet.mode==='resolve'))) act('close'); return; }
     if(t.getAttribute('data-a')==='lbbg'){ if(e.target===t || e.target.classList.contains('pd-lb-img')) act('lbx'); return; }
     act(t.getAttribute('data-a'), t.getAttribute('data-v'));
   });
   root.addEventListener('input', function(e){
     var id=e.target.id;
     if(id==='pfNota' && S.sheet) S.sheet.nota=e.target.value;
+    if(id==='cmTexto' && S.sheet) S.sheet.ctexto=e.target.value;
+    if(S.nov){ if(id==='nvTexto') S.nov.texto=e.target.value; else if(id==='nvZonaTxt') S.nov.zonaTxt=e.target.value; }
     if(!S.rep) return;
     var r=S.rep;
     if(id==='rpDepto'){ r.depto=e.target.value.trim(); if(!r.pisoTouched){ var dg=e.target.value.replace(/\D/g,''); var p=dg.length>=3?dg.slice(0,-2):''; r.piso=p; var pe=$('rpPiso'); if(pe) pe.value=p; } }
@@ -4698,9 +4834,14 @@ function mantSavePersonal(){
       compress(pf, function(url){ if(S.rep){ S.rep.photo=url; S.rep.err=''; S.keep=true; render(); } });
       return;
     }
-    if(e.target.id!=='pfFile') return;
-    var f=e.target.files && e.target.files[0]; if(!f) return; saveNota();
-    compress(f, function(url){ S.sheet.photo=url; S.keep=true; render(); });
+    if((e.target.id==='nvFile' || e.target.id==='nvFile2') && S.nov){
+      var nf=e.target.files && e.target.files[0]; if(!nf) return; novSync();
+      compress(nf, function(url){ if(S.nov){ S.nov.photo=url; S.nov.err=''; S.keep=true; render(); } });
+      return;
+    }
+    if(e.target.id!=='pfFile' && e.target.id!=='pfFile2') return;
+    var f=e.target.files && e.target.files[0]; if(!f || !S.sheet) return; saveNota(); cmSync();
+    compress(f, function(url){ if(S.sheet){ S.sheet.photo=url; S.sheet.err=''; S.keep=true; render(); } });
   });
   window.addEventListener('online', function(){ if(S.code){ S.online=true; load(true); flush(); } });
   window.addEventListener('mantinstall', function(){ if(!root.classList.contains('hidden') && !S.rep){ S.keep=true; render(); } });

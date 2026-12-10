@@ -178,7 +178,6 @@
   .h-title{font-size:.98rem; font-weight:700;}
   .h-sub{font-size:.72rem; color:var(--text-dim); margin-top:1px;}
   .h-actions{display:flex; gap:6px;}
-  @media (max-width:420px){ .h-actions{gap:4px;} .h-actions .icon-btn{width:32px; height:32px; font-size:.92rem; border-radius:8px;} .h-top .h-title{font-size:1rem;} .h-top .h-sub{font-size:.74rem;} }
   .icon-btn{background:var(--panel-alt); border:1px solid var(--line); color:var(--text); width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:1rem; cursor:pointer;}
 
   .summary-row{display:flex; gap:6px; margin:10px 0 8px; overflow-x:auto;}
@@ -388,6 +387,7 @@
   .sem-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px;}
   .sem-card{display:flex; align-items:center; gap:10px; background:linear-gradient(135deg,color-mix(in srgb,var(--sc) 16%,var(--panel)),var(--panel)); border:1px solid var(--sc); border-radius:14px; padding:11px 10px; cursor:pointer;}
   .sem-card.wide{grid-column:span 2;}
+  @media (max-width:640px){ .sem-grid{grid-template-columns:1fr} .sem-card.wide{grid-column:auto} .sem-name{font-size:1.02rem} }
   .sem-card:active{transform:scale(.98);}
   .sem-dot{font-size:1.9rem; line-height:1;}
   .sem-main{flex:1; min-width:0;}
@@ -504,7 +504,17 @@
   /* cabecera */
   header.app-header{background:var(--ink); border-bottom:none; box-shadow:0 2px 12px rgba(31,42,68,.22); padding:12px 14px 0;}
   .h-title{font-size:1.15rem; color:#fff;}
-  @media (max-width:420px){ .h-title{font-size:1.02rem;} }
+  html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+  @media (max-width:640px){
+    html{font-size:18px}
+    body{font-size:17px}
+    .h-top{flex-wrap:wrap; row-gap:10px}
+    .h-top>div:first-child{flex:1 1 100%}
+    .h-actions{flex:1 1 100%; justify-content:space-between; gap:6px}
+    .h-actions .icon-btn{flex:1 1 0; max-width:56px; width:auto; height:44px; font-size:1.15rem; border-radius:11px}
+    .tab{min-height:46px}
+    select,input,textarea{font-size:max(1rem,16px)}
+  }
   .h-sub{color:#AEB5C4;}
   .icon-btn{background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.16); color:#fff;}
   .icon-btn:active{background:rgba(255,255,255,.2);}
@@ -4953,6 +4963,87 @@ function mantSavePersonal(){
 .imp-res{font-size:.76rem;border-bottom:1px solid var(--line);padding:5px 0;word-break:break-word}
 .imp-res.error{color:#A93226}
 
+@media (max-width:640px){.hint{font-size:.74rem}
+.h-sub{font-size:.74rem}
+.pill{font-size:.74rem}
+.floor-tag{font-size:.74rem}
+.floor-count{font-size:.74rem}
+.folio-tag{font-size:.74rem}
+.stale-badge{font-size:.74rem}
+.badge{font-size:.74rem}
+.bit-date{font-size:.74rem}
+.section-label{font-size:.74rem}
+.tile-label{font-size:.74rem}
+.alert-card .a-hint{font-size:.74rem}
+.mod-card .m-meta{font-size:.74rem}
+.alert-head .a-count{font-size:.74rem}
+.wz-q2{font-size:.74rem}
+/* ===== Niveles y prioridad ===== */
+  .prio-chip{font-size:.74rem}
+.prio-sub{font-size:.74rem}
+.niv-k span{font-size:.74rem}
+.seg-sug{font-size:.74rem}
+.prio-tile .l{font-size:.74rem}
+.plan-win-sub{font-size:.74rem}
+.plan-table th{font-size:.74rem}
+.tw-pct span{font-size:.74rem}
+.fl-sub-title{font-size:.74rem}
+.fl-badge{font-size:.74rem}
+.fl-check{font-size:.74rem}
+.fl-legend{font-size:.74rem}
+.fl-sub{font-size:.74rem}
+.sem-state{font-size:.74rem}
+.sem-why{font-size:.74rem}
+.sem-meta span{font-size:.74rem}
+.sem-help{font-size:.74rem}
+.tw-light{font-size:.74rem}
+.fx-tile span{font-size:.74rem}
+.fx-pill i{font-size:.74rem}
+.fx-gh i{font-size:.74rem}
+.fx-torre{font-size:.74rem}
+.fx-sub{font-size:.74rem}
+.fx-est{font-size:.74rem}
+.fx-flag{font-size:.74rem}
+.fx-days span{font-size:.74rem}
+.dash-tiles.three .tile-label{font-size:.74rem}
+.sl-hint{font-size:.74rem}
+.dt-legend{font-size:.74rem}
+.inf-type .it-d{font-size:.74rem}
+.inf-seg button{font-size:.74rem}
+.inf-desc{font-size:.74rem}
+.inf-kpis span{font-size:.74rem}
+.fx-gh b{font-size:.74rem}
+.dh-stats span{font-size:.74rem}
+.stat-card .lbl{font-size:.74rem}
+.dg-hint{font-size:.74rem}
+#staffRoot .top small{font-size:.74rem}
+#staffRoot .proto{font-size:.74rem}
+#staffRoot .tw small{font-size:.74rem}
+#staffRoot .rep .tag{font-size:.74rem}
+#staffRoot .adm .tg{font-size:.74rem}
+#staffRoot .adm .pr{font-size:.74rem}
+#staffRoot .adm .fo{font-size:.74rem}
+#staffRoot .nav .abadge{font-size:.74rem}
+#staffRoot .soon{font-size:.74rem}
+#staffRoot .from{font-size:.74rem}
+#staffRoot .pf-pill{font-size:.74rem}
+#staffRoot .pf-nav button{font-size:.74rem}
+#staffRoot .pf-bdg{font-size:.74rem}
+#staffRoot .pf-counts span{font-size:.74rem}
+#staffRoot .pr-q2{font-size:.74rem}
+#staffRoot .pd-th span{font-size:.74rem}
+.as-sub{font-size:.74rem}
+.as-pill{font-size:.74rem}
+.as-lb{font-size:.74rem}
+.as-label small{font-size:.74rem}
+#roleScreen .rl-brand{font-size:.74rem}
+#roleScreen .rl-lab{font-size:.74rem}
+#loginScreen .rl-badge small{font-size:.74rem}
+/* ---------- vistas ---------- */
+  function vLogin(){font-size:.74rem}
+.imp-item .m{font-size:.74rem}
+.imp-tag{font-size:.74rem}
+.imp-sum span{font-size:.74rem}}
 </style>
 <script>
 /* ===== v5.4 · Importar reportes de Limpieza (Administración) ===== */

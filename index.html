@@ -922,6 +922,72 @@
 #staffRoot .pf-kv dd{margin:0; font-weight:600}
 #staffRoot .pf-acts{display:flex; gap:8px; margin-top:14px}
 #staffRoot .pf-acts .pf-btn{flex:1}
+/* v5.14 · contadores interactivos, hoja de fallas y planes para el encargado */
+.summary-row .pill-btn{font:inherit; font-size:.72rem; background:transparent; cursor:pointer; min-height:32px; transition:background .12s, border-color .12s, transform .1s}
+.summary-row .pill-btn:hover{background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.5)}
+.summary-row .pill-btn:active{transform:scale(.95)}
+.summary-row .pill-btn:focus-visible,
+.tile-btn:focus-visible,
+.ls-chip:focus-visible,
+.plx-tb:focus-visible,
+.plx-send:focus-visible{outline:2px solid var(--ochre,#C98A2C); outline-offset:2px}
+.tile-btn{font:inherit; color:inherit; cursor:pointer; position:relative; transition:transform .12s, box-shadow .12s, border-color .12s}
+.tile-btn:hover{border-color:var(--ochre,#C98A2C); box-shadow:0 6px 16px -10px rgba(31,42,68,.55)}
+.tile-btn:active{transform:scale(.97)}
+.tile-btn[disabled]{opacity:.55; cursor:default; box-shadow:none}
+.tile-go{font-size:.66rem; color:var(--text-dim); margin-top:3px}
+body.ls-open{overflow:hidden}
+.ls-bg{position:fixed; inset:0; z-index:40; background:rgba(31,42,68,.5); display:flex; align-items:flex-end; justify-content:center}
+.ls-panel{background:var(--panel); width:100%; max-width:640px; height:92vh; height:92dvh; border-radius:16px 16px 0 0; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 -8px 30px rgba(31,42,68,.25)}
+.ls-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:14px 16px 6px}
+.ls-head h2{margin:0; font-size:1.08rem; font-family:inherit}
+.ls-head p{margin:2px 0 0; font-size:.76rem; color:var(--text-dim)}
+.ls-x{flex:0 0 auto; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:var(--text); font-size:1rem; cursor:pointer}
+.ls-filters{padding:0 16px 6px}
+.ls-q{width:100%; box-sizing:border-box; font:inherit; font-size:16px; padding:9px 12px; border:1px solid var(--line); border-radius:10px; background:var(--panel); color:var(--text)}
+.ls-row{display:flex; gap:6px; overflow-x:auto; padding:7px 0 2px; flex-wrap:nowrap; scrollbar-width:none}
+.ls-row::-webkit-scrollbar{display:none}
+.ls-chip{flex:0 0 auto; font:inherit; font-size:.78rem; border:1px solid var(--line); background:var(--panel); color:var(--text); border-radius:99px; padding:6px 11px; min-height:34px; cursor:pointer; white-space:nowrap}
+.ls-chip b{margin-left:3px}
+.ls-chip.on{background:var(--ink,#1F2A44); color:#fff; border-color:transparent}
+.ls-list{flex:1; overflow-y:auto; padding:4px 12px 12px; -webkit-overflow-scrolling:touch}
+.ls-foot{display:flex; gap:8px; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:var(--panel)}
+.ls-foot .btn{flex:1; width:auto}
+@media (min-width:720px){.ls-bg{align-items:center}
+.ls-panel{height:86vh; border-radius:14px}
+ }
+.plx-env{display:inline-block; font-size:.66rem; font-weight:700; padding:1px 7px; border-radius:99px; background:#DCEFE7; color:#2F6B57; white-space:nowrap}
+.plx-sel2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.plx-prog{width:100%; margin-top:8px}
+.plx-filter{display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; background:#FFF6E0; border:1px solid #E6C77A; border-radius:12px; padding:10px 12px; margin:10px 0}
+.plx-ft{display:flex; flex-direction:column; font-size:.88rem}
+.plx-ft span{font-size:.74rem; color:var(--text-dim)}
+.plx-fb{display:flex; gap:6px; flex-wrap:wrap}
+.plx-hint{font-size:.74rem; color:var(--text-dim); margin:6px 0}
+.plx-table td,
+.plx-table th{vertical-align:middle}
+.plx-row{cursor:pointer}
+.plx-row:hover td{background:rgba(201,138,44,.09)}
+.plx-row.on td{background:rgba(201,138,44,.2); font-weight:600}
+.plx-tb{font:inherit; font-size:.72rem; border:1px solid var(--line); background:var(--panel); color:var(--text); border-radius:8px; padding:4px 8px; min-height:30px; cursor:pointer; margin:0 2px 2px 0}
+.plx-tb:hover{border-color:var(--ochre,#C98A2C)}
+.plx-send{font-size:1rem; border:1px solid var(--line); background:var(--panel); border-radius:8px; min-width:40px; min-height:36px; cursor:pointer}
+.plx-send:hover{border-color:var(--ochre,#C98A2C); background:#FFF6E0}
+.plx-warn{background:#FFF6E0; color:#7A5A12; border-radius:8px; padding:8px 10px; font-size:.8rem; margin:8px 0}
+.plx-quick{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px}
+.plx-pl{border-top:1px solid var(--line); padding:10px 0}
+.plx-pl.off{opacity:.55}
+.plx-pl-top{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.plx-pl-m{font-size:.74rem; color:var(--text-dim); margin-top:2px}
+.plx-pl-n{font-size:.8rem; margin-top:4px; overflow-wrap:anywhere}
+.plx-bar{height:8px; background:var(--panel-alt,#EDEDE6); border-radius:99px; margin:8px 0 4px; overflow:hidden}
+.plx-bar i{display:block; height:100%; background:#3F7D6B}
+.plx-pl-f{display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:.78rem}
+@media (max-width:420px){.plx-tiles .tile-btn{padding:10px 2px}
+.plx-sel2{gap:8px}
+ }
+#staffRoot .pf-plan{margin-top:8px; padding:6px 9px; border-radius:8px; background:rgba(201,138,44,.14); color:inherit; font-size:.8rem; text-align:left; overflow-wrap:anywhere}
+#staffRoot .pf-plan.hoy{background:rgba(201,138,44,.3)}
 /* v5.13 · bienvenida con Vicu (adaptada de la app de Limpieza) */
 #splash{display:none}
 #splash.on{display:flex; position:fixed; inset:0; z-index:10050; align-items:center; justify-content:center; cursor:pointer; overflow:hidden;
@@ -4459,6 +4525,292 @@ var Alarma=(function(){
   return { start:start, ack:ack, ver:ver, silenciar:silenciar, probar:probar, toggle:toggle, sonidoOn:sonidoOn, poll:poll };
 })();
 
+
+/* ================= v5.14 · CONTADORES Y TIPOS COMO BOTONES + PLANES PARA EL ENCARGADO ================= */
+var PLX = { planes:null, loadingPl:false, tried:false, cats:[], draft:null, sending:false, err:'' };
+function plxIsAdmin(){ return !!(CURRENT_USER && CURRENT_USER.rol==='Admin'); }
+function plxItemsNow(){ return plxIsAdmin() ? STATE.items : fugaItems().concat(deptoItems()); }
+function plxHoy(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function plxDM(iso){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso||'')); return m ? m[3]+'/'+m[2] : ''; }
+function plxEntry(i){
+  var prio=prioridadDe(i), now=new Date();
+  if(!prio) return { i:i, prio:null, obj:null, atraso:0, nueva:false };
+  var obj=fechaObjetivo(i, prio);
+  return { i:i, prio:prio, obj:obj, atraso: now>obj ? Math.max(1, Math.floor((now-obj)/86400000)) : 0, nueva:false };
+}
+
+/* ---- filtro por tipo de falla en el Plan (se suma al de torre) ---- */
+function planEntries(arg){
+  ensurePlanState();
+  var useCat = (arg!==true) && STATE.view==='plan' && !!STATE.plan.cat;
+  var last = planLast(); var lastSet = last ? new Set(last.folios) : null; var now = new Date();
+  return STATE.items
+    .filter(function(i){ return prioridadDe(i)!==null && (!STATE.plan.torre || i.Torre===STATE.plan.torre) && (!useCat || (i.Categoria||'OTROS')===STATE.plan.cat); })
+    .map(function(i){
+      var prio = prioridadDe(i), obj = fechaObjetivo(i, prio);
+      var atraso = now > obj ? Math.max(1, Math.floor((now-obj)/86400000)) : 0;
+      return { i:i, prio:prio, obj:obj, atraso:atraso, nueva: !!(lastSet && !lastSet.has(i.Folio)) };
+    });
+}
+function planMarcarVisto(){
+  localStorage.setItem('mant_plan_last', JSON.stringify({ fecha:new Date().toISOString(), folios: planEntries(true).map(function(e){ return e.i.Folio; }) }));
+  showToast('Plan guardado como referencia ✓'); renderPlan();
+}
+function plxSetCat(c){ ensurePlanState(); STATE.plan.cat = (STATE.plan.cat===c) ? '' : (c||''); renderPlan(); }
+function plxSetCatI(k){ plxSetCat(PLX.cats[k]); }
+function plxCatTorre(k, t){ ensurePlanState(); STATE.plan.cat = PLX.cats[k]; STATE.plan.torre = t; renderPlan(); }
+function plxSetTipoSel(v){ ensurePlanState(); STATE.plan.cat = v||''; renderPlan(); }
+
+/* ---- fila de falla (con marca si ya fue enviada al encargado) ---- */
+function plxEnvChip(i){
+  var asig = i.Asignado_Mant==='Sí' || !!(i.Plan_Fecha || i.Plan_Nota);
+  if(!asig) return '';
+  var f = plxDM(i.Plan_Fecha);
+  return ' <span class="plx-env">📤 Mantención'+(f?' · para el '+f:'')+'</span>';
+}
+function planRowHtml(e){
+  var i = e.i, est = i.Estado || 'Sin revisar', color = ESTADO_COLORS[est] || '#8A8A80';
+  var venc = !e.obj ? '' : (e.atraso
+    ? '<span class="stale-badge" style="color:#C1544B;font-weight:700">⚠ atrasada '+e.atraso+'d</span>'
+    : '<span class="stale-badge" style="color:var(--text-dim)">vence '+fmtDM(e.obj)+'</span>');
+  return '<div class="item-row" onclick="openItemModal(\''+i.Folio+'\')">'+
+    '<div class="dot" style="background:'+color+'"></div><div class="item-main">'+
+    '<div class="item-cat">'+(esUrgente(i)?'🚨 ':'')+aEsc(i.Categoria)+' <span class="folio-tag">'+aEsc(i.Folio)+'</span>'+(e.nueva?' <span class="prio-chip" style="--pc:#2F6FA8">🆕 nueva</span>':'')+plxEnvChip(i)+'</div>'+
+    '<div class="item-detalle">'+aEsc(planLugar(i))+(i.Detalle ? ' — '+aEsc(i.Detalle) : '')+'</div>'+
+    '<span class="stale-badge" style="color:'+color+'">'+aEsc(est)+'</span> '+venc+(i.Area_Derivacion ? ' <span class="stale-badge">→ '+aEsc(i.Area_Derivacion)+'</span>' : '')+
+    '</div><div class="chev">›</div></div>';
+}
+
+/* ---- contadores de arriba (Activos, OK, Resueltos…) como botones ---- */
+function renderSummary(){
+  var items = plxItemsNow();
+  var cnt = function(est){ return items.filter(function(i){ return i.Estado===est; }).length; };
+  var activos = items.filter(function(i){ return ACTIVE_STATES.includes(i.Estado); }).length;
+  var P = [['act','p-act','Activos',activos],['OK','p-ok','OK',cnt('OK')],['Resuelto','p-res','Resueltos',cnt('Resuelto')],['Descartado','','Descartados',cnt('Descartado')],['Sin revisar','','Sin revisar',cnt('Sin revisar')]];
+  document.getElementById('summaryRow').innerHTML = P.map(function(p){
+    return '<button type="button" class="pill pill-btn '+p[1]+'" onclick="Lista.est(\''+p[0]+'\')" aria-label="Ver las fallas: '+p[2]+' ('+p[3]+')">'+p[2]+' <b>'+p[3]+'</b></button>';
+  }).join('');
+}
+
+/* ---- hoja con la lista de fallas (la usan los contadores y los tipos) ---- */
+var Lista = (function(){
+  var L = null;
+  var ESTL = { act:'Fallas activas', OK:'Fallas OK', Resuelto:'Fallas resueltas', Descartado:'Fallas descartadas', 'Sin revisar':'Sin revisar' };
+  function filtered(skipT, skipC){
+    var q = (L.q||'').toLowerCase().trim();
+    return L.base.filter(function(e){
+      var i = e.i;
+      if(!skipT && L.torre && (i.Torre||'Común')!==L.torre) return false;
+      if(!skipC && L.cat && (i.Categoria||'OTROS')!==L.cat) return false;
+      if(q && (i.Folio+' '+(i.Categoria||'')+' '+planLugar(i)+' '+(i.Detalle||'')).toLowerCase().indexOf(q)===-1) return false;
+      return true;
+    }).sort(function(a,b){ return cmpPrioridad(a.i, b.i); });
+  }
+  function chip(label, on, n, fn){ return '<button type="button" class="ls-chip'+(on?' on':'')+'" onclick="'+fn+'" aria-pressed="'+(on?'true':'false')+'">'+label+' <b>'+n+'</b></button>'; }
+  function body(){
+    var list = filtered(false,false), show = list.slice(0, L.n);
+    var h = show.length ? '<div class="floor-card">'+show.map(planRowHtml).join('')+'</div>' : '<div class="empty-note">No hay fallas con estos filtros.</div>';
+    if(list.length > show.length) h += '<button type="button" class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="Lista.more()">Ver '+Math.min(60, list.length-show.length)+' más (quedan '+(list.length-show.length)+')</button>';
+    return { html:h, total:list.length };
+  }
+  function render(){
+    if(!L) return;
+    var root = document.getElementById('lsRoot');
+    if(!root){ root = document.createElement('div'); root.id='lsRoot'; root.className='ls-bg'; root.onclick=function(e){ if(e.target===root) Lista.close(); }; document.body.appendChild(root); document.body.classList.add('ls-open'); }
+    var byT = filtered(true,false), byC = filtered(false,true);
+    var torres = ['Torre A','Torre B','Torre C','Torre D','Común'];
+    var cats = {}; L.base.forEach(function(e){ var c=e.i.Categoria||'OTROS'; cats[c]=(cats[c]||0)+1; });
+    var catList = Object.keys(cats).sort(function(a,b){ return cats[b]-cats[a]; });
+    L.catList = catList;
+    var b = body();
+    var canSend = plxIsAdmin() && !!L.canSend;
+    root.innerHTML =
+      '<div class="ls-panel" role="dialog" aria-modal="true" aria-label="'+aEsc(L.title)+'">'+
+      '<div class="ls-head"><div><h2>'+aEsc(L.title)+'</h2><p id="lsSub">'+b.total+' falla'+(b.total===1?'':'s')+(L.sub?' · '+aEsc(L.sub):'')+'</p></div><button type="button" class="ls-x" onclick="Lista.close()" aria-label="Cerrar">✕</button></div>'+
+      '<div class="ls-filters"><input type="search" class="ls-q" id="lsQ" placeholder="Buscar por folio, lugar o detalle" value="'+aEsc(L.q)+'" oninput="Lista.q(this.value)" aria-label="Buscar">'+
+      '<div class="ls-row">'+chip('Todas', !L.torre, byT.length, 'Lista.t(\'\')')+torres.map(function(t){ return chip(t.replace('Torre ','T. '), L.torre===t, byT.filter(function(e){ return (e.i.Torre||'Común')===t; }).length, 'Lista.t(\''+t+'\')'); }).join('')+'</div>'+
+      '<div class="ls-row">'+chip('Todos los tipos', !L.cat, byC.length, 'Lista.c(-1)')+catList.map(function(c,k){ return chip(catIcon(c)+' '+aEsc(c), L.cat===c, byC.filter(function(e){ return (e.i.Categoria||'OTROS')===c; }).length, 'Lista.c('+k+')'); }).join('')+'</div></div>'+
+      '<div class="ls-list" id="lsList">'+b.html+'</div>'+
+      '<div class="ls-foot">'+(canSend ? '<button type="button" class="btn btn-primary" style="margin-top:0" id="lsSend" onclick="Lista.programar()"'+(b.total?'':' disabled')+'>📅 Programar para el encargado ('+b.total+')</button>' : '')+
+      '<button type="button" class="btn btn-ghost" style="margin-top:0" onclick="Lista.close()">Cerrar</button></div></div>';
+  }
+  function repaintList(){
+    var b = body(), l = document.getElementById('lsList'); if(l) l.innerHTML = b.html;
+    var s = document.getElementById('lsSub'); if(s) s.textContent = b.total+' falla'+(b.total===1?'':'s')+(L.sub?' · '+L.sub:'');
+    var btn = document.getElementById('lsSend'); if(btn){ btn.textContent = '📅 Programar para el encargado ('+b.total+')'; btn.disabled = !b.total; }
+  }
+  return {
+    open: function(cfg){ L = { title:cfg.title, sub:cfg.sub||'', src:cfg.src, base:cfg.src(), torre:cfg.torre||'', cat:cfg.cat||'', q:'', n:60, canSend:cfg.canSend!==false }; render(); var r=document.getElementById('lsRoot'); if(r){ var p=r.querySelector('.ls-list'); if(p) p.scrollTop=0; } },
+    est: function(k){
+      var f = (k==='act') ? function(i){ return ACTIVE_STATES.includes(i.Estado); } : function(i){ return i.Estado===k; };
+      Lista.open({ title: ESTL[k]||k, src:function(){ return plxItemsNow().filter(f).map(plxEntry); } });
+    },
+    close: function(){ L=null; var r=document.getElementById('lsRoot'); if(r) r.remove(); document.body.classList.remove('ls-open'); },
+    isOpen: function(){ return !!L; },
+    refresh: function(){ if(!L) return; try{ L.base = L.src(); }catch(e){} render(); },
+    t: function(v){ if(!L) return; L.torre=v; L.n=60; render(); },
+    c: function(k){ if(!L) return; L.cat = (k<0) ? '' : L.catList[k]; L.n=60; render(); },
+    q: function(v){ if(!L) return; L.q=v; L.n=60; repaintList(); },
+    more: function(){ if(!L) return; L.n+=60; repaintList(); },
+    programar: function(){ if(!L) return; var l=filtered(false,false).map(function(e){ return e.i; }); plxOpenEnviar(l, L.cat||''); }
+  };
+})();
+(function(){
+  var _cm = closeModal;
+  closeModal = function(){ _cm(); try{ if(Lista.isOpen()) Lista.refresh(); }catch(e){} };
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && Lista.isOpen() && !activeModalBg) Lista.close(); });
+})();
+
+/* ---- Plan de trabajo: contadores y tipos interactivos ---- */
+function plxTile(k){
+  var tit = { todas:'Fallas en el plan', criticas:'Fallas críticas', atrasadas:'Fallas atrasadas', nuevas:'Fallas nuevas en el plan' }[k];
+  var f = { todas:function(e){ return true; }, criticas:function(e){ return e.prio==='critica'; }, atrasadas:function(e){ return e.atraso>0; }, nuevas:function(e){ return e.nueva; } }[k];
+  ensurePlanState();
+  var sub = [STATE.plan.torre, STATE.plan.cat].filter(Boolean).join(' · ');
+  Lista.open({ title:tit, sub:sub, src:function(){ return planEntries().filter(f); } });
+}
+function plxProgramar(){ plxOpenEnviar(planEntries().map(function(e){ return e.i; }), STATE.plan.cat||''); }
+function plxProgramarCat(k){ var c=PLX.cats[k]; plxOpenEnviar(planEntries(true).filter(function(e){ return (e.i.Categoria||'OTROS')===c; }).map(function(e){ return e.i; }), c); }
+
+function renderPlan(){
+  ensurePlanState();
+  var main = document.getElementById('mainList');
+  var entries = planEntries(), all = planEntries(true);
+  var atrasadas = entries.filter(function(e){ return e.atraso; }).length;
+  var criticas = entries.filter(function(e){ return e.prio==='critica'; }).length;
+  var nuevas = entries.filter(function(e){ return e.nueva; }).length;
+  var last = planLast(), lastTxt = last ? new Date(last.fecha).toLocaleDateString('es-CL') : '', cerradas = planClosedSinceLast();
+  var cant = planCantidades(all); PLX.cats = cant.map(function(c){ return c[0]; });
+  var catSel = STATE.plan.cat || '';
+  var cantHtml = cant.length ? '<div class="plx-hint">Toca un tipo para filtrar todo el plan. Toca una torre para ver solo esa torre. 📅 lo programa para el encargado.</div><table class="plan-table plx-table"><tr><th>Tipo de falla</th><th>Total</th><th>Por torre</th><th></th></tr>'+
+    cant.map(function(c,k){ var v=c[1];
+      return '<tr class="plx-row'+(catSel===c[0]?' on':'')+'" onclick="plxSetCatI('+k+')" tabindex="0" onkeydown="if(event.key===\'Enter\')plxSetCatI('+k+')"><td>'+catIcon(c[0])+' '+aEsc(c[0])+'</td><td><b>'+v.total+'</b></td><td>'+
+        Object.keys(v.porTorre).map(function(t){ return '<button type="button" class="plx-tb" onclick="event.stopPropagation();plxCatTorre('+k+',\''+t+'\')" aria-label="'+aEsc(c[0])+' en '+t+': '+v.porTorre[t]+'">'+t.replace('Torre ','')+':'+v.porTorre[t]+'</button>'; }).join(' ')+
+        '</td><td>'+(plxIsAdmin()?'<button type="button" class="plx-send" onclick="event.stopPropagation();plxProgramarCat('+k+')" aria-label="Programar '+aEsc(c[0])+' para el encargado" title="Programar para el encargado">📅</button>':'')+'</td></tr>'; }).join('')+'</table>'
+    : '<div class="empty-note">Sin fallas en el plan.</div>';
+  var ventanas = '';
+  Object.keys(PRIORIDADES).forEach(function(k){
+    var P = PRIORIDADES[k], grp = entries.filter(function(e){ return e.prio===k; });
+    if(!grp.length) return;
+    var groups = {};
+    grp.forEach(function(e){ var key = planGroupKey(e); (groups[key] = groups[key] || []).push(e); });
+    var keys = Object.keys(groups).sort(function(a,b){
+      if(STATE.plan.group==='torre'){ var f = function(t){ var x = TORRES_ALL.indexOf(t); return x===-1?99:x; }; return f(a)-f(b); }
+      return a.localeCompare(b);
+    });
+    ventanas += '<div class="plan-win" style="--pc:'+P.color+'"><div class="plan-win-head"><span>'+P.ico+' '+PRIO_VENTANA[k]+'</span><span class="plan-win-sub">Prioridad '+P.label+' · plazo '+getPlazos()[k]+' día'+(getPlazos()[k]===1?'':'s')+' · '+grp.length+' falla'+(grp.length===1?'':'s')+'</span></div>'+
+      keys.map(function(key){ return '<div class="plan-grp">'+aEsc(key)+' <span>('+groups[key].length+')</span></div><div class="floor-card" style="margin-bottom:8px">'+groups[key].sort(planSort).map(planRowHtml).join('')+'</div>'; }).join('')+'</div>';
+  });
+  if(!ventanas) ventanas = '<div class="empty-note">No hay fallas activas con prioridad. ✅</div>';
+  var tile = function(k, n, lab, col){ return '<button type="button" class="tile tile-btn" onclick="plxTile(\''+k+'\')"'+(n?'':' disabled')+' aria-label="Ver '+lab.toLowerCase()+': '+n+'"><div class="tile-num"'+(col?' style="color:'+col+'"':'')+'>'+n+'</div><div class="tile-label">'+lab+'</div><div class="tile-go">'+(n?'Ver ›':'—')+'</div></button>'; };
+  var filtro = catSel ? '<div class="plx-filter"><div class="plx-ft"><b>🔎 Solo '+catIcon(catSel)+' '+aEsc(catSel)+'</b><span>'+entries.length+' falla'+(entries.length===1?'':'s')+(STATE.plan.torre?' · '+aEsc(STATE.plan.torre):'')+'</span></div><div class="plx-fb">'+
+      (plxIsAdmin()?'<button type="button" class="btn btn-primary btn-sm" style="margin-top:0" onclick="plxProgramar()"'+(entries.length?'':' disabled')+'>📅 Programar para el encargado</button>':'')+
+      '<button type="button" class="btn btn-ghost btn-sm" onclick="plxSetCat(\'\')">Quitar filtro</button></div></div>' : '';
+  main.innerHTML =
+    '<div class="home-greet">📅 Plan de trabajo</div>'+
+    '<div class="home-sub">Se actualiza solo con cada falla nueva o cerrada · '+new Date().toLocaleString('es-CL',{dateStyle:'short',timeStyle:'short'})+'</div>'+
+    '<div class="dash-tiles plx-tiles" style="grid-template-columns:repeat(4,1fr)">'+tile('todas',entries.length,'En plan','')+tile('criticas',criticas,'Críticas','#C1544B')+tile('atrasadas',atrasadas,'Atrasadas','#B7791F')+tile('nuevas',nuevas,'Nuevas','#2F6FA8')+'</div>'+
+    (last ? '<div class="plan-banner">🆕 <b>'+nuevas+'</b> nueva'+(nuevas===1?'':'s')+' y ✅ <b>'+cerradas+'</b> cerrada'+(cerradas===1?'':'s')+' desde el plan del '+lastTxt+'. <span onclick="planMarcarVisto()" style="text-decoration:underline;cursor:pointer">Marcar como visto</span></div>' : '')+
+    '<div class="dash-card"><div class="plx-sel2"><div class="field" style="margin-top:0"><label>Torre</label><select onchange="setPlanField(\'torre\', this.value)"><option value="">Todas</option>'+TORRES_ALL.map(function(t){ return '<option value="'+t+'" '+(STATE.plan.torre===t?'selected':'')+'>'+t+'</option>'; }).join('')+'</select></div>'+
+    '<div class="field" style="margin-top:0"><label>Tipo de falla</label><select onchange="plxSetTipoSel(this.value)" aria-label="Filtrar por tipo de falla"><option value="">Todos los tipos</option>'+cant.map(function(c){ return '<option value="'+aEsc(c[0])+'" '+(catSel===c[0]?'selected':'')+'>'+aEsc(c[0])+' ('+c[1].total+')</option>'; }).join('')+'</select></div></div>'+
+    '<div class="field"><label>Agrupar dentro de cada ventana por</label><div class="seg"><button class="'+(STATE.plan.group==='torre'?'on':'')+'" onclick="setPlanField(\'group\',\'torre\')">Torre y piso</button><button class="'+(STATE.plan.group==='area'?'on':'')+'" onclick="setPlanField(\'group\',\'area\')">Área responsable</button></div></div>'+
+    '<div class="btn-row"><button class="btn btn-primary" onclick="generarPdfPlan()">📄 PDF</button><button class="btn btn-primary" style="background:#3F7D6B" onclick="generarExcelPlan()">📥 Excel</button><button class="btn btn-ghost" onclick="openPlazosModal()">⚙ Plazos</button></div>'+
+    (plxIsAdmin()?'<button type="button" class="btn btn-ghost plx-prog" onclick="plxProgramar()"'+(entries.length?'':' disabled')+'>📅 Programar para el encargado ('+entries.length+')</button>':'')+'</div>'+
+    filtro+
+    '<details class="dash-card" open><summary style="cursor:pointer;font-weight:700;font-size:.88rem">📦 Qué hay que atender (cantidades)</summary>'+cantHtml+'</details>'+
+    (plxIsAdmin()?plxPlanesCard():'')+
+    ventanas;
+  if(plxIsAdmin()) plxLoadPlanes(false);
+}
+
+/* ---- planes enviados al encargado ---- */
+function plxPlanesCard(){
+  var P = PLX.planes;
+  var h = '<details class="dash-card" '+((P&&P.length)?'open':'')+'><summary style="cursor:pointer;font-weight:700;font-size:.88rem">📤 Enviados al encargado'+(P?' ('+P.filter(function(p){return !p.quitado;}).length+')':'')+'</summary>';
+  if(P===null) h += '<div class="plx-hint">'+(PLX.loadingPl?'Cargando…':(PLX.err?aEsc(PLX.err):'—'))+'</div>';
+  else if(!P.length) h += '<div class="plx-hint">Todavía no has enviado planes. Elige un tipo de falla (por ejemplo Luces) y toca 📅 Programar para el encargado.</div>';
+  else P.forEach(function(p,k){
+    var pct = p.total ? Math.round(p.hechas*100/p.total) : 0;
+    h += '<div class="plx-pl'+(p.quitado?' off':'')+'"><div class="plx-pl-top"><b>'+aEsc(p.titulo)+'</b>'+(p.quitado?'<span class="plx-env" style="background:#EEE;color:#666">quitado</span>':'')+'</div>'+
+      '<div class="plx-pl-m">'+(p.fecha?'Para el '+plxDM(p.fecha):'Sin fecha')+' · enviado '+aEsc(String(p.cuando||'').slice(5,10).split('-').reverse().join('/'))+(p.por?' por '+aEsc(p.por):'')+'</div>'+
+      (p.nota?'<div class="plx-pl-n">'+aEsc(p.nota)+'</div>':'')+
+      '<div class="plx-bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="plx-pl-f"><span>'+p.hechas+' de '+p.total+' hechas'+(p.abiertas?' · '+p.abiertas+' abiertas':' ✅')+'</span>'+((!p.quitado&&p.abiertas)?'<button type="button" class="btn btn-ghost btn-sm" onclick="plxQuitarAsk('+k+')">Quitar</button>':'')+'</div></div>';
+  });
+  return h+'</details>';
+}
+function plxLoadPlanes(force){
+  if(!(CURRENT_USER && CURRENT_USER.codigo)) return;
+  if(PLX.loadingPl || (PLX.tried && !force)) return;
+  PLX.tried = true; PLX.loadingPl = true;
+  adminReq({action:'mantPlanList'}).then(function(r){
+    PLX.loadingPl=false;
+    if(r.success){ PLX.planes=r.planes; PLX.err=''; } else { PLX.planes=null; PLX.err=r.error||'No se pudo cargar'; }
+    if(STATE.view==='plan') renderPlan();
+  }).catch(function(){ PLX.loadingPl=false; PLX.err='Sin conexión: no se pudieron cargar los planes enviados.'; if(STATE.view==='plan') renderPlan(); });
+}
+function plxQuitarAsk(k){
+  var p = PLX.planes && PLX.planes[k]; if(!p) return;
+  showModal('<h2>¿Quitar este plan?</h2><div class="sub"><b>'+aEsc(p.titulo)+'</b><br>Las '+p.abiertas+' fallas que siguen abiertas dejan de estar programadas. El encargado las verá solo si le corresponden por la regla de su área. Lo ya hecho no cambia.</div>'+
+    '<div class="btn-row"><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" style="margin-top:0" onclick="plxQuitar(\''+aEsc(p.id)+'\')">Sí, quitar</button></div>');
+}
+function plxQuitar(id){
+  adminReq({action:'mantPlanQuitar', plan_id:id}).then(function(r){
+    closeModal();
+    if(r.success){ showToast('Plan quitado ('+(r.quitadas||0)+' fallas)'); PLX.planes=null; try{ loadData(); }catch(e){} plxLoadPlanes(true); if(typeof MEQ!=='undefined' && MEQ.mant) mantLoad(); }
+    else showToast(r.error||'No se pudo quitar');
+  }).catch(function(){ closeModal(); showToast('Sin conexión: no se quitó'); });
+}
+
+/* ---- ventana para programar ---- */
+function plxOpenEnviar(items, tipo){
+  if(!plxIsAdmin()) return;
+  if(!items.length){ showToast('No hay fallas para programar'); return; }
+  ensurePlanState();
+  var porT = {}; items.forEach(function(i){ var t=(i.Torre||'Común').replace('Torre ',''); porT[t]=(porT[t]||0)+1; });
+  var ya = items.filter(function(i){ return i.Asignado_Mant==='Sí' || i.Plan_Fecha; }).length;
+  var tit = 'Plan '+(tipo||'general')+' · '+items.length+' falla'+(items.length===1?'':'s')+(STATE.plan.torre&&STATE.view==='plan'?' · '+STATE.plan.torre:'');
+  PLX.draft = { folios:items.map(function(i){ return i.Folio; }), tipo:tipo||'', porT:porT, ya:ya, titulo:tit, cid:'p'+Date.now()+Math.floor(Math.random()*1000) };
+  PLX.sending=false; PLX.err='';
+  plxDraftModal();
+}
+function plxDraftModal(){
+  var d = PLX.draft, n = d.folios.length, big = n>150;
+  var sinCodigo = !(CURRENT_USER && CURRENT_USER.codigo);
+  showModal('<h2>📅 Programar para el encargado</h2>'+
+    '<div class="sub"><b>'+n+'</b> falla'+(n===1?'':'s')+(d.tipo?' de <b>'+aEsc(d.tipo)+'</b>':'')+' · '+Object.keys(d.porT).map(function(t){ return 'T. '+aEsc(t)+': '+d.porT[t]; }).join(' · ')+'</div>'+
+    (d.ya?'<div class="plx-warn">'+d.ya+' de ellas ya están enviadas al encargado. Se actualizan con la fecha y nota nuevas.</div>':'')+
+    (big?'<div class="plx-warn" style="background:#FBE9E7;color:#8A2D24">Un plan puede tener hasta 150 fallas. Filtra por torre o por tipo y envía por partes.</div>':'')+
+    (sinCodigo?'<div class="plx-warn" style="background:#FBE9E7;color:#8A2D24">Para enviar, cierra la sesión y vuelve a entrar con tu código de Administración.</div>':'')+
+    '<div class="field"><label>Nombre del plan</label><input type="text" id="plxTit" maxlength="80" value="'+aEsc(d.titulo)+'"></div>'+
+    '<div class="field"><label>Para qué día (opcional)</label><input type="date" id="plxFec" min="'+plxHoy()+'"><div class="plx-quick"><button type="button" class="ls-chip" onclick="plxFecha(0)">Hoy</button><button type="button" class="ls-chip" onclick="plxFecha(1)">Mañana</button><button type="button" class="ls-chip" onclick="plxFecha(7)">En 1 semana</button><button type="button" class="ls-chip" onclick="plxFecha(-1)">Sin fecha</button></div></div>'+
+    '<div class="field"><label>Indicación para el encargado (opcional)</label><textarea id="plxNota" maxlength="300" rows="3" placeholder="Ej.: Llevar escalera y ampolletas LED. Empezar por la Torre D."></textarea></div>'+
+    '<div class="plx-hint" style="margin:0 0 8px">Le llegan a todos los encargados de mantención, en “Mi pauta de hoy”, con la fecha y tu indicación. Lo programado para hoy aparece primero. Queda anotado en el historial de cada falla.</div>'+
+    '<div class="btn-row"><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" id="plxGo" style="margin-top:0" onclick="plxEnviar()"'+((big||sinCodigo)?' disabled':'')+'>Enviar al encargado</button></div>');
+}
+function plxFecha(dias){
+  var i = document.getElementById('plxFec'); if(!i) return;
+  if(dias<0){ i.value=''; return; }
+  var d=new Date(); d.setDate(d.getDate()+dias);
+  i.value = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function plxEnviar(){
+  var d = PLX.draft; if(!d || PLX.sending) return;
+  var g = function(id){ var e=document.getElementById(id); return e ? e.value : ''; };
+  var fecha = g('plxFec');
+  if(fecha && fecha < plxHoy()){ showToast('La fecha no puede ser anterior a hoy'); return; }
+  PLX.sending = true; var b = document.getElementById('plxGo'); if(b){ b.disabled=true; b.textContent='Enviando…'; }
+  adminReq({ action:'mantPlanEnviar', folios:d.folios, titulo:g('plxTit'), tipo:d.tipo, fecha:fecha, nota:g('plxNota'), cid:d.cid }).then(function(r){
+    PLX.sending=false;
+    if(r.success){
+      PLX.draft=null; closeModal();
+      showToast('Enviado al encargado: '+(r.enviadas||0)+' falla'+((r.enviadas||0)===1?'':'s')+(r.omitidas?' ('+r.omitidas+' ya no estaban activas)':''));
+      PLX.planes=null; try{ loadData(); }catch(e){} if(STATE.view==='plan') plxLoadPlanes(true);
+      if(typeof MEQ!=='undefined' && MEQ.mant) mantLoad();
+    } else { showToast(r.error||'No se pudo enviar'); if(b){ b.disabled=false; b.textContent='Enviar al encargado'; } }
+  }).catch(function(){ PLX.sending=false; showToast('Sin conexión: no se envió. Intenta de nuevo.'); if(b){ b.disabled=false; b.textContent='Enviar al encargado'; } });
+}
+
 </script>
 <script>
 /* ================= ENCARGADO DE MANTENCIÓN · ingreso por código de 4 dígitos (v5.5) ================= */
@@ -4686,7 +5038,13 @@ var Alarma=(function(){
   function fCard(f){
     var pr=PRI[f.prioridad]||PRI.media;
     return '<button class="pf-fc" style="--pc:'+pr[1]+'" data-a="fopen" data-v="'+esc(f.folio)+'"><div class="pf-fc-top"><span class="pr">'+pr[0]+'</span><span class="pf-mono">'+esc(f.folio)+'</span>'+(f.urgente?'<span class="pf-pill err">Urgente</span>':'')+'<span class="ago">'+ago(f.dias)+'</span></div>'+
-      '<div class="pf-fc-t">'+esc(f.categoria)+(f.detalle?' · '+esc(f.detalle):'')+'</div><div class="pf-fc-m">'+tch(torreOf(f))+'<span>'+esc(ubic(f))+'</span>'+(f.area?'<span>· '+esc(f.area)+'</span>':'')+camTag(f)+'<span class="pf-pill '+(f.estado==='En proceso'?'warn':'')+'" style="margin-left:auto">'+esc(f.estado)+'</span></div></button>';
+      '<div class="pf-fc-t">'+esc(f.categoria)+(f.detalle?' · '+esc(f.detalle):'')+'</div><div class="pf-fc-m">'+tch(torreOf(f))+'<span>'+esc(ubic(f))+'</span>'+(f.area?'<span>· '+esc(f.area)+'</span>':'')+camTag(f)+'<span class="pf-pill '+(f.estado==='En proceso'?'warn':'')+'" style="margin-left:auto">'+esc(f.estado)+'</span></div>'+planTag(f)+'</button>';
+  }
+  function planDM(iso){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso||'')); return m?(m[3]+'/'+m[2]):''; }
+  function planTag(f){
+    if(!f.plan_fecha && !f.plan_nota) return '';
+    var hoy=(S.data&&S.data.hoy)||'', hoyP=!!(f.plan_fecha && hoy && f.plan_fecha<=hoy);
+    return '<div class="pf-plan'+(hoyP?' hoy':'')+'">📅 <b>'+(f.plan_fecha?(f.plan_fecha===hoy?'Plan para hoy':hoyP?'Plan atrasado · era para el '+planDM(f.plan_fecha):'Plan para el '+planDM(f.plan_fecha)):'Plan de Administración')+'</b>'+(f.plan_nota?' · '+esc(f.plan_nota):'')+'</div>';
   }
   function vPauta(){
     if(isVol()) return vVolante();
@@ -4749,6 +5107,7 @@ var Alarma=(function(){
     if(sh.mode==='view'){
       var por=f.por||'';
       h+='<dl class="pf-kv">'+kv('Ubicación',tch(torreOf(f))+' '+esc(ubic(f)))+kv('Estado',esc(f.estado))+kv('Área',esc(f.area||''))+
+        ((f.plan_fecha||f.plan_nota)?kv('Plan de trabajo',esc((f.plan_fecha?'para el '+planDM(f.plan_fecha):'')+(f.plan_fecha&&f.plan_nota?' · ':'')+(f.plan_nota||''))):'')+
         kv('Detectada',esc(fdt(f.fecha)))+kv('Reportó',esc(por.replace(/^Aseo /,'Limpieza ')))+
         (f.estado==='Resuelto'?kv('Resuelta',esc(fdt(f.fecha_res))):'')+'</dl>';
       var fotos=fotosOf(sh);

@@ -1563,11 +1563,19 @@ function mantDiasDe(str) {
   if (!m || !h) return 999;
   return Math.max(0, Math.round((new Date(+h[1], +h[2] - 1, +h[3]) - new Date(+m[1], +m[2] - 1, +m[3])) / 86400000));
 }
-function volOut(it) {
-  const o = mantOut(it);
-  o.macro = mantMacro(it);
+// Folios que el sistema marcó urgentes por sí solo (Bitácora: 'Auto-marcado urgente').
+function volAutoSet() {
+  const set = {};
+  sheetToObjects(sh(SH_BITACORA)).forEach(b => { if (cs(b.Motivo) === 'Auto-marcado urgente') set[cs(b.Folio)] = 1; });
+  return set;
+}
+function volOut(it, auto) {
+  // Si el "Urgente" lo puso el sistema (y nadie marcó urgencia inmediata), no cuenta para la prioridad.
+  const real = (auto && auto[cs(it.Folio)] && !/inmediata/i.test(cs(it.Urgencia))) ? Object.assign({}, it, { Urgente: '' }) : it;
+  const o = mantOut(real);
+  o.macro = mantMacro(real);
   o.grupo = volGrupo(it);
-  o.tipo = o.macro ? mantTipoAlarma(it) : '';
+  o.tipo = o.macro ? mantTipoAlarma(real) : '';
   o.fecha_res = cs(it.Fecha_Resolucion);
   return o;
 }
@@ -1581,6 +1589,7 @@ function volUltimos(folios) {
     const f = cs(b[i].Folio);
     if (!set[f] || out[f]) continue;
     if (!cs(b[i].Motivo) && !cs(b[i].Nota) && cs(b[i].Estado_Anterior) === cs(b[i].Estado_Nuevo)) continue;
+    if (cs(b[i].Autor) === 'Sistema') continue;   // avisos automáticos ("Sin gestión durante 2 horas") no son notas
     out[f] = { fecha: cs(b[i].Fecha_Hora), de: cs(b[i].Estado_Anterior), a: cs(b[i].Estado_Nuevo), motivo: cs(b[i].Motivo), nota: cs(b[i].Nota).slice(0, 160), autor: cs(b[i].Autor) };
   }
   return out;
@@ -1589,9 +1598,10 @@ function mantVolHome(body) {
   const a = staffAuth(body.codigo, [PERFIL_VOL]);
   if (!a.ok) return { success: false, error: a.error, tipo: a.tipo };
   const items = sheetToObjects(sh(SH_CHECKLIST)), hoy = hoyStr();
-  const activas = items.filter(it => MANT_ESTADOS_ACTIVOS.indexOf(cs(it.Estado)) > -1 && volEnLista(it)).map(volOut).sort(volCmp);
+  const auto = volAutoSet();
+  const activas = items.filter(it => MANT_ESTADOS_ACTIVOS.indexOf(cs(it.Estado)) > -1 && volEnLista(it)).map(it => volOut(it, auto)).sort(volCmp);
   const resueltas = items.filter(it => cs(it.Estado) === 'Resuelto' && volEnLista(it) && mantDiasDe(it.Fecha_Resolucion) <= 7)
-    .map(volOut).sort((x, y) => cs(y.fecha_res).localeCompare(cs(x.fecha_res))).slice(0, 40);
+    .map(it => volOut(it, auto)).sort((x, y) => cs(y.fecha_res).localeCompare(cs(x.fecha_res))).slice(0, 40);
   const mis = mantMisReportes(items, a, 'Volante');
   const fol = activas.map(f => f.folio).concat(resueltas.map(f => f.folio), mis.map(f => f.folio));
   const ult = volUltimos(fol);
@@ -1621,7 +1631,7 @@ function mantVolDetalle(body) {
     fecha: cs(b.Fecha_Hora), de: cs(b.Estado_Anterior), a: cs(b.Estado_Nuevo), motivo: cs(b.Motivo), nota: cs(b.Nota).replace(/[<>]/g, '').slice(0, 400),
     autor: cs(b.Autor), foto: cs(b.Foto_URL), cambio: cs(b.Estado_Anterior) !== cs(b.Estado_Nuevo)
   }));
-  const o = volOut(it);
+  const o = volOut(it, volAutoSet());
   o.detalle = cs(it.Detalle).replace(/[<>]/g, '').trim().slice(0, 1500);
   o.fecha = cs(it.Fecha_Deteccion);
   o.puedeComentar = MANT_ESTADOS_ACTIVOS.indexOf(cs(it.Estado)) > -1;

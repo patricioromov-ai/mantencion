@@ -4785,7 +4785,7 @@ var Alarma=(function(){
     var pr=PRI[f.prioridad]||PRI.media, lab=pr[0], col=pr[1], when=ago(f.dias);
     if(mode==='res'){ lab='Resuelta'; col='var(--ok)'; when=fdt(f.fecha_res); }
     if(mode==='mis'){ var c=(f.estado==='Resuelto'); lab=c?'Resuelta':'En curso'; col=c?'var(--ok)':'var(--ochre)'; }
-    var tipo=(mode==='act'&&f.tipo)?'<span class="pf-pill'+(/fuera de servicio/i.test(f.tipo)?' err':'')+'">'+esc(f.tipo)+'</span>':'';
+    var tipo=(mode==='act'&&f.tipo&&f.tipo!=='Falla mayor')?'<span class="pf-pill'+(/fuera de servicio/i.test(f.tipo)?' err':'')+'">'+esc(f.tipo)+'</span>':'';
     return '<button class="pf-fc" style="--pc:'+col+'" data-a="fopen" data-v="'+esc(f.folio)+'"><div class="pf-fc-top"><span class="pr">'+esc(lab)+'</span><span class="pf-mono">'+esc(f.folio)+'</span>'+tipo+(f.urgente&&mode!=='res'&&!/fuera de servicio/i.test(f.tipo||'')?'<span class="pf-pill err">Urgente</span>':'')+'<span class="ago">'+esc(when)+'</span></div>'+
       '<div class="pf-fc-t cl">'+esc(f.categoria)+(f.detalle?' · '+esc(f.detalle):'')+'</div><div class="pf-fc-m">'+tch(torreOf(f))+'<span>'+esc(ubic(f))+'</span>'+camTag(f)+'<span class="pf-pill '+(f.estado==='En proceso'?'warn':'')+'" style="margin-left:auto">'+esc(f.estado)+'</span></div>'+ultLine(f)+'</button>';
   }

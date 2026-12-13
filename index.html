@@ -880,6 +880,17 @@
 #staffRoot .pf-fc-top{flex-wrap:wrap; row-gap:4px}
 #staffRoot .pf-fc-t.cl{display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
 #staffRoot .vl-ult{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+/* v5.12 · filtros y orden del volante (compactos: una fila cada uno, se deslizan de lado) */
+#staffRoot .vf-box{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:2px 10px 10px; margin-bottom:8px}
+#staffRoot .vf-lab{font-size:.7rem; font-weight:800; color:var(--soft); text-transform:uppercase; letter-spacing:.05em; margin:8px 0 4px}
+#staffRoot .vf-row{display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:2px}
+#staffRoot .vf-row::-webkit-scrollbar{display:none}
+#staffRoot .vf-chip{flex:0 0 auto; min-height:38px; padding:0 10px; border-radius:20px; border:1.5px solid var(--line); background:var(--sel); color:var(--ink); font-weight:700; font-size:.82rem; font-family:inherit; cursor:pointer; white-space:nowrap}
+#staffRoot .vf-chip b{font-weight:800; opacity:.7; margin-left:2px}
+#staffRoot .vf-chip[aria-pressed="true"]{background:var(--btn); color:var(--btn-ink); border-color:var(--btn)}
+#staffRoot .vf-chip[data-z]{opacity:.5}
+#staffRoot .vf-cnt{font-size:.84rem; color:var(--soft); margin:2px 2px 10px}
+#staffRoot .vf-lnk{border:0; background:none; color:var(--ink); font-weight:800; text-decoration:underline; font-family:inherit; font-size:inherit; padding:6px 2px; cursor:pointer}
 #staffRoot .pr-queue{display:flex; gap:10px; align-items:center; justify-content:space-between; background:color-mix(in srgb,var(--warn) 14%,var(--card)); border:1px solid color-mix(in srgb,var(--warn) 45%,transparent); border-radius:12px; padding:10px 12px; margin-bottom:12px; font-size:.84rem}
 #staffRoot .pr-queue .pf-btn{flex:none}
 #staffRoot .pr-quick{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px}
@@ -4549,7 +4560,7 @@ var Alarma=(function(){
     });
   }
   function enter(codigo, nombre, perfil){
-    S.code=codigo; S.user=nombre; S.perfil=(perfil==='Volante'?'Volante':'Mantención'); S.err=''; S.tab='pend'; S.sheet=null; S.toast=''; save();
+    S.code=codigo; S.user=nombre; S.perfil=(perfil==='Volante'?'Volante':'Mantención'); S.err=''; S.tab='pend'; S.vf=null; S.sheet=null; S.toast=''; save();
     var c=lsGet(cacheKey(), null); S.data=(c && c.success) ? c : null;
     S.screen='pauta'; render(); load(false);
   }
@@ -4691,18 +4702,56 @@ var Alarma=(function(){
     return '<button class="pf-fc" style="--pc:'+col+'" data-a="fopen" data-v="'+esc(f.folio)+'"><div class="pf-fc-top"><span class="pr">'+esc(lab)+'</span><span class="pf-mono">'+esc(f.folio)+'</span>'+tipo+(f.urgente&&mode!=='res'&&!/fuera de servicio/i.test(f.tipo||'')?'<span class="pf-pill err">Urgente</span>':'')+'<span class="ago">'+esc(when)+'</span></div>'+
       '<div class="pf-fc-t cl">'+esc(f.categoria)+(f.detalle?' · '+esc(f.detalle):'')+'</div><div class="pf-fc-m">'+tch(torreOf(f))+'<span>'+esc(ubic(f))+'</span>'+camTag(f)+'<span class="pf-pill '+(f.estado==='En proceso'?'warn':'')+'" style="margin-left:auto">'+esc(f.estado)+'</span></div>'+ultLine(f)+'</button>';
   }
+  /* v5.12: filtros por botones (tipo, torre) y orden (urgencia / fecha) */
+  function vfState(){ return S.vf || (S.vf={tipo:'', torre:'', orden:'urg'}); }
+  function vgrupo(f){ return f.grupo || (/filtr|fuga|gotera/i.test(f.categoria||'')?'filtr':/ascens/i.test(f.categoria||'')?'asc':/piscina/i.test((f.categoria||'')+' '+(f.origen||''))?'piscina':'comun'); }
+  function vtorre(f){ return torreOf(f) || 'Común'; }
+  var VF_TIPOS=[['','Todas'],['filtr','💧 Filtraciones'],['asc','🛗 Ascensores'],['piscina','🏊 Piscina'],['comun','🏢 Espacios comunes']];
+  var VF_TORRES=[['','Todas'],['A','A'],['B','B'],['C','C'],['D','D'],['Común','Común']];
+  function vfKey(f, res){ return String((res?(f.fecha_res||f.fecha):f.fecha)||'')+' '+String(f.folio||''); }
+  function vfApply(list, res){
+    var v=vfState();
+    var out=list.filter(function(f){ return (!v.tipo||vgrupo(f)===v.tipo) && (!v.torre||vtorre(f)===v.torre); });
+    var o=v.orden; if(res && o==='urg') o='nuevas';
+    if(o==='nuevas') out.sort(function(a,b){ var x=vfKey(a,res), y=vfKey(b,res); return x<y?1:x>y?-1:0; });
+    else if(o==='viejas') out.sort(function(a,b){ var x=vfKey(a,res), y=vfKey(b,res); return x<y?-1:x>y?1:0; });
+    return out;
+  }
+  function vfChip(k, val, label, on, n){
+    return '<button class="vf-chip" data-a="vf" data-v="'+k+':'+esc(val)+'" aria-pressed="'+(on?'true':'false')+'"'+(n===0&&!on?' data-z="1"':'')+'>'+label+(n==null?'':' <b>'+n+'</b>')+'</button>';
+  }
+  function vFiltros(list, res){
+    var v=vfState(), h='<div class="vf-box">';
+    var porTorre=list.filter(function(f){ return !v.torre||vtorre(f)===v.torre; });
+    var porTipo=list.filter(function(f){ return !v.tipo||vgrupo(f)===v.tipo; });
+    h+='<div class="vf-lab">Tipo de falla</div><div class="vf-row">';
+    VF_TIPOS.forEach(function(t){ var n=porTorre.filter(function(f){ return !t[0]||vgrupo(f)===t[0]; }).length; h+=vfChip('tipo',t[0],t[1],v.tipo===t[0],n); });
+    h+='</div><div class="vf-lab">Torre</div><div class="vf-row">';
+    VF_TORRES.forEach(function(t){ var n=porTipo.filter(function(f){ return !t[0]||vtorre(f)===t[0]; }).length; h+=vfChip('torre',t[0],t[1],v.torre===t[0],n); });
+    h+='</div><div class="vf-lab">Ordenar por</div><div class="vf-row">';
+    var o=v.orden; if(res && o==='urg') o='nuevas';
+    if(!res) h+=vfChip('orden','urg','Urgencia',o==='urg');
+    h+=vfChip('orden','nuevas','Recientes',o==='nuevas')+vfChip('orden','viejas','Antiguas',o==='viejas')+'</div></div>';
+    return h;
+  }
   function vVolante(){
     var d=S.data;
     if(!d) return '<div class="pf-h">'+(S.loading?'Cargando…':'Sin datos')+'</div><div class="pf-muted">'+(S.loading?'Un momento.':'Conéctate a internet para ver las fallas.')+'</div>';
     var Pn=d.pendientes||[], H=d.hechas||[], Mi=d.mis||[], Q=obGet();
     var crit=Pn.filter(function(f){return f.prioridad==='critica';}).length, fil=Pn.filter(function(f){return /filtr/i.test(f.categoria);}).length, asc=Pn.filter(function(f){return /ascens/i.test(f.categoria);}).length;
-    var h='<div class="pr-quick"><button class="pr-opt sm" data-a="repV" data-v="filtr"><span class="ico">💧</span>Filtración</button><button class="pr-opt sm" data-a="repV" data-v="asc"><span class="ico">🛗</span>Ascensor</button><button class="pr-opt sm" data-a="repV" data-v="comun"><span class="ico">🏊</span>Espacio común</button></div>'+
+    var h='<button class="pf-btn primary wide" data-a="rep" style="margin-bottom:8px">➕ Reportar una falla</button>'+
+      '<div class="pr-quick"><button class="pr-opt sm" data-a="repV" data-v="filtr"><span class="ico">💧</span>Filtración</button><button class="pr-opt sm" data-a="repV" data-v="asc"><span class="ico">🛗</span>Ascensor</button><button class="pr-opt sm" data-a="repV" data-v="comun"><span class="ico">🏊</span>Espacio común</button></div>'+
       (Q.length?'<div class="pr-queue" role="status"><span>🕓 <b>'+Q.length+'</b> envío'+(Q.length>1?'s':'')+' guardado'+(Q.length>1?'s':'')+' en este celular. Se envía'+(Q.length>1?'n':'')+' solo'+(Q.length>1?'s':'')+' cuando hay internet.</span><button class="pf-btn sm" data-a="sendbox">Enviar ahora</button></div>':'')+
       '<div class="pf-seg" role="tablist"><button role="tab" data-a="tab" data-v="pend" aria-selected="'+(S.tab==='pend')+'">Activas ('+Pn.length+')</button><button role="tab" data-a="tab" data-v="hechas" aria-selected="'+(S.tab==='hechas')+'">Resueltas ('+H.length+')</button><button role="tab" data-a="tab" data-v="mis" aria-selected="'+(S.tab==='mis')+'">Mis reportes ('+(Mi.length+Q.length)+')</button></div>';
     if(S.tab==='pend'){
       h+='<div class="pf-h">Filtraciones y fallas mayores</div><div class="pf-muted" style="margin:-6px 0 10px">'+esc(fechaLbl(d.hoy))+' · lo más grave primero</div><div class="pf-counts"><div><b style="color:var(--p0)">'+crit+'</b><span>Críticas</span></div><div><b>'+fil+'</b><span>Filtraciones</span></div><div><b>'+asc+'</b><span>Ascensores</span></div></div>';
       if(!Pn.length) h+='<div class="pf-card">No hay filtraciones ni fallas mayores abiertas.</div>';
-      Pn.forEach(function(f){ h+=vCard(f,'act'); });
+      else {
+        var PnF=vfApply(Pn,false), vs=vfState(), act=!!(vs.tipo||vs.torre||vs.orden!=='urg');
+        h+=vFiltros(Pn,false)+'<div class="vf-cnt">Mostrando <b>'+PnF.length+'</b> de '+Pn.length+(act?' · <button class="vf-lnk" data-a="vf" data-v="reset">Quitar filtros</button>':'')+'</div>';
+        if(!PnF.length) h+='<div class="pf-card pf-muted">No hay fallas con esos filtros.</div>';
+        PnF.forEach(function(f){ h+=vCard(f,'act'); });
+      }
     } else if(S.tab==='mis'){
       h+='<div class="pf-h">Mis reportes</div><div class="pf-muted" style="margin:-6px 0 10px">Lo que reportaste en los últimos 45 días y cómo va.</div>';
       if(!Mi.length && !Q.length) h+='<div class="pf-card pf-muted">Todavía no has reportado nada. Usa los botones de arriba cuando encuentres una filtración, un problema en un ascensor o en un espacio común.</div>';
@@ -4711,7 +4760,12 @@ var Alarma=(function(){
     } else {
       h+='<div class="pf-h">Resueltas esta semana</div><div class="pf-muted" style="margin:-6px 0 10px">Los últimos 7 días.</div>';
       if(!H.length) h+='<div class="pf-card pf-muted">Aún no hay fallas resueltas esta semana.</div>';
-      H.forEach(function(f){ h+=vCard(f,'res'); });
+      else {
+        var HF=vfApply(H,true), vs2=vfState(), act2=!!(vs2.tipo||vs2.torre);
+        h+=vFiltros(H,true)+'<div class="vf-cnt">Mostrando <b>'+HF.length+'</b> de '+H.length+(act2?' · <button class="vf-lnk" data-a="vf" data-v="reset">Quitar filtros</button>':'')+'</div>';
+        if(!HF.length) h+='<div class="pf-card pf-muted">No hay fallas con esos filtros.</div>';
+        HF.forEach(function(f){ h+=vCard(f,'res'); });
+      }
     }
     return h+installLink();
   }
@@ -5026,6 +5080,7 @@ var Alarma=(function(){
     if(a==='salir'){ toChooser(); return; }
     if(a==='refresh'){ load(false); return; }
     if(a==='tab'){ S.tab=v; render(); return; }
+    if(a==='vf'){ var vs=vfState(); if(v==='reset'){ vs.tipo=''; vs.torre=''; vs.orden='urg'; } else { var kv=String(v).split(':'); var k=kv[0], val=kv.slice(1).join(':'); if(k==='orden') vs.orden=val; else if(k==='tipo'||k==='torre') vs[k]=(vs[k]===val?'':val); } S.keep=true; render(); return; }
     if(a==='close'){ if((S.rep && S.rep.sending) || (S.nov && S.nov.sending)) return; S.sheet=null; S.rep=null; S.nov=null; S.light=null; S.keep=true; render(); return; }
     if(a==='veil') return;
     if(a==='instalar'){

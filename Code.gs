@@ -1550,11 +1550,10 @@ function volGrupo(it) {
   if (/piscina/.test(c) || /piscina/.test(o)) return 'piscina';
   return 'comun';
 }
-// Lista del volante: filtraciones (donde sea), ascensores, piscina y cualquier falla en espacios comunes. Las fallas internas de un depto (luces, puertas…) no se muestran, salvo críticas.
+// Lista del volante: filtraciones (donde sea), ascensores, piscina y cualquier falla en espacios comunes. Las fallas internas de un depto (luces, puertas, gas…) no se muestran, ni siquiera las críticas (v5.13).
 function volEnLista(it) {
   const g = volGrupo(it);
   if (g !== 'comun') return true;
-  if (mantPrioridad(it) === 'critica') return true;
   return !/^depto/i.test(cs(it.Origen));   // espacio común sí; dentro de un departamento no
 }
 // Para abrir la ficha o dejar una nota: lo que está en su lista + lo que reportó cualquier volante.

@@ -977,6 +977,8 @@ function handleMant(action, body) {
     case 'mantAdminSave': return mantAdminSave(body);
     case 'mantAdminList': return mantAdminList(body);
     case 'mantPlanEnviar': return mantPlanEnviar(body);
+    case 'mantBatchEstado': return mantBatchEstado(body);
+    case 'mantBatchUrgente': return mantBatchUrgente(body);
     case 'mantPlanQuitar': return mantPlanQuitar(body);
     case 'mantPlanList': return mantPlanList(body);
     case 'mantAdminSavePersonal': return mantAdminSavePersonal(body);
@@ -1074,10 +1076,13 @@ function mantPrioridad(it) {
 const MANT_PRI_ORD = { critica: 0, alta: 1, media: 2, baja: 3 };
 
 function mantReglas() { return staffRows(SH_MANT_REGLAS).map(r => cs(r[0])).filter(Boolean); }
+// Urgente (marcada a mano o por el sistema) o de prioridad crítica: no le llega a nadie hasta que Administración la envíe.
+function mantEsUrgente(it) { return cs(it.Urgente) === 'Sí' || mantPrioridad(it) === 'critica'; }
 function mantVisible(it, reglas) {
   const m = cs(it.Asignado_Mant);
   if (m === 'No') return false;
   if (m === 'Sí') return true;
+  if (mantEsUrgente(it) && cs(it.Estado) !== 'En proceso') return false;   // sin enviar → solo Administración
   const area = cs(it.Area_Derivacion);
   if (area === DERIV_MANT) return true;
   return !!area && reglas.indexOf(area) > -1;
@@ -1109,11 +1114,15 @@ function mantCmpPlan(hoy) {
 
 /* ---------- Planes de trabajo (v5.14): Administración programa un grupo de fallas para el encargado ---------- */
 const SH_MANT_PLANES = 'Mant_Planes';
-const MANT_PLAN_HEADERS = ['Id', 'Fecha_Hora', 'Titulo', 'Tipo', 'Fecha_Objetivo', 'Cantidad', 'Folios', 'Nota', 'Creado_Por', 'Quitado'];
+const MANT_PLAN_HEADERS = ['Id', 'Fecha_Hora', 'Titulo', 'Tipo', 'Fecha_Objetivo', 'Cantidad', 'Folios', 'Nota', 'Creado_Por', 'Quitado', 'Destino'];
 function ensurePlanesSheet() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let s = ss.getSheetByName(SH_MANT_PLANES);
-  if (s) return s;
+  if (s) {
+    const hd = s.getRange(1, 1, 1, Math.max(s.getLastColumn(), 1)).getValues()[0];
+    if (hd.indexOf('Destino') === -1) s.getRange(1, s.getLastColumn() + 1).setValue('Destino').setFontWeight('bold');
+    return s;
+  }
   s = ss.insertSheet(SH_MANT_PLANES);
   s.appendRow(MANT_PLAN_HEADERS);
   s.setFrozenRows(1);
@@ -1153,6 +1162,10 @@ function mantPlanEnviar(body) {
   const fecha = cs(body.fecha);
   if (fecha && !/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return { success: false, error: 'La fecha no es válida.' };
   if (fecha && fecha < hoyStr()) return { success: false, error: 'La fecha no puede ser anterior a hoy.' };
+  const destArr = (Array.isArray(body.destino) ? body.destino : (body.destino ? [body.destino] : ['mant'])).map(cs);
+  const aMant = destArr.indexOf('mant') > -1, aVol = destArr.indexOf('vol') > -1;
+  if (!aMant && !aVol) return { success: false, error: 'Elige a quién se envía: encargado de mantención, volantes o ambos.' };
+  const destTxt = aMant && aVol ? 'Mantención y Volantes' : aMant ? 'Mantención' : 'Volantes';
   const titulo = mantPlanTxt(body.titulo, 80) || 'Plan de trabajo';
   const tipo = mantPlanTxt(body.tipo, 60), nota = mantPlanTxt(body.nota, 300);
   const cache = CacheService.getScriptCache(), cid = cs(body.cid).slice(0, 60), ckey = cid ? ('plan_' + cid) : '';
@@ -1160,7 +1173,7 @@ function mantPlanEnviar(body) {
   lock.waitLock(20000);
   try {
     if (ckey && cache.get(ckey)) return { success: true, ya: true, plan_id: cache.get(ckey), enviadas: 0, omitidas: 0 };
-    const cl = sh(SH_CHECKLIST), col = ensureChecklistCols(['Asignado_Mant', 'Plan_Fecha', 'Plan_Nota']);
+    const cl = sh(SH_CHECKLIST), col = ensureChecklistCols(['Asignado_Mant', 'Plan_Fecha', 'Plan_Nota', 'Enviada_Vol']);
     const n = Math.max(cl.getLastRow() - 1, 0);
     const ids = n ? cl.getRange(2, 1, n, 1).getValues().map(r => String(r[0])) : [];
     const ests = n ? cl.getRange(2, col['Estado'], n, 1).getValues().map(r => cs(r[0])) : [];
@@ -1171,18 +1184,19 @@ function mantPlanEnviar(body) {
       if (i > -1 && MANT_ESTADOS_ACTIVOS.indexOf(ests[i]) > -1) { ok[f] = 1; estOf[f] = ests[i]; enviadas.push(f); } else omitidas++;
     });
     if (!enviadas.length) return { success: false, error: 'Esas fallas ya no están activas (se cerraron o no existen).' };
-    mantPlanSetCol(cl, col['Asignado_Mant'], n, r => ok[ids[r]] ? 'Sí' : undefined);
+    if (aMant) mantPlanSetCol(cl, col['Asignado_Mant'], n, r => ok[ids[r]] ? 'Sí' : undefined);
+    if (aVol) mantPlanSetCol(cl, col['Enviada_Vol'], n, r => ok[ids[r]] ? 'Sí' : undefined);
     mantPlanSetCol(cl, col['Plan_Fecha'], n, r => ok[ids[r]] ? fecha : undefined);
     mantPlanSetCol(cl, col['Plan_Nota'], n, r => ok[ids[r]] ? nota : undefined);
     const ps = ensurePlanesSheet();
     const pid = 'PL-' + String(Math.max(ps.getLastRow(), 1)).padStart(3, '0');
     const quien = cs(body.usuario) || 'Administración';
-    ps.appendRow([pid, nowStr(), titulo, tipo, fecha, enviadas.length, enviadas.join(','), nota, quien, '']);
+    ps.appendRow([pid, nowStr(), titulo, tipo, fecha, enviadas.length, enviadas.join(','), nota, quien, '', (aMant ? 'mant' : '') + (aMant && aVol ? ',' : '') + (aVol ? 'vol' : '')]);
     const txt = titulo + (fecha ? ' · para el ' + fecha.slice(8, 10) + '/' + fecha.slice(5, 7) : '') + (nota ? ' · ' + nota : '');
-    enviadas.forEach(f => addBitacoraEntry(f, estOf[f], estOf[f], 'Programado para Mantención', txt, '', '', quien));
-    logAuditoria(quien, cs(body.email), 'Admin', 'Mantención: plan', titulo + ' · ' + enviadas.length + ' falla' + (enviadas.length === 1 ? '' : 's') + (fecha ? ' · para ' + fecha : ''), '', cs(body.userAgent), '');
+    enviadas.forEach(f => addBitacoraEntry(f, estOf[f], estOf[f], aMant ? 'Programado para Mantención' + (aVol ? ' y Volantes' : '') : 'Enviado a Volantes', txt, '', '', quien));
+    logAuditoria(quien, cs(body.email), 'Admin', 'Mantención: plan', titulo + ' → ' + destTxt + ' · ' + enviadas.length + ' falla' + (enviadas.length === 1 ? '' : 's') + (fecha ? ' · para ' + fecha : ''), '', cs(body.userAgent), '');
     if (ckey) cache.put(ckey, pid, 21600);
-    return { success: true, plan_id: pid, enviadas: enviadas.length, omitidas: omitidas };
+    return { success: true, plan_id: pid, enviadas: enviadas.length, omitidas: omitidas, destino: destTxt };
   } finally { lock.releaseLock(); }
 }
 function mantPlanQuitar(body) {
@@ -1197,13 +1211,15 @@ function mantPlanQuitar(body) {
     if (idx < 0) return { success: false, error: 'No encontré ese plan.' };
     if (cs(pr[idx].Quitado) === 'Sí') return { success: true, quitadas: 0, ya: true };
     const fol = cs(pr[idx].Folios).split(',').map(cs).filter(Boolean);
-    const cl = sh(SH_CHECKLIST), col = ensureChecklistCols(['Asignado_Mant', 'Plan_Fecha', 'Plan_Nota']);
+    const dest = cs(pr[idx].Destino) || 'mant', qMant = dest.indexOf('mant') > -1, qVol = dest.indexOf('vol') > -1;
+    const cl = sh(SH_CHECKLIST), col = ensureChecklistCols(['Asignado_Mant', 'Plan_Fecha', 'Plan_Nota', 'Enviada_Vol']);
     const n = Math.max(cl.getLastRow() - 1, 0);
     const ids = n ? cl.getRange(2, 1, n, 1).getValues().map(r => String(r[0])) : [];
     const ests = n ? cl.getRange(2, col['Estado'], n, 1).getValues().map(r => cs(r[0])) : [];
     const mine = {}; let k = 0;
     fol.forEach(f => { const i = ids.indexOf(f); if (i > -1 && MANT_ESTADOS_ACTIVOS.indexOf(ests[i]) > -1) { mine[f] = ests[i]; k++; } });
-    mantPlanSetCol(cl, col['Asignado_Mant'], n, r => mine[ids[r]] ? '' : undefined);
+    if (qMant) mantPlanSetCol(cl, col['Asignado_Mant'], n, r => mine[ids[r]] ? '' : undefined);
+    if (qVol) mantPlanSetCol(cl, col['Enviada_Vol'], n, r => mine[ids[r]] ? '' : undefined);
     mantPlanSetCol(cl, col['Plan_Fecha'], n, r => mine[ids[r]] ? '' : undefined);
     mantPlanSetCol(cl, col['Plan_Nota'], n, r => mine[ids[r]] ? '' : undefined);
     ps.getRange(idx + 2, pcol['Quitado']).setNumberFormat('@').setValue('Sí');
@@ -1221,9 +1237,82 @@ function mantPlanesResumen(items) {
     const fol = cs(x.Folios).split(',').map(cs).filter(Boolean);
     const abiertas = fol.filter(f => MANT_ESTADOS_ACTIVOS.indexOf(estOf[f] || '') > -1).length;
     return { id: cs(x.Id), cuando: cs(x.Fecha_Hora), titulo: cs(x.Titulo), tipo: cs(x.Tipo), fecha: cs(x.Fecha_Objetivo), total: fol.length,
-      abiertas: abiertas, hechas: fol.length - abiertas, nota: cs(x.Nota), por: cs(x.Creado_Por), quitado: cs(x.Quitado) === 'Sí' };
+      abiertas: abiertas, hechas: fol.length - abiertas, nota: cs(x.Nota), por: cs(x.Creado_Por), quitado: cs(x.Quitado) === 'Sí', destino: cs(x.Destino) || 'mant' };
   });
 }
+const MANT_BATCH_ESTADOS = ['Pendiente', 'Derivado', 'En proceso', 'Resuelto', 'Descartado'];
+// Cambia el estado de varias fallas de una vez (hasta 100 por llamada; el front envía por tandas).
+function mantBatchEstado(body) {
+  if (!adminOk(body)) return { success: false, error: 'Sin permiso' };
+  let folios = (Array.isArray(body.folios) ? body.folios : []).map(cs).filter(Boolean);
+  folios = folios.filter((f, i) => folios.indexOf(f) === i);
+  if (!folios.length) return { success: false, error: 'Elige al menos una falla.' };
+  if (folios.length > 100) return { success: false, error: 'Máximo 100 fallas por tanda.' };
+  const nuevo = cs(body.estado_nuevo);
+  if (MANT_BATCH_ESTADOS.indexOf(nuevo) === -1) return { success: false, error: 'Estado no permitido para cambios por lote.' };
+  const motivo = mantPlanTxt(body.motivo, 120), nota = mantPlanTxt(body.nota, 300);
+  const area = cs(body.area_derivacion);
+  if ((nuevo === 'Resuelto' || nuevo === 'Descartado') && !motivo) return { success: false, error: 'Indica un motivo para cerrar estas fallas.' };
+  if (nuevo === 'Derivado') {
+    const validas = sheetToObjects(sh(SH_DERIVACIONES)).map(r => cs(r.Nombre));
+    if (!area || validas.indexOf(area) === -1) return { success: false, error: 'Elige un área de derivación válida.' };
+  }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    const cl = sh(SH_CHECKLIST), col = headerMap(cl), ts = nowStr();
+    const n = Math.max(cl.getLastRow() - 1, 0);
+    const ids = n ? cl.getRange(2, 1, n, 1).getValues().map(r => String(r[0])) : [];
+    const ests = n ? cl.getRange(2, col['Estado'], n, 1).getValues().map(r => cs(r[0])) : [];
+    const ars = (nuevo === 'Derivado' && col['Area_Derivacion'] && n) ? cl.getRange(2, col['Area_Derivacion'], n, 1).getValues().map(r => cs(r[0])) : [];
+    const was = {}; let omitidas = 0;
+    folios.forEach(f => { const i = ids.indexOf(f); if (i > -1 && (ests[i] !== nuevo || (nuevo === 'Derivado' && ars[i] !== area))) was[f] = ests[i]; else omitidas++; });
+    const cambiadas = Object.keys(was);
+    if (!cambiadas.length) return { success: true, cambiadas: 0, omitidas: omitidas };
+    const quien = cs(body.usuario) || 'Administración';
+    mantPlanSetCol(cl, col['Estado'], n, r => was[ids[r]] !== undefined ? nuevo : undefined);
+    mantPlanSetCol(cl, col['Fecha_Ultima_Actualizacion'], n, r => was[ids[r]] !== undefined ? ts : undefined);
+    mantPlanSetCol(cl, col['Actualizado_Por'], n, r => was[ids[r]] !== undefined ? quien : undefined);
+    if (nuevo === 'Derivado') mantPlanSetCol(cl, col['Area_Derivacion'], n, r => was[ids[r]] !== undefined ? area : undefined);
+    if (nuevo === 'Resuelto') mantPlanSetCol(cl, col['Fecha_Resolucion'], n, r => was[ids[r]] !== undefined ? ts : undefined);
+    else if (nuevo === 'Pendiente') mantPlanSetCol(cl, col['Fecha_Resolucion'], n, r => was[ids[r]] !== undefined ? '' : undefined);
+    cambiadas.forEach(f => addBitacoraEntry(f, was[f], nuevo, motivo || 'Cambio por lote', nota, nuevo === 'Derivado' ? area : '', '', quien));
+    const salen = cambiadas.filter(f => was[f] === 'Nuevo');
+    if (salen.length) { try { alarmaAtender(salen, quien); } catch (eAl) {} }
+    logAuditoria(quien, cs(body.email), 'Admin', 'Cambio de estado por lote', cambiadas.length + ' falla' + (cambiadas.length === 1 ? '' : 's') + ' → ' + nuevo + (area && nuevo === 'Derivado' ? ' (' + area + ')' : '') + (motivo ? ' · ' + motivo : ''), '', cs(body.userAgent), '');
+    return { success: true, cambiadas: cambiadas.length, omitidas: omitidas };
+  } finally { lock.releaseLock(); }
+}
+// Marca o quita "Urgente" en varias fallas de una vez.
+function mantBatchUrgente(body) {
+  if (!adminOk(body)) return { success: false, error: 'Sin permiso' };
+  let folios = (Array.isArray(body.folios) ? body.folios : []).map(cs).filter(Boolean);
+  folios = folios.filter((f, i) => folios.indexOf(f) === i);
+  if (!folios.length) return { success: false, error: 'Elige al menos una falla.' };
+  if (folios.length > 100) return { success: false, error: 'Máximo 100 fallas por tanda.' };
+  const urg = !!body.urgente;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    const cl = sh(SH_CHECKLIST), col = ensureChecklistCols(['Urgente', 'Urgencia']), ts = nowStr();
+    const n = Math.max(cl.getLastRow() - 1, 0);
+    const ids = n ? cl.getRange(2, 1, n, 1).getValues().map(r => String(r[0])) : [];
+    const ests = n ? cl.getRange(2, col['Estado'], n, 1).getValues().map(r => cs(r[0])) : [];
+    const urgs = n ? cl.getRange(2, col['Urgente'], n, 1).getValues().map(r => cs(r[0])) : [];
+    const mine = {}; let omitidas = 0;
+    folios.forEach(f => { const i = ids.indexOf(f); if (i > -1 && (urgs[i] === 'Sí') !== urg) mine[f] = ests[i]; else omitidas++; });
+    const lista = Object.keys(mine);
+    if (!lista.length) return { success: true, cambiadas: 0, omitidas: omitidas };
+    const quien = cs(body.usuario) || 'Administración';
+    mantPlanSetCol(cl, col['Urgente'], n, r => mine[ids[r]] !== undefined ? (urg ? 'Sí' : '') : undefined);
+    mantPlanSetCol(cl, col['Urgencia'], n, (r, cur) => mine[ids[r]] === undefined ? undefined : (urg ? 'Inmediata' : (cs(cur) === 'Inmediata' ? '' : undefined)));
+    mantPlanSetCol(cl, col['Fecha_Ultima_Actualizacion'], n, r => mine[ids[r]] !== undefined ? ts : undefined);
+    lista.forEach(f => addBitacoraEntry(f, mine[f], mine[f], urg ? 'Marcar urgente' : 'Quitar urgente', 'Cambio por lote', '', '', quien));
+    logAuditoria(quien, cs(body.email), 'Admin', urg ? 'Marcar urgente por lote' : 'Quitar urgente por lote', lista.length + ' falla' + (lista.length === 1 ? '' : 's'), '', cs(body.userAgent), '');
+    return { success: true, cambiadas: lista.length, omitidas: omitidas };
+  } finally { lock.releaseLock(); }
+}
+
 function mantPlanList(body) {
   if (!adminOk(body)) return { success: false, error: 'Sin permiso' };
   return { success: true, planes: mantPlanesResumen(sheetToObjects(sh(SH_CHECKLIST))) };
@@ -1684,6 +1773,7 @@ function volGrupo(it) {
 }
 // Lista del volante: filtraciones (donde sea), ascensores, piscina y cualquier falla en espacios comunes. Las fallas internas de un depto (luces, puertas, gas…) no se muestran, ni siquiera las críticas (v5.13).
 function volEnLista(it) {
+  if (mantEsUrgente(it) && cs(it.Enviada_Vol) !== 'Sí' && cs(it.Estado) !== 'En proceso') return false;   // urgente sin enviar → solo Administración
   const g = volGrupo(it);
   if (g !== 'comun') return true;
   return !/^depto/i.test(cs(it.Origen));   // espacio común sí; dentro de un departamento no

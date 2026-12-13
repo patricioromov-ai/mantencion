@@ -988,6 +988,42 @@ body.ls-open{overflow:hidden}
  }
 #staffRoot .pf-plan{margin-top:8px; padding:6px 9px; border-radius:8px; background:rgba(201,138,44,.14); color:inherit; font-size:.8rem; text-align:left; overflow-wrap:anywhere}
 #staffRoot .pf-plan.hoy{background:rgba(201,138,44,.3)}
+/* v5.16 · selección múltiple */
+.bt-tools{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 10px}
+.bt-btn{font:inherit; font-size:.76rem; font-weight:600; min-height:36px; padding:6px 12px; border-radius:99px; border:1px solid var(--line); background:var(--panel); color:var(--text); cursor:pointer}
+.bt-btn:hover{border-color:var(--ochre,#C98A2C)}
+.bt-btn.bt-off{color:var(--text-dim)}
+.bt-btn:focus-visible,
+.bt-act:focus-visible{outline:2px solid var(--ochre,#C98A2C); outline-offset:2px}
+.bt-hint{font-size:.7rem; color:var(--text-dim); flex:1 1 180px}
+.bt-count{margin-left:auto; font-size:.78rem; color:var(--text-dim)}
+.bt-count b{color:var(--text); font-size:.95rem}
+#btToolsL{padding:0 16px; margin:4px 0 6px}
+.bt-row{position:relative; padding-left:46px !important; cursor:pointer}
+.bt-row.bt-sel{background:rgba(201,138,44,.14); box-shadow:inset 3px 0 0 var(--ochre,#C98A2C)}
+.bt-cb{position:absolute; left:12px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:6px; border:2px solid var(--text-dim); display:flex; align-items:center; justify-content:center; font-size:.85rem; font-weight:800; color:#fff; background:transparent}
+.bt-sel .bt-cb{background:var(--ochre,#C98A2C); border-color:var(--ochre,#C98A2C)}
+.plx-lock{background:#E8EDF4; color:#1F4E79}
+.plx-dest{display:flex; flex-direction:column; gap:6px}
+.plx-chk{display:flex; align-items:center; gap:8px; font-size:.86rem; min-height:36px; padding:4px 10px; border:1px solid var(--line); border-radius:10px; cursor:pointer}
+.plx-chk input{width:20px; height:20px; accent-color:var(--ochre,#C98A2C)}
+.bt-bar{position:fixed; left:0; right:0; bottom:0; z-index:45; padding:8px 12px calc(8px + var(--safe-b,0px)); background:var(--panel); border-top:1px solid var(--line); box-shadow:0 -8px 24px -10px rgba(31,42,68,.35); display:flex; justify-content:center}
+.bt-bar-in{display:flex; align-items:center; gap:8px; width:100%; max-width:640px}
+.bt-bar-n{display:flex; flex-direction:column; align-items:center; min-width:62px; line-height:1.1}
+.bt-bar-n b{font-size:1.2rem}
+.bt-bar-n span{font-size:.62rem; color:var(--text-dim)}
+.bt-act{flex:1; min-height:48px; border-radius:12px; border:1px solid var(--line); background:var(--panel); color:var(--text); font:inherit; font-size:1.05rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; cursor:pointer}
+.bt-act span{font-size:.68rem; font-weight:600}
+.bt-act:not([disabled]):hover{border-color:var(--ochre,#C98A2C)}
+.bt-act[disabled]{opacity:.45; cursor:default}
+.bt-act.bt-x{flex:0 0 46px; font-size:.95rem; color:var(--text-dim)}
+body.bt-on{padding-bottom:84px}
+body.bt-on .ls-foot{display:none}
+body.bt-on .ls-list{padding-bottom:90px}
+.field .plx-chk{text-transform:none; letter-spacing:0; font-weight:600; font-size:.86rem; color:var(--text); margin:0}
+.field .plx-chk input{width:20px; height:20px; padding:0; margin:0; background:none; border:0; box-shadow:none; flex:0 0 auto}
+.item-cat .folio-tag,
+.fx-l1 .folio-tag{white-space:nowrap}
 /* v5.13 · bienvenida con Vicu (adaptada de la app de Limpieza) */
 #splash{display:none}
 #splash.on{display:flex; position:fixed; inset:0; z-index:10050; align-items:center; justify-content:center; cursor:pointer; overflow:hidden;
@@ -4340,7 +4376,7 @@ function renderMantEquipo(){
      '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" style="margin-top:0" onclick="Alarma.probar()">🔊 Probar sonido</button><button class="btn btn-ghost btn-sm" onclick="Alarma.toggle()">'+(al&&al.sonidoOn()?'🔔 Sonido activado · tocar para apagar':'🔕 Sonido apagado · tocar para activar')+'</button></div></div>';
   h+='<div class="as-card"><h3>Regla automática</h3><p class="m">Le llegan las fallas derivadas a estas áreas. Las derivadas a <b>“Encargado de mantención”</b> le llegan siempre, sin importar el área. Una falla sin área derivada no le llega hasta que la derives o se la asignes a mano.</p><div class="chip-row">'+
      m.areas.map(function(a,i){ return '<span class="chip '+(d.reglas.indexOf(a)>-1?'selected':'')+'" onclick="mantToggleArea('+i+')">'+aEsc(a)+'</span>'; }).join('')+'</div></div>';
-  h+='<div class="as-card"><h3>Excepciones por falla</h3><p class="m">La asignación manual manda sobre la regla.</p>';
+  h+='<div class="as-card"><h3>Excepciones por falla</h3><p class="m">La asignación manual manda sobre la regla. Las fallas <b>urgentes o críticas</b> no le llegan solas: solo después de que las envíes (aquí con “Sí” o con 📅 Programar / Seleccionar varias → Enviar).</p>';
   if(!m.fallas.length) h+='<p class="as-m">No hay fallas activas.</p>';
   var P={critica:['Crítica','#C1544B'],alta:['Alta','#CF6A1F'],media:['Media','#C99A10'],baja:['Baja','#3F7D6B']};
   m.fallas.forEach(function(f,i){
@@ -4562,11 +4598,16 @@ function plxCatTorre(k, t){ ensurePlanState(); STATE.plan.cat = PLX.cats[k]; STA
 function plxSetTipoSel(v){ ensurePlanState(); STATE.plan.cat = v||''; renderPlan(); }
 
 /* ---- fila de falla (con marca si ya fue enviada al encargado) ---- */
+function plxUrgente(i){ try{ return esUrgente(i) || prioridadDe(i)==='critica'; }catch(e){ return esUrgente(i); } }
 function plxEnvChip(i){
-  var asig = i.Asignado_Mant==='Sí' || !!(i.Plan_Fecha || i.Plan_Nota);
-  if(!asig) return '';
+  var m = i.Asignado_Mant==='Sí' || !!(i.Plan_Fecha || i.Plan_Nota), v = i.Enviada_Vol==='Sí';
+  if(!m && !v){
+    if(plxIsAdmin() && plxUrgente(i) && i.Estado!=='En proceso' && ACTIVE_STATES.includes(i.Estado)) return ' <span class="plx-env plx-lock" title="Solo la ve Administración hasta que la envíes">🔒 Solo Administración</span>';
+    return '';
+  }
   var f = plxDM(i.Plan_Fecha);
-  return ' <span class="plx-env">📤 Mantención'+(f?' · para el '+f:'')+'</span>';
+  var quien = (m&&v) ? 'Mantención y Volantes' : (v ? 'Volantes' : 'Mantención');
+  return ' <span class="plx-env">📤 '+quien+(f&&m?' · para el '+f:'')+'</span>';
 }
 function planRowHtml(e){
   var i = e.i, est = i.Estado || 'Sin revisar', color = ESTADO_COLORS[est] || '#8A8A80';
@@ -4633,11 +4674,13 @@ var Lista = (function(){
       '<div class="ls-list" id="lsList">'+b.html+'</div>'+
       '<div class="ls-foot">'+(canSend ? '<button type="button" class="btn btn-primary" style="margin-top:0" id="lsSend" onclick="Lista.programar()"'+(b.total?'':' disabled')+'>📅 Programar para el encargado ('+b.total+')</button>' : '')+
       '<button type="button" class="btn btn-ghost" style="margin-top:0" onclick="Lista.close()">Cerrar</button></div></div>';
+    try{ BT.sync(); }catch(e){}
   }
   function repaintList(){
     var b = body(), l = document.getElementById('lsList'); if(l) l.innerHTML = b.html;
     var s = document.getElementById('lsSub'); if(s) s.textContent = b.total+' falla'+(b.total===1?'':'s')+(L.sub?' · '+L.sub:'');
     var btn = document.getElementById('lsSend'); if(btn){ btn.textContent = '📅 Programar para el encargado ('+b.total+')'; btn.disabled = !b.total; }
+    try{ BT.sync(); }catch(e){}
   }
   return {
     open: function(cfg){ L = { title:cfg.title, sub:cfg.sub||'', src:cfg.src, base:cfg.src(), torre:cfg.torre||'', cat:cfg.cat||'', q:'', n:60, canSend:cfg.canSend!==false }; render(); var r=document.getElementById('lsRoot'); if(r){ var p=r.querySelector('.ls-list'); if(p) p.scrollTop=0; } },
@@ -4652,6 +4695,7 @@ var Lista = (function(){
     c: function(k){ if(!L) return; L.cat = (k<0) ? '' : L.catList[k]; L.n=60; render(); },
     q: function(v){ if(!L) return; L.q=v; L.n=60; repaintList(); },
     more: function(){ if(!L) return; L.n+=60; repaintList(); },
+    allFolios: function(){ return L ? filtered(false,false).map(function(e){ return e.i.Folio; }) : []; },
     programar: function(){ if(!L) return; var l=filtered(false,false).map(function(e){ return e.i; }); plxOpenEnviar(l, L.cat||''); }
   };
 })();
@@ -4724,15 +4768,16 @@ function renderPlan(){
 }
 
 /* ---- planes enviados al encargado ---- */
+function plxDestTxt(d){ d=String(d||'mant'); var m=/mant/.test(d), v=/vol/.test(d); return (m&&v)?'📤 Mantención y Volantes':(v?'📤 Volantes':'📤 Mantención'); }
 function plxPlanesCard(){
   var P = PLX.planes;
-  var h = '<details class="dash-card" '+((P&&P.length)?'open':'')+'><summary style="cursor:pointer;font-weight:700;font-size:.88rem">📤 Enviados al encargado'+(P?' ('+P.filter(function(p){return !p.quitado;}).length+')':'')+'</summary>';
+  var h = '<details class="dash-card" '+((P&&P.length)?'open':'')+'><summary style="cursor:pointer;font-weight:700;font-size:.88rem">📤 Enviados (mantención / volantes)'+(P?' ('+P.filter(function(p){return !p.quitado;}).length+')':'')+'</summary>';
   if(P===null) h += '<div class="plx-hint">'+(PLX.loadingPl?'Cargando…':(PLX.err?aEsc(PLX.err):'—'))+'</div>';
   else if(!P.length) h += '<div class="plx-hint">Todavía no has enviado planes. Elige un tipo de falla (por ejemplo Luces) y toca 📅 Programar para el encargado.</div>';
   else P.forEach(function(p,k){
     var pct = p.total ? Math.round(p.hechas*100/p.total) : 0;
     h += '<div class="plx-pl'+(p.quitado?' off':'')+'"><div class="plx-pl-top"><b>'+aEsc(p.titulo)+'</b>'+(p.quitado?'<span class="plx-env" style="background:#EEE;color:#666">quitado</span>':'')+'</div>'+
-      '<div class="plx-pl-m">'+(p.fecha?'Para el '+plxDM(p.fecha):'Sin fecha')+' · enviado '+aEsc(String(p.cuando||'').slice(5,10).split('-').reverse().join('/'))+(p.por?' por '+aEsc(p.por):'')+'</div>'+
+      '<div class="plx-pl-m">'+plxDestTxt(p.destino)+' · '+(p.fecha?'Para el '+plxDM(p.fecha):'Sin fecha')+' · enviado '+aEsc(String(p.cuando||'').slice(5,10).split('-').reverse().join('/'))+(p.por?' por '+aEsc(p.por):'')+'</div>'+
       (p.nota?'<div class="plx-pl-n">'+aEsc(p.nota)+'</div>':'')+
       '<div class="plx-bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div>'+
       '<div class="plx-pl-f"><span>'+p.hechas+' de '+p.total+' hechas'+(p.abiertas?' · '+p.abiertas+' abiertas':' ✅')+'</span>'+((!p.quitado&&p.abiertas)?'<button type="button" class="btn btn-ghost btn-sm" onclick="plxQuitarAsk('+k+')">Quitar</button>':'')+'</div></div>';
@@ -4751,7 +4796,7 @@ function plxLoadPlanes(force){
 }
 function plxQuitarAsk(k){
   var p = PLX.planes && PLX.planes[k]; if(!p) return;
-  showModal('<h2>¿Quitar este plan?</h2><div class="sub"><b>'+aEsc(p.titulo)+'</b><br>Las '+p.abiertas+' fallas que siguen abiertas dejan de estar programadas. El encargado las verá solo si le corresponden por la regla de su área. Lo ya hecho no cambia.</div>'+
+  showModal('<h2>¿Quitar este plan?</h2><div class="sub"><b>'+aEsc(p.titulo)+'</b><br>Las '+p.abiertas+' fallas que siguen abiertas dejan de estar enviadas a '+plxDestTxt(p.destino).replace('📤 ','')+'. Las urgentes o críticas vuelven a verlas solo Administración. Lo ya hecho no cambia.</div>'+
     '<div class="btn-row"><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" style="margin-top:0" onclick="plxQuitar(\''+aEsc(p.id)+'\')">Sí, quitar</button></div>');
 }
 function plxQuitar(id){
@@ -4770,9 +4815,22 @@ function plxOpenEnviar(items, tipo){
   var porT = {}; items.forEach(function(i){ var t=(i.Torre||'Común').replace('Torre ',''); porT[t]=(porT[t]||0)+1; });
   var ya = items.filter(function(i){ return i.Asignado_Mant==='Sí' || i.Plan_Fecha; }).length;
   var tit = 'Plan '+(tipo||'general')+' · '+items.length+' falla'+(items.length===1?'':'s')+(STATE.plan.torre&&STATE.view==='plan'?' · '+STATE.plan.torre:'');
-  PLX.draft = { folios:items.map(function(i){ return i.Folio; }), tipo:tipo||'', porT:porT, ya:ya, titulo:tit, cid:'p'+Date.now()+Math.floor(Math.random()*1000) };
+  if(!tipo && items.length>1) tit = 'Envío de '+items.length+' fallas';
+  var fuera = items.filter(function(i){ return !plxVolVe(i); }).length;
+  PLX.draft = { folios:items.map(function(i){ return i.Folio; }), tipo:tipo||'', porT:porT, ya:ya, fuera:fuera, urg:items.filter(plxUrgente).length, titulo:tit, cid:'p'+Date.now()+Math.floor(Math.random()*1000) };
   PLX.sending=false; PLX.err='';
   plxDraftModal();
+}
+/* ¿la ve un volante? (misma regla del servidor: filtraciones, ascensores, piscina y espacios comunes; no lo de dentro de un depto) */
+function plxVolVe(i){
+  var c=String(i.Categoria||'').toLowerCase(), o=String(i.Origen||'').toLowerCase();
+  if(/filtr|fuga|gotera/.test(c) || /ascens/.test(c) || /piscina/.test(c) || /piscina/.test(o)) return true;
+  return !/^depto/i.test(String(i.Origen||''));
+}
+function plxDestChange(){
+  var m=document.getElementById('plxDM'), v=document.getElementById('plxDV'), w=document.getElementById('plxWarnV'), b=document.getElementById('plxGo'), d=PLX.draft;
+  if(w && d) w.style.display = (v&&v.checked&&d.fuera) ? 'block' : 'none';
+  if(b && !PLX.sending){ var ok=(m&&m.checked)||(v&&v.checked); b.disabled = !ok || d.folios.length>150 || !(CURRENT_USER&&CURRENT_USER.codigo); b.textContent = (m&&m.checked&&v&&v.checked)?'Enviar a Mantención y Volantes':(v&&v.checked?'Enviar a Volantes':'Enviar al encargado'); }
 }
 function plxDraftModal(){
   var d = PLX.draft, n = d.folios.length, big = n>150;
@@ -4782,10 +4840,13 @@ function plxDraftModal(){
     (d.ya?'<div class="plx-warn">'+d.ya+' de ellas ya están enviadas al encargado. Se actualizan con la fecha y nota nuevas.</div>':'')+
     (big?'<div class="plx-warn" style="background:#FBE9E7;color:#8A2D24">Un plan puede tener hasta 150 fallas. Filtra por torre o por tipo y envía por partes.</div>':'')+
     (sinCodigo?'<div class="plx-warn" style="background:#FBE9E7;color:#8A2D24">Para enviar, cierra la sesión y vuelve a entrar con tu código de Administración.</div>':'')+
+    (d.urg?'<div class="plx-warn" style="background:#EAF1F8;color:#1F4E79">🔒 '+d.urg+' son urgentes o críticas: hasta ahora solo las ves tú. Al enviarlas, las verán quienes elijas abajo.</div>':'')+
+    '<div class="field"><label>Enviar a</label><div class="plx-dest"><label class="plx-chk"><input type="checkbox" id="plxDM" checked onchange="plxDestChange()"> 🛠️ Encargado de mantención</label><label class="plx-chk"><input type="checkbox" id="plxDV" onchange="plxDestChange()"> 🧹 Volantes</label></div>'+
+    '<div class="plx-warn" id="plxWarnV" style="display:none;margin-top:6px">'+d.fuera+' de estas fallas son de dentro de un departamento (luces, puertas, etc.) y los volantes no las ven; solo les llegan filtraciones, ascensores, piscina y espacios comunes.</div></div>'+
     '<div class="field"><label>Nombre del plan</label><input type="text" id="plxTit" maxlength="80" value="'+aEsc(d.titulo)+'"></div>'+
     '<div class="field"><label>Para qué día (opcional)</label><input type="date" id="plxFec" min="'+plxHoy()+'"><div class="plx-quick"><button type="button" class="ls-chip" onclick="plxFecha(0)">Hoy</button><button type="button" class="ls-chip" onclick="plxFecha(1)">Mañana</button><button type="button" class="ls-chip" onclick="plxFecha(7)">En 1 semana</button><button type="button" class="ls-chip" onclick="plxFecha(-1)">Sin fecha</button></div></div>'+
     '<div class="field"><label>Indicación para el encargado (opcional)</label><textarea id="plxNota" maxlength="300" rows="3" placeholder="Ej.: Llevar escalera y ampolletas LED. Empezar por la Torre D."></textarea></div>'+
-    '<div class="plx-hint" style="margin:0 0 8px">Le llegan a todos los encargados de mantención, en “Mi pauta de hoy”, con la fecha y tu indicación. Lo programado para hoy aparece primero. Queda anotado en el historial de cada falla.</div>'+
+    '<div class="plx-hint" style="margin:0 0 8px">Mantención las ve en “Mi pauta de hoy”, con la fecha y tu indicación (lo de hoy primero). Los volantes las ven en su lista. Queda anotado en el historial de cada falla.</div>'+
     '<div class="btn-row"><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" id="plxGo" style="margin-top:0" onclick="plxEnviar()"'+((big||sinCodigo)?' disabled':'')+'>Enviar al encargado</button></div>');
 }
 function plxFecha(dias){
@@ -4794,22 +4855,247 @@ function plxFecha(dias){
   var d=new Date(); d.setDate(d.getDate()+dias);
   i.value = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 }
+function plxDestinos(){ var o=[], m=document.getElementById('plxDM'), v=document.getElementById('plxDV'); if(m&&m.checked) o.push('mant'); if(v&&v.checked) o.push('vol'); return o; }
 function plxEnviar(){
   var d = PLX.draft; if(!d || PLX.sending) return;
   var g = function(id){ var e=document.getElementById(id); return e ? e.value : ''; };
   var fecha = g('plxFec');
   if(fecha && fecha < plxHoy()){ showToast('La fecha no puede ser anterior a hoy'); return; }
+  if(!plxDestinos().length){ showToast('Elige a quién se envía'); return; }
   PLX.sending = true; var b = document.getElementById('plxGo'); if(b){ b.disabled=true; b.textContent='Enviando…'; }
-  adminReq({ action:'mantPlanEnviar', folios:d.folios, titulo:g('plxTit'), tipo:d.tipo, fecha:fecha, nota:g('plxNota'), cid:d.cid }).then(function(r){
+  adminReq({ action:'mantPlanEnviar', folios:d.folios, titulo:g('plxTit'), tipo:d.tipo, fecha:fecha, nota:g('plxNota'), cid:d.cid, destino:plxDestinos() }).then(function(r){
     PLX.sending=false;
     if(r.success){
       PLX.draft=null; closeModal();
-      showToast('Enviado al encargado: '+(r.enviadas||0)+' falla'+((r.enviadas||0)===1?'':'s')+(r.omitidas?' ('+r.omitidas+' ya no estaban activas)':''));
+      try{ BT.sel={}; BT.on=false; }catch(e){}
+      showToast('Enviado: '+(r.enviadas||0)+' falla'+((r.enviadas||0)===1?'':'s')+(r.omitidas?' ('+r.omitidas+' ya no estaban activas)':''));
       PLX.planes=null; try{ loadData(); }catch(e){} if(STATE.view==='plan') plxLoadPlanes(true);
       if(typeof MEQ!=='undefined' && MEQ.mant) mantLoad();
-    } else { showToast(r.error||'No se pudo enviar'); if(b){ b.disabled=false; b.textContent='Enviar al encargado'; } }
-  }).catch(function(){ PLX.sending=false; showToast('Sin conexión: no se envió. Intenta de nuevo.'); if(b){ b.disabled=false; b.textContent='Enviar al encargado'; } });
+      setTimeout(function(){ try{ BT.sync(); }catch(e){} }, 300); try{ BT.sync(); }catch(e){}
+    } else { showToast(r.error||'No se pudo enviar'); if(b){ b.disabled=false; plxDestChange(); } }
+  }).catch(function(){ PLX.sending=false; showToast('Sin conexión: no se envió. Intenta de nuevo.'); if(b){ b.disabled=false; plxDestChange(); } });
 }
+
+
+/* ======== v5.16 · selección múltiple: cambiar estado, enviar y marcar urgente por lote ======== */
+var BT_ROW = '.item-row, .fx-card';
+var BT = { on:false, sel:{}, busy:false, mot:'', raf:0, mo:null };
+BT.n = function(){ return Object.keys(BT.sel).length; };
+BT.items = function(){ var m={}; STATE.items.forEach(function(i){ m[i.Folio]=i; }); return Object.keys(BT.sel).map(function(f){ return m[f]; }).filter(Boolean); };
+BT.scopes = function(){ var o=[], a=document.getElementById('mainList'), b=document.getElementById('lsList'); if(a) o.push(a); if(b) o.push(b); return o; };
+BT.rowFolio = function(r){ var t=r.querySelector('.folio-tag'); return t ? t.textContent.trim() : ''; };
+BT.visibles = function(){
+  var o=[]; BT.scopes().forEach(function(sc){ sc.querySelectorAll(BT_ROW).forEach(function(r){ var f=BT.rowFolio(r); if(f && o.indexOf(f)===-1) o.push(f); }); });
+  return o;
+};
+BT.toolsHtml = function(lista){
+  var n = BT.n();
+  if(!BT.on) return '<button type="button" class="bt-btn" data-bt="on">☑ Seleccionar varias</button><span class="bt-hint">🔒 Las urgentes y críticas solo las ves tú hasta que las envíes.</span>';
+  var tot = lista ? Lista.allFolios().length : BT.visibles().length;
+  return '<button type="button" class="bt-btn" data-bt="all">Todas las visibles ('+tot+')</button><button type="button" class="bt-btn" data-bt="none">Ninguna</button><button type="button" class="bt-btn bt-off" data-bt="off">Salir</button><span class="bt-count" id="btCnt'+(lista?'L':'M')+'"><b>'+n+'</b> seleccionada'+(n===1?'':'s')+'</span>';
+};
+BT.paintTools = function(){
+  var main = document.getElementById('btTools'), ls = document.getElementById('btToolsL');
+  if(main) main.innerHTML = BT.toolsHtml(false);
+  if(ls) ls.innerHTML = BT.toolsHtml(true);
+};
+BT.sync = function(){
+  if(!plxIsAdmin()){ return; }
+  var host = document.getElementById('mainList'), ls = document.getElementById('lsList');
+  var hasMain = host && host.querySelector(BT_ROW);
+  var t = document.getElementById('btTools');
+  if(hasMain && !t){ t=document.createElement('div'); t.id='btTools'; t.className='bt-tools'; t.innerHTML=BT.toolsHtml(false); host.insertBefore(t, host.firstChild); }
+  else if(!hasMain && t){ t.remove(); }
+  var tl = document.getElementById('btToolsL');
+  if(ls && ls.parentNode && !tl){ tl=document.createElement('div'); tl.id='btToolsL'; tl.className='bt-tools'; tl.innerHTML=BT.toolsHtml(true); ls.parentNode.insertBefore(tl, ls); }
+  var m = {}; STATE.items.forEach(function(i){ m[i.Folio]=i; });
+  BT.scopes().forEach(function(sc){
+    sc.querySelectorAll(BT_ROW).forEach(function(r){
+      var f = BT.rowFolio(r); if(!f) return;
+      var cb = r.querySelector(':scope > .bt-cb');
+      if(BT.on){
+        r.classList.add('bt-row'); r.classList.toggle('bt-sel', !!BT.sel[f]); r.setAttribute('role','checkbox'); r.setAttribute('aria-checked', BT.sel[f]?'true':'false');
+        if(!cb){ cb=document.createElement('span'); cb.className='bt-cb'; cb.setAttribute('aria-hidden','true'); r.insertBefore(cb, r.firstChild); }
+        cb.textContent = BT.sel[f] ? '✓' : '';
+      } else {
+        r.classList.remove('bt-row','bt-sel'); r.removeAttribute('role'); r.removeAttribute('aria-checked'); if(cb) cb.remove();
+      }
+      if(!r.querySelector('.plx-env') && m[f]){
+        var chip = plxEnvChip(m[f]); var cat = r.querySelector('.item-cat, .fx-l1');
+        if(chip && cat) cat.insertAdjacentHTML('beforeend', chip);
+      }
+    });
+  });
+  BT.bar();
+};
+BT.bar = function(){
+  var b = document.getElementById('btBar'), n = BT.n();
+  document.body.classList.toggle('bt-on', BT.on);
+  if(!BT.on){ if(b) b.remove(); return; }
+  var dis = n ? '' : ' disabled';
+  var html = '<div class="bt-bar-in"><div class="bt-bar-n"><b>'+n+'</b><span>seleccionada'+(n===1?'':'s')+'</span></div>'+
+    '<button type="button" class="bt-act" data-bt="estado"'+dis+'>🔄<span>Estado</span></button>'+
+    '<button type="button" class="bt-act" data-bt="enviar"'+dis+'>📤<span>Enviar</span></button>'+
+    '<button type="button" class="bt-act" data-bt="urgente"'+dis+'>🚨<span>Urgente</span></button>'+
+    '<button type="button" class="bt-act bt-x" data-bt="off" aria-label="Salir de la selección">✕</button></div>';
+  if(!b){ b=document.createElement('div'); b.id='btBar'; b.className='bt-bar'; document.body.appendChild(b); }
+  b.innerHTML = html;
+};
+BT.refreshCounts = function(){
+  BT.paintTools();
+  document.querySelectorAll('.bt-row').forEach(function(r){ var f=BT.rowFolio(r), on=!!BT.sel[f]; r.classList.toggle('bt-sel', on); r.setAttribute('aria-checked', on?'true':'false'); var cb=r.querySelector(':scope > .bt-cb'); if(cb) cb.textContent = on?'✓':''; });
+  BT.bar();
+};
+BT.toggleOne = function(f){ if(BT.sel[f]) delete BT.sel[f]; else BT.sel[f]=1; BT.refreshCounts(); };
+BT.start = function(){ BT.on=true; BT.sel={}; BT.sync(); BT.refreshCounts(); };
+BT.stop = function(){ BT.on=false; BT.sel={}; BT.sync(); BT.paintTools(); };
+BT.selAll = function(){
+  var fs = Lista.isOpen() ? Lista.allFolios() : BT.visibles();
+  fs.forEach(function(f){ BT.sel[f]=1; }); BT.refreshCounts();
+};
+BT.selNone = function(){ BT.sel={}; BT.refreshCounts(); };
+
+/* clics: botones de la barra y filas (en modo selección una fila se marca, no se abre) */
+document.addEventListener('click', function(e){
+  var t = e.target; if(!t || !t.closest) return;
+  var b = t.closest('[data-bt]');
+  if(b && (b.closest('#btTools') || b.closest('#btToolsL') || b.closest('#btBar'))){
+    e.preventDefault(); e.stopPropagation();
+    var a = b.getAttribute('data-bt');
+    if(a==='on') BT.start(); else if(a==='off') BT.stop(); else if(a==='all') BT.selAll(); else if(a==='none') BT.selNone();
+    else if(a==='estado') BT.estado(); else if(a==='enviar') BT.enviar(); else if(a==='urgente') BT.urgente();
+    return;
+  }
+  if(!BT.on) return;
+  var r = t.closest(BT_ROW);
+  if(r && r.closest('#mainList, #lsList')){
+    var f = BT.rowFolio(r); if(!f) return;
+    e.preventDefault(); e.stopPropagation(); BT.toggleOne(f);
+  }
+}, true);
+document.addEventListener('keydown', function(e){
+  if(!BT.on || (e.key!==' ' && e.key!=='Enter')) return;
+  var r = e.target && e.target.closest && e.target.closest('.bt-row'); if(!r) return;
+  e.preventDefault(); BT.toggleOne(BT.rowFolio(r));
+}, true);
+
+/* repintar cuando cambia la lista (cualquier vista) */
+(function(){
+  var _ra = renderAll;
+  renderAll = function(){ _ra(); try{ BT.sync(); }catch(e){} };
+  function watch(){
+    var host = document.getElementById('mainList'); if(!host || BT.mo) return;
+    var opt = { childList:true, subtree:true };
+    BT.mo = new MutationObserver(function(){ if(BT.raf) return; BT.raf = requestAnimationFrame(function(){ BT.raf=0; BT.mo.disconnect(); try{ BT.sync(); }catch(e){} BT.mo.observe(host, opt); }); });
+    BT.mo.observe(host, opt);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+})();
+
+/* ---- ejecuta una acción por tandas (el servidor acepta hasta 100 por vez) ---- */
+BT.run = function(action, folios, extra, size, onProg){
+  var tot = { cambiadas:0, omitidas:0, error:'' }, i = 0;
+  function next(){
+    if(i >= folios.length) return Promise.resolve(tot);
+    var part = folios.slice(i, i+size); i += size;
+    return adminReq(Object.assign({ action:action, folios:part }, extra)).then(function(r){
+      if(!r || !r.success){ tot.error = (r && r.error) || 'No se pudo completar'; return tot; }
+      tot.cambiadas += r.cambiadas||0; tot.omitidas += r.omitidas||0;
+      if(onProg) onProg(Math.min(i, folios.length), folios.length);
+      return next();
+    });
+  }
+  return next().catch(function(){ tot.error = tot.error || 'Sin conexión'; return tot; });
+};
+BT.after = function(msg){
+  BT.sel = {}; BT.on = false;
+  closeModal();
+  showToast(msg);
+  PLX.planes = null;
+  try{ loadData(); }catch(e){}
+  try{ if(typeof MEQ!=='undefined' && MEQ.mant) mantLoad(); }catch(e){}
+  setTimeout(function(){ try{ BT.sync(); }catch(e){} }, 400);
+  try{ BT.sync(); }catch(e){}
+};
+
+/* ---- cambiar estado ---- */
+BT.ESTADOS = ['Pendiente','Derivado','En proceso','Resuelto','Descartado'];
+BT.motivosPara = function(est){
+  var codes = est==='Resuelto' ? ['PROCESO_A_RESUELTO'] : (est==='Descartado' ? ['NUEVO_A_DESCARTADO','PENDIENTE_A_DESCARTADO'] : []);
+  var o=[]; (STATE.motivos||[]).forEach(function(m){ if(codes.indexOf(m.Transicion)>-1 && o.indexOf(m.Motivo)===-1) o.push(m.Motivo); });
+  return o;
+};
+BT.estado = function(){
+  var its = BT.items(); if(!its.length) return;
+  BT.mot = '';
+  var cu = {}; its.forEach(function(i){ var e=i.Estado||'Sin revisar'; cu[e]=(cu[e]||0)+1; });
+  var res = Object.keys(cu).map(function(e){ return aEsc(e)+' '+cu[e]; }).join(' · ');
+  showModal('<h2>🔄 Cambiar estado por lote</h2>'+
+    '<div class="sub"><b>'+its.length+'</b> falla'+(its.length===1?'':'s')+' · ahora: '+res+'</div>'+
+    '<div class="field"><label>Nuevo estado</label><select id="btEst" onchange="BT.estChange()">'+BT.ESTADOS.map(function(e){ return '<option value="'+e+'">'+e+'</option>'; }).join('')+'</select></div>'+
+    '<div class="field" id="btAreaF" style="display:none"><label>Área de derivación</label><select id="btArea"><option value="">Selecciona…</option>'+(STATE.derivaciones||[]).map(function(a){ return '<option value="'+aEsc(a)+'">'+aEsc(a)+'</option>'; }).join('')+'</select></div>'+
+    '<div class="field" id="btMotF" style="display:none"><label id="btMotL">Motivo (obligatorio)</label><div class="plx-quick" id="btMotChips"></div><input type="text" id="btMotOtro" maxlength="120" placeholder="Escribe el motivo" style="display:none"></div>'+
+    '<div class="field"><label>Nota (opcional)</label><textarea id="btNota" rows="2" maxlength="300" placeholder="Queda anotada en el historial de cada falla"></textarea></div>'+
+    '<div class="plx-hint" id="btEstHint" style="margin:0 0 8px"></div>'+
+    '<div class="plx-warn" id="btEstErr" style="display:none;background:#FBE9E7;color:#8A2D24"></div>'+
+    '<div class="btn-row"><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" id="btEstGo" style="margin-top:0" onclick="BT.estGo()">Cambiar '+its.length+'</button></div>');
+  BT.estChange();
+};
+BT.estChange = function(){
+  var est = document.getElementById('btEst').value;
+  document.getElementById('btAreaF').style.display = est==='Derivado' ? 'block' : 'none';
+  var cierra = est==='Resuelto' || est==='Descartado';
+  document.getElementById('btMotF').style.display = cierra ? 'block' : 'none';
+  BT.mot=''; var ms = BT.motivosPara(est);
+  var ch = document.getElementById('btMotChips');
+  ch.innerHTML = ms.map(function(m,k){ return '<button type="button" class="ls-chip" onclick="BT.pickMot('+k+')">'+aEsc(m)+'</button>'; }).join('')+'<button type="button" class="ls-chip" onclick="BT.pickMot(-1)">Otro…</button>';
+  BT.msList = ms; document.getElementById('btMotOtro').style.display='none';
+  var h = { Pendiente:'Pendiente es “lo vi y lo voy a ver”. Si una falla queda 3 horas en Pendiente sin avance, el sistema la devuelve a “Sin revisar” y la marca urgente.', Derivado:'Quedan derivadas al área que elijas.', 'En proceso':'Las que pasan a “En proceso” quedan visibles para Mantención y Volantes aunque sean urgentes.', Resuelto:'Se registra la fecha de resolución de cada una.', Descartado:'Se descartan con el motivo que indiques.' };
+  document.getElementById('btEstHint').textContent = h[est]||'';
+};
+BT.pickMot = function(k){
+  var chips = document.querySelectorAll('#btMotChips .ls-chip'), o = document.getElementById('btMotOtro');
+  chips.forEach(function(c,j){ c.classList.toggle('on', (k<0 ? j===chips.length-1 : j===k)); });
+  if(k<0){ BT.mot='__otro__'; o.style.display='block'; o.focus(); } else { BT.mot = BT.msList[k]; o.style.display='none'; }
+};
+BT.estGo = function(){
+  if(BT.busy) return;
+  var est = document.getElementById('btEst').value, area = document.getElementById('btArea').value, nota = document.getElementById('btNota').value;
+  var motivo = BT.mot==='__otro__' ? document.getElementById('btMotOtro').value.trim() : BT.mot;
+  var err = document.getElementById('btEstErr'); err.style.display='none';
+  var fail = function(t){ err.textContent=t; err.style.display='block'; };
+  if(est==='Derivado' && !area) return fail('Elige el área de derivación.');
+  if((est==='Resuelto'||est==='Descartado') && !motivo) return fail('Elige o escribe el motivo.');
+  var fs = Object.keys(BT.sel); BT.busy = true;
+  var go = document.getElementById('btEstGo'); go.disabled = true; go.textContent = 'Cambiando…';
+  BT.run('mantBatchEstado', fs, { estado_nuevo:est, area_derivacion:area, motivo:motivo, nota:nota }, 50, function(d,t){ go.textContent='Cambiando… '+d+'/'+t; }).then(function(r){
+    BT.busy = false;
+    if(r.error){ go.disabled=false; go.textContent='Reintentar'; fail((r.cambiadas?'Se alcanzaron a cambiar '+r.cambiadas+'. ':'')+r.error); if(r.cambiadas){ try{ loadData(); }catch(e){} } return; }
+    BT.after('Listo: '+r.cambiadas+' falla'+(r.cambiadas===1?'':'s')+' → '+est+(r.omitidas?' ('+r.omitidas+' ya estaban así)':''));
+  });
+};
+
+/* ---- enviar a Mantención y/o Volantes ---- */
+BT.enviar = function(){ var its = BT.items(); if(!its.length) return; plxOpenEnviar(its, ''); };
+
+/* ---- marcar / quitar urgente ---- */
+BT.urgente = function(){
+  var its = BT.items(); if(!its.length) return;
+  var u = its.filter(esUrgente).length, n = its.length;
+  showModal('<h2>🚨 Urgente por lote</h2><div class="sub"><b>'+n+'</b> falla'+(n===1?'':'s')+' seleccionada'+(n===1?'':'s')+' · '+u+' ya '+(u===1?'está':'están')+' marcada'+(u===1?'':'s')+' como urgente</div>'+
+    '<div class="plx-hint" style="margin:0 0 10px">Las urgentes y críticas solo las ve Administración hasta que las envíes a Mantención o a Volantes. Si quitas “urgente” a una que está “Nuevo” o “Pendiente” y sigue sin atenderse, el sistema puede volver a marcarla pasadas 2 o 3 horas.</div>'+
+    '<div class="plx-warn" id="btUrgErr" style="display:none;background:#FBE9E7;color:#8A2D24"></div>'+
+    '<div class="btn-row" style="flex-direction:column;gap:8px"><button class="btn btn-primary" style="margin-top:0" id="btUrgSi" onclick="BT.urgGo(true)">🚨 Marcar como urgentes</button><button class="btn btn-ghost" id="btUrgNo" onclick="BT.urgGo(false)">Quitar urgente</button><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button></div>');
+};
+BT.urgGo = function(v){
+  if(BT.busy) return; BT.busy = true;
+  var a = document.getElementById('btUrgSi'), b = document.getElementById('btUrgNo'); a.disabled=true; b.disabled=true; (v?a:b).textContent='Aplicando…';
+  BT.run('mantBatchUrgente', Object.keys(BT.sel), { urgente:v }, 100).then(function(r){
+    BT.busy = false;
+    if(r.error){ a.disabled=false; b.disabled=false; var e=document.getElementById('btUrgErr'); e.textContent=(r.cambiadas?'Se alcanzaron a cambiar '+r.cambiadas+'. ':'')+r.error; e.style.display='block'; if(r.cambiadas){ try{ loadData(); }catch(x){} } return; }
+    BT.after('Listo: '+r.cambiadas+' falla'+(r.cambiadas===1?'':'s')+(v?' marcadas como urgentes':' sin urgente')+(r.omitidas?' ('+r.omitidas+' ya estaban así)':''));
+  });
+};
 
 </script>
 <script>

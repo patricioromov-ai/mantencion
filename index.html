@@ -1024,6 +1024,18 @@ body.bt-on .ls-list{padding-bottom:90px}
 .field .plx-chk input{width:20px; height:20px; padding:0; margin:0; background:none; border:0; box-shadow:none; flex:0 0 auto}
 .item-cat .folio-tag,
 .fx-l1 .folio-tag{white-space:nowrap}
+/* v5.16 · contadores del volante como botones */
+#staffRoot .pf-counts .pf-cnt{font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 4px; text-align:center; cursor:pointer; min-height:64px; transition:transform .1s, border-color .12s}
+#staffRoot .pf-counts .pf-cnt:active{transform:scale(.96)}
+#staffRoot .pf-counts .pf-cnt.on{border-color:var(--ochre,#C98A2C); box-shadow:inset 0 0 0 2px var(--ochre,#C98A2C); background:rgba(201,138,44,.12)}
+#staffRoot .pf-counts .pf-cnt[disabled]{opacity:.5; cursor:default}
+#staffRoot .pf-counts .pf-cnt b{display:block; font-family:var(--serif); font-size:1.5rem; line-height:1.1}
+#staffRoot .pf-counts .pf-cnt span{font-size:.68rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--soft)}
+/* v5.16 · el volante cambia el estado */
+#staffRoot .ve-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px}
+#staffRoot .ve-btn{font:inherit; font-weight:700; font-size:.84rem; min-height:52px; padding:8px 10px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--ink,inherit); cursor:pointer; display:flex; align-items:center; gap:8px; text-align:left; line-height:1.15}
+#staffRoot .ve-btn .ico{font-size:1.25rem}
+#staffRoot .ve-btn:active{transform:scale(.97)}
 /* v5.13 · bienvenida con Vicu (adaptada de la app de Limpieza) */
 #splash{display:none}
 #splash.on{display:flex; position:fixed; inset:0; z-index:10050; align-items:center; justify-content:center; cursor:pointer; overflow:hidden;
@@ -5435,7 +5447,7 @@ BT.urgGo = function(v){
       '<div class="pf-fc-t cl">'+esc(f.categoria)+(f.detalle?' · '+esc(f.detalle):'')+'</div><div class="pf-fc-m">'+tch(torreOf(f))+'<span>'+esc(ubic(f))+'</span>'+camTag(f)+'<span class="pf-pill '+(f.estado==='En proceso'?'warn':'')+'" style="margin-left:auto">'+esc(f.estado)+'</span></div>'+ultLine(f)+'</button>';
   }
   /* v5.12: filtros por botones (tipo, torre) y orden (urgencia / fecha) */
-  function vfState(){ return S.vf || (S.vf={tipo:'', torre:'', orden:'urg'}); }
+  function vfState(){ return S.vf || (S.vf={tipo:'', torre:'', orden:'urg', crit:false}); }
   function vgrupo(f){ return f.grupo || (/filtr|fuga|gotera/i.test(f.categoria||'')?'filtr':/ascens/i.test(f.categoria||'')?'asc':/piscina/i.test((f.categoria||'')+' '+(f.origen||''))?'piscina':'comun'); }
   function vtorre(f){ return torreOf(f) || 'Común'; }
   var VF_TIPOS=[['','Todas'],['filtr','💧 Filtraciones'],['asc','🛗 Ascensores'],['piscina','🏊 Piscina'],['comun','🏢 Espacios comunes']];
@@ -5443,7 +5455,7 @@ BT.urgGo = function(v){
   function vfKey(f, res){ return String((res?(f.fecha_res||f.fecha):f.fecha)||'')+' '+String(f.folio||''); }
   function vfApply(list, res){
     var v=vfState();
-    var out=list.filter(function(f){ return (!v.tipo||vgrupo(f)===v.tipo) && (!v.torre||vtorre(f)===v.torre); });
+    var out=list.filter(function(f){ return (!v.tipo||vgrupo(f)===v.tipo) && (!v.torre||vtorre(f)===v.torre) && (!v.crit||f.prioridad==='critica'); });
     var o=v.orden; if(res && o==='urg') o='nuevas';
     if(o==='nuevas') out.sort(function(a,b){ var x=vfKey(a,res), y=vfKey(b,res); return x<y?1:x>y?-1:0; });
     else if(o==='viejas') out.sort(function(a,b){ var x=vfKey(a,res), y=vfKey(b,res); return x<y?-1:x>y?1:0; });
@@ -5466,6 +5478,7 @@ BT.urgGo = function(v){
     h+=vfChip('orden','nuevas','Recientes',o==='nuevas')+vfChip('orden','viejas','Antiguas',o==='viejas')+'</div></div>';
     return h;
   }
+  function vCnt(k, val, inner, on, n){ return '<button type="button" class="pf-cnt'+(on?' on':'')+'" data-a="vf" data-v="'+k+':'+val+'" aria-pressed="'+(on?'true':'false')+'"'+(!n&&!on?' disabled':'')+'>'+inner+'</button>'; }
   function vVolante(){
     var d=S.data;
     if(!d) return '<div class="pf-h">'+(S.loading?'Cargando…':'Sin datos')+'</div><div class="pf-muted">'+(S.loading?'Un momento.':'Conéctate a internet para ver las fallas.')+'</div>';
@@ -5476,10 +5489,10 @@ BT.urgGo = function(v){
       (Q.length?'<div class="pr-queue" role="status"><span>🕓 <b>'+Q.length+'</b> envío'+(Q.length>1?'s':'')+' guardado'+(Q.length>1?'s':'')+' en este celular. Se envía'+(Q.length>1?'n':'')+' solo'+(Q.length>1?'s':'')+' cuando hay internet.</span><button class="pf-btn sm" data-a="sendbox">Enviar ahora</button></div>':'')+
       '<div class="pf-seg" role="tablist"><button role="tab" data-a="tab" data-v="pend" aria-selected="'+(S.tab==='pend')+'">Activas ('+Pn.length+')</button><button role="tab" data-a="tab" data-v="hechas" aria-selected="'+(S.tab==='hechas')+'">Resueltas ('+H.length+')</button><button role="tab" data-a="tab" data-v="mis" aria-selected="'+(S.tab==='mis')+'">Mis reportes ('+(Mi.length+Q.length)+')</button></div>';
     if(S.tab==='pend'){
-      h+='<div class="pf-h">Filtraciones y espacios comunes</div><div class="pf-muted" style="margin:-6px 0 10px">'+esc(fechaLbl(d.hoy))+' · lo más grave primero</div><div class="pf-counts"><div><b style="color:var(--p0)">'+crit+'</b><span>Críticas</span></div><div><b>'+fil+'</b><span>Filtraciones</span></div><div><b>'+asc+'</b><span>Ascensores</span></div></div>';
+      h+='<div class="pf-h">Filtraciones y espacios comunes</div><div class="pf-muted" style="margin:-6px 0 10px">'+esc(fechaLbl(d.hoy))+' · lo más grave primero</div><div class="pf-counts pf-counts-btn">'+vCnt('crit','1','<b style="color:var(--p0)">'+crit+'</b><span>Críticas</span>',!!vfState().crit,crit)+vCnt('tipo','filtr','<b>'+fil+'</b><span>Filtraciones</span>',vfState().tipo==='filtr',fil)+vCnt('tipo','asc','<b>'+asc+'</b><span>Ascensores</span>',vfState().tipo==='asc',asc)+'</div><div class="pf-muted" style="margin:-8px 0 10px;font-size:.72rem">Toca un cuadro para filtrar la lista.</div>';
       if(!Pn.length) h+='<div class="pf-card">No hay filtraciones ni fallas de espacios comunes abiertas.</div>';
       else {
-        var PnF=vfApply(Pn,false), vs=vfState(), act=!!(vs.tipo||vs.torre||vs.orden!=='urg');
+        var PnF=vfApply(Pn,false), vs=vfState(), act=!!(vs.tipo||vs.torre||vs.crit||vs.orden!=='urg');
         h+=vFiltros(Pn,false)+'<div class="vf-cnt">Mostrando <b>'+PnF.length+'</b> de '+Pn.length+(act?' · <button class="vf-lnk" data-a="vf" data-v="reset">Quitar filtros</button>':'')+'</div>';
         if(!PnF.length) h+='<div class="pf-card pf-muted">No hay fallas con esos filtros.</div>';
         PnF.forEach(function(f){ h+=vCard(f,'act'); });
@@ -5509,6 +5522,17 @@ BT.urgGo = function(v){
         (x.nota?'<div class="pd-tl-t">'+esc(x.nota)+'</div>':'')+(x.foto?'<div class="pd-tl-m">📷 con foto</div>':'')+'</li>';
     }).join('')+'</ul>';
   }
+  var VEST={
+    recibida:{ico:'📥',lab:'Recibida',txt:'La falla llegó y ya la tienes en cuenta.',say:'Marcada como recibida',ph:'Ej: Ya fui a verla, sigue goteando'},
+    proceso:{ico:'🔧',lab:'En reparación',txt:'Se está trabajando en ella.',say:'Marcada en reparación',ph:'Ej: Está el gasfíter revisando la llave de paso'},
+    operaciones:{ico:'🛠️',lab:'Derivada a Operaciones',txt:'Se coordina con el servicio técnico. Operaciones la ve en Administración.',say:'Derivada a Operaciones',ph:'Ej: Llamé al servicio técnico, viene mañana a las 10'},
+    pendiente:{ico:'⏸️',lab:'Pendiente',txt:'Queda esperando algo. Cuenta qué falta.',say:'Marcada como pendiente',ph:'Ej: Falta el repuesto, llega el lunes',obl:true},
+    reparada:{ico:'✅',lab:'Reparada',txt:'Ya quedó arreglada. Si puedes, saca una foto como respaldo.',say:'Marcada como reparada',ph:'Ej: Se cambió la llave y quedó seco'}
+  };
+  function vEstBtns(f){
+    return '<div class="pf-lab">Cambiar estado</div><div class="pf-muted" style="margin:-4px 0 8px">Ahora: <b>'+esc(f.estado)+'</b>. Toca el estado nuevo.</div><div class="ve-grid">'+
+      ['recibida','proceso','operaciones','pendiente','reparada'].map(function(k){ var d=VEST[k]; return '<button type="button" class="ve-btn ve-'+k+'" data-a="vest" data-v="'+k+'"><span class="ico">'+d.ico+'</span>'+esc(d.lab)+'</button>'; }).join('')+'</div>';
+  }
   function sheetV(){
     var sh=S.sheet, base=findAny(sh.folio), det=sh.det, f=det&&det.item?Object.assign({}, base||{}, det.item):base;
     if(!f) return '<div class="pf-grab"></div><h2>No encuentro esa falla</h2><div class="pf-acts"><button class="pf-btn" data-a="close">Cerrar</button></div>';
@@ -5516,6 +5540,14 @@ BT.urgGo = function(v){
     var puede=(det&&det.item)?!!det.item.puedeComentar:activa;
     var h='<div class="pf-grab"></div><div class="pf-fc-top" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+(activa?'<span class="pf-pill" style="background:'+pr[1]+';color:#fff">'+pr[0]+'</span>':'<span class="pf-pill ok">'+esc(f.estado)+'</span>')+(f.tipo?'<span class="pf-pill'+(/fuera de servicio/i.test(f.tipo)?' err':'')+'">'+esc(f.tipo)+'</span>':'')+(f.urgente?'<span class="pf-pill err">🚨 Urgente</span>':'')+'<span class="pf-mono pf-muted">'+esc(f.folio)+'</span><span class="pf-muted" style="margin-left:auto">'+ago(f.dias)+'</span></div>'+
       '<h2 style="margin-top:8px">'+esc(f.categoria)+'</h2>'+(f.detalle?'<p class="pf-detalle">'+esc(f.detalle)+'</p>':'<p class="pf-detalle pf-muted">Sin descripción escrita.</p>');
+    if(sh.mode==='est' && VEST[sh.est]){
+      var D=VEST[sh.est];
+      return h+'<div class="pf-lab">'+D.ico+' Marcar como '+esc(D.lab.toLowerCase())+'</div><div class="pf-muted" style="margin:-4px 0 10px">'+esc(D.txt)+' Queda en el historial y lo ven los demás volantes y Administración.</div>'+
+        '<label class="pf-field"><span>Nota'+(D.obl?' (obligatoria)':' (opcional)')+'</span><textarea id="cmTexto" maxlength="300" placeholder="'+esc(D.ph)+'">'+esc(sh.ctexto||'')+'</textarea></label>'+
+        '<div class="pr-q2">Foto (opcional)</div>'+fotoBox(sh.photo,false)+
+        (sh.err?'<div class="err" role="alert" style="margin-top:10px">'+esc(sh.err)+'</div>':'')+
+        '<div class="pf-acts"><button class="pf-btn" data-a="volver">Volver</button><button class="pf-btn primary" data-a="estsend"'+(S.busy?' disabled':'')+'>'+(S.busy?'Guardando…':'Confirmar')+'</button></div>';
+    }
     if(sh.mode==='com'){
       return h+'<div class="pf-lab">Agregar una nota</div><div class="pf-muted" style="margin:-4px 0 10px">Queda en el historial de esta falla. La ven todos los volantes y Administración.</div>'+
         '<label class="pf-field"><span>Nota</span><textarea id="cmTexto" maxlength="300" placeholder="Ej: Sigue goteando, ahora también en el pasillo">'+esc(sh.ctexto||'')+'</textarea></label>'+
@@ -5528,7 +5560,7 @@ BT.urgGo = function(v){
     if(sh.load) h+='<div class="pf-muted pd-load">Cargando historial y fotos…</div>';
     else if(!det) h+='<div class="pd-warn">'+(sh.deterr?esc(sh.deterr):'No pude cargar el historial.')+' Muestro lo que hay guardado.</div>';
     else h+=timeline(det.historial);
-    return h+'<div class="pf-acts">'+(puede?'<button class="pf-btn primary" data-a="comentar">💬 Agregar nota</button>':'')+'<button class="pf-btn" data-a="close">Cerrar</button></div>';
+    return h+(puede&&activa?vEstBtns(f):'')+'<div class="pf-acts">'+(puede?'<button class="pf-btn primary" data-a="comentar">💬 Agregar nota</button>':'')+'<button class="pf-btn" data-a="close">Cerrar</button></div>';
   }
 
   var MOTIVOS=['Falta repuesto o material','Necesita proveedor externo','No pude acceder','Necesito apoyo','Avance o recomendación'];
@@ -5812,7 +5844,7 @@ BT.urgGo = function(v){
     if(a==='salir'){ toChooser(); return; }
     if(a==='refresh'){ load(false); return; }
     if(a==='tab'){ S.tab=v; render(); return; }
-    if(a==='vf'){ var vs=vfState(); if(v==='reset'){ vs.tipo=''; vs.torre=''; vs.orden='urg'; } else { var kv=String(v).split(':'); var k=kv[0], val=kv.slice(1).join(':'); if(k==='orden') vs.orden=val; else if(k==='tipo'||k==='torre') vs[k]=(vs[k]===val?'':val); } S.keep=true; render(); return; }
+    if(a==='vf'){ var vs=vfState(); if(v==='reset'){ vs.tipo=''; vs.torre=''; vs.orden='urg'; vs.crit=false; } else { var kv=String(v).split(':'); var k=kv[0], val=kv.slice(1).join(':'); if(k==='orden') vs.orden=val; else if(k==='crit') vs.crit=!vs.crit; else if(k==='tipo'||k==='torre') vs[k]=(vs[k]===val?'':val); } S.keep=true; render(); return; }
     if(a==='close'){ if((S.rep && S.rep.sending) || (S.nov && S.nov.sending)) return; S.sheet=null; S.rep=null; S.nov=null; S.light=null; S.keep=true; render(); return; }
     if(a==='veil') return;
     if(a==='instalar'){
@@ -5839,6 +5871,16 @@ BT.urgGo = function(v){
     if(a==='empezar'){ call({action:'mantEmpezar', folio:S.sheet.folio}, function(res){ var f=res.folio; S.sheet=null; say(f+' pasó a En proceso'); load(true); }); return; }
     if(a==='resolver'){ S.sheet.mode='resolve'; render(); return; }
     if(a==='comentar'||a==='sinfalla'){ var sx=S.sheet; sx.mode=(a==='comentar'?'com':'sinf'); sx.ctexto=''; sx.motivo=''; sx.photo=''; sx.err=''; sx.cid='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); S.keep=true; render(); return; }
+    if(a==='vest'){ var sx2=S.sheet; if(!sx2||!VEST[v]) return; sx2.mode='est'; sx2.est=v; sx2.ctexto=''; sx2.photo=''; sx2.err=''; sx2.cid='e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); S.keep=true; render(); return; }
+    if(a==='estsend'){
+      cmSync(); var se=S.sheet; if(S.busy||!se||!VEST[se.est]) return; var DE=VEST[se.est];
+      if(DE.obl && se.ctexto.trim().length<3){ se.err='Cuenta por qué queda pendiente.'; S.keep=true; render(); return; }
+      se.err='';
+      call({action:'mantVolEstado', folio:se.folio, estado:se.est, nota:se.ctexto.trim(), cid:se.cid, foto_base64:se.photo?se.photo.split(',')[1]:'', foto_mime:'image/jpeg'}, function(){
+        S.sheet={folio:se.folio, mode:'view', photo:'', nota:'', det:null, load:true, deterr:''}; say('✔ '+DE.say); load(true); loadDet(se.folio);
+      });
+      return;
+    }
     if(a==='cmm'){ cmSync(); S.sheet.motivo=(S.sheet.motivo===MOTIVOS[+v]?'':MOTIVOS[+v]); S.sheet.err=''; S.keep=true; render(); return; }
     if(a==='cmfoto'){ cmSync(); var cf=$('pfFile'); if(cf) cf.click(); return; }
     if(a==='cmgal'){ cmSync(); var cg=$('pfFile2'); if(cg) cg.click(); return; }
@@ -5879,7 +5921,7 @@ BT.urgGo = function(v){
   root.innerHTML = '<div class="app" id="staffApp"></div>';
   root.addEventListener('click', function(e){
     var t=e.target.closest('[data-a]'); if(!t || !root.contains(t) || t.disabled) return;
-    if(t.getAttribute('data-a')==='veil'){ if(e.target===t && !S.rep && !S.nov && !S.light && !(S.sheet && (S.sheet.mode==='com'||S.sheet.mode==='sinf'||S.sheet.mode==='resolve'))) act('close'); return; }
+    if(t.getAttribute('data-a')==='veil'){ if(e.target===t && !S.rep && !S.nov && !S.light && !(S.sheet && (S.sheet.mode==='com'||S.sheet.mode==='sinf'||S.sheet.mode==='resolve'||S.sheet.mode==='est'))) act('close'); return; }
     if(t.getAttribute('data-a')==='lbbg'){ if(e.target===t || e.target.classList.contains('pd-lb-img')) act('lbx'); return; }
     act(t.getAttribute('data-a'), t.getAttribute('data-v'));
   });

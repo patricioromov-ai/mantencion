@@ -249,7 +249,7 @@ const DERIVACION_SEGURO = 'Seguro del Residente';
 function ensureDerivacionesDirectas() {
   const d = sh(SH_DERIVACIONES);
   const existing = d.getRange(2, 1, Math.max(d.getLastRow() - 1, 0), 1).getValues().map(r => cs(r[0]));
-  DERIV_DIRECTAS.forEach(n => { if (existing.indexOf(n) === -1) { d.appendRow([n]); existing.push(n); } });
+  DERIV_DIRECTAS.concat([DERIV_OPS]).forEach(n => { if (existing.indexOf(n) === -1) { d.appendRow([n]); existing.push(n); } });
   // v5.5: la derivación “Supervisora de limpieza” ya no existe (Limpieza tiene su propia app)
   for (let i = existing.length - 1; i >= 0; i--) { if (existing[i] === 'Supervisora de limpieza') d.deleteRow(i + 2); }
 }
@@ -847,6 +847,7 @@ const MANT_AREAS_DEFAULT = ['Eléctrico', 'Gasfitería', 'Cerrajería', 'Pintura
 const MANT_ESTADOS_ACTIVOS = ['Nuevo', 'Pendiente', 'Derivado', 'En proceso'];
 const DERIV_MANT = 'Encargado de mantención';   // siempre visible para el Encargado de mantención
 const DERIV_DIRECTAS = [DERIV_MANT];
+const DERIV_OPS = 'Operaciones (servicio técnico)';   // la usa el volante para “Derivada a Operaciones”
 
 function esPerfilMant(v) { const t = cs(v).toLowerCase(); return t === 'mantención' || t === 'mantencion'; }
 function pad4(v) {
@@ -971,6 +972,7 @@ function handleMant(action, body) {
     case 'mantVolDetalle': return mantVolDetalle(body);
     case 'mantVolReportar': return mantReportar(body, true);
     case 'mantVolNota': return mantVolNota(body);
+    case 'mantVolEstado': return mantVolEstado(body);
     case 'mantAlarmaList': return mantAlarmaList(body);
     case 'mantAlarmaAck': return mantAlarmaAck(body);
     case 'mantAdminGet': return mantAdminGet(body);
@@ -1776,7 +1778,7 @@ function volEnLista(it) {
   if (mantEsUrgente(it) && cs(it.Enviada_Vol) !== 'Sí' && cs(it.Estado) !== 'En proceso') return false;   // urgente sin enviar → solo Administración
   const g = volGrupo(it);
   if (g !== 'comun') return true;
-  return !/^depto/i.test(cs(it.Origen));   // espacio común sí; dentro de un departamento no
+  return cs(it.Enviada_Vol) === 'Sí' || cs(it.Reportado_Por).indexOf('Volante ') === 0;   // v5.16: lo demás (pasillos, pisos, carga inicial…) solo si Administración lo envió o lo reportó un volante
 }
 // Para abrir la ficha o dejar una nota: lo que está en su lista + lo que reportó cualquier volante.
 function volEnAlcance(it) { return volEnLista(it) || cs(it.Reportado_Por).indexOf('Volante ') === 0; }
@@ -1861,6 +1863,44 @@ function mantVolDetalle(body) {
   return { success: true, item: o, fotos: fotos, historial: historial };
 }
 // Nota de un volante en una falla: queda en el historial que ven los demás volantes y Administración.
+const VOL_ESTADOS = {
+  recibida:    { est: 'Pendiente',  motivo: 'Recibida' },
+  operaciones: { est: 'Derivado',   motivo: 'Derivada a Operaciones para coordinar con servicio técnico', area: DERIV_OPS },
+  proceso:     { est: 'En proceso', motivo: 'En reparación' },
+  pendiente:   { est: 'Pendiente',  motivo: 'Pendiente', notaObl: true },
+  reparada:    { est: 'Resuelto',   motivo: 'Reparada' }
+};
+// El volante cambia el estado de una falla de su vista: Recibida, Derivada a Operaciones, En reparación, Pendiente o Reparada.
+function mantVolEstado(body) {
+  const a = staffAuth(body.codigo, [PERFIL_VOL]);
+  if (!a.ok) return { success: false, error: a.error, tipo: a.tipo };
+  const folio = cleanTxt(body.folio, 30), d = VOL_ESTADOS[cs(body.estado)];
+  if (!d) return { success: false, error: 'Estado no válido' };
+  const nota = cleanTxt(body.nota, 300);
+  if (d.notaObl && nota.length < 3) return { success: false, error: 'Cuenta por qué queda pendiente.' };
+  const fe = mantFotoError(body.foto_base64, false);
+  if (fe) return { success: false, error: fe };
+  const cid = cleanTxt(body.cid, 60), cache = CacheService.getScriptCache();
+  const ckey = cid ? ('vest_' + a.codigo + '_' + cid) : '';
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    if (ckey && cache.get(ckey)) return { success: true, folio: folio, ya: true };
+    const it = sheetToObjects(sh(SH_CHECKLIST)).filter(x => cs(x.Folio) === folio)[0];
+    if (!it) return { success: false, error: 'No encontré esa falla' };
+    if (!volEnAlcance(it)) return { success: false, error: 'Esa falla no está en tu vista' };
+    const est = cs(it.Estado);
+    if (MANT_ESTADOS_ACTIVOS.indexOf(est) === -1) return { success: false, error: 'Esa falla ya está cerrada (' + est + ')' };
+    const mismo = est === d.est && (!d.area || cs(it.Area_Derivacion) === d.area);
+    if (mismo && d.est !== 'Pendiente') return { success: true, folio: folio, ya: true };
+    const r = transitionItem({ folio: folio, estado_nuevo: d.est, motivo: d.motivo, nota: nota, area_derivacion: d.area,
+      foto_base64: body.foto_base64, foto_mime: mantMime(body.foto_mime),
+      autor: 'Volante ' + a.codigo + ' · ' + a.nombre, usuario: a.nombre, email: '', rol: 'Volante', userAgent: body.userAgent });
+    if (r && r.success && ckey) cache.put(ckey, '1', 21600);
+    return r && r.success ? { success: true, folio: folio, estado: d.est } : r;
+  } finally { lock.releaseLock(); }
+}
+
 function mantVolNota(body) {
   const a = staffAuth(body.codigo, [PERFIL_VOL]);
   if (!a.ok) return { success: false, error: a.error, tipo: a.tipo };
